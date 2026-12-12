@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Citation checker. Usage: cite --root <repo> --rev HEAD <answer.md | ->
+exec node "$(dirname "$0")/../scripts/verify-citations.mjs" "$@"

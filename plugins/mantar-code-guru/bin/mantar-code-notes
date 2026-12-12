@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+// Mantar Code Guru (mantar.ai) working notes: a compact scratchpad the agent keeps
+// for itself during operations, one file per repo at ~/.mantar-code/notes/<repo>.md.
+// It compresses itself: past the line budget, finished items and the oldest facts move
+// to <repo>.archive.md, and the goal, pinned notes (start with "PIN") and newest stay.
+//
+//   mantar-code-notes add <goal|state|fact|next|done> "<one line>"
+//   mantar-code-notes done "<words from a next item>"   move it to Done
+//   mantar-code-notes show                               print the notes (read this, not the archive)
+//   mantar-code-notes clear                              start fresh; the archive stays
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join, basename } from 'node:path';
+import { homedir } from 'node:os';
+
+const BUDGET = 80; // lines: small enough to re-read every turn for a few hundred tokens
+const SECTIONS = ['Goal', 'State', 'Facts', 'Next', 'Done'];
+const KEY = { goal: 'Goal', state: 'State', fact: 'Facts', next: 'Next', done: 'Done' };
+
+const home = process.env.MANTAR_CODE_HOME || join(homedir(), '.mantar-code');
+let root;
+try { root = execFileSync('git', ['rev-parse', '--show-toplevel'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); }
+catch { root = process.cwd(); }
+const dir = join(home, 'notes');
+const file = join(dir, `${basename(root)}.md`);
+const archive = join(dir, `${basename(root)}.archive.md`);
+mkdirSync(dir, { recursive: true });
+
+function load() {
+  const notes = Object.fromEntries(SECTIONS.map((s) => [s, []]));
+  let archived = 0;
+  if (!existsSync(file)) return { notes, archived };
+  let cur = null;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const h = line.match(/^## (\w+)/);
+    if (h && notes[h[1]]) { cur = h[1]; continue; }
+    const a = line.match(/^_(\d+) older notes archived/);
+    if (a) archived = Number(a[1]);
+    if (cur && line.startsWith('- ')) notes[cur].push(line.slice(2));
+  }
+  return { notes, archived };
+}
+
+function render({ notes, archived }) {
+  const out = [`# Working notes: ${basename(root)} (Mantar Code Guru)`];
+  for (const s of SECTIONS) if (notes[s].length) out.push('', `## ${s}`, ...notes[s].map((n) => `- ${n}`));
+  if (archived) out.push('', `_${archived} older notes archived in ${archive}_`);
+  return out.join('\n') + '\n';
+}
+
+function compress(state) {
+  const pinned = (n) => n.startsWith('PIN');
+  const moved = [];
+  // Drop order: oldest Done, then oldest unpinned Facts, then oldest State. Goal and Next stay.
+  for (const s of ['Done', 'Facts', 'State']) {
+    while (render(state).split('\n').length > BUDGET) {
+      const i = state.notes[s].findIndex((n) => !pinned(n));
+      if (i < 0 || (s !== 'Done' && state.notes[s].length <= 3)) break;
+      moved.push(`- [${s}] ${state.notes[s].splice(i, 1)[0]}`);
+      state.archived += 1;
+    }
+  }
+  if (moved.length) appendFileSync(archive, `\n## Archived ${new Date().toISOString()}\n${moved.join('\n')}\n`);
+}
+
+function save(state) { compress(state); writeFileSync(file, render(state)); }
+
+const [cmd, a, ...rest] = process.argv.slice(2);
+const state = load();
+if (cmd === 'add') {
+  const section = KEY[a];
+  const text = rest.join(' ').replace(/\s+/g, ' ').trim();
+  if (!section || !text) { console.error('usage: mantar-code-notes add <goal|state|fact|next|done> "<note>"'); process.exit(64); }
+  if (section === 'Goal') state.notes.Goal = [text];
+  else if (!state.notes[section].includes(text)) state.notes[section].push(text);
+  save(state);
+} else if (cmd === 'done') {
+  const words = [a, ...rest].join(' ').toLowerCase();
+  const i = state.notes.Next.findIndex((n) => n.toLowerCase().includes(words));
+  if (i < 0) { console.error(`mantar-code-notes: no Next item matches "${words}"`); process.exit(1); }
+  state.notes.Done.push(state.notes.Next.splice(i, 1)[0]);
+  save(state);
+} else if (cmd === 'show') {
+  process.stdout.write(render(state));
+} else if (cmd === 'clear') {
+  writeFileSync(file, render({ notes: Object.fromEntries(SECTIONS.map((s) => [s, []])), archived: 0 }));
+} else {
+  console.error('usage: mantar-code-notes add|done|show|clear');
+  process.exit(64);
+}

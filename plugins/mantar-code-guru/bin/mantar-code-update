@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Mantar Code Guru (mantar.ai) updates for Codex, Gemini CLI, Copilot, Cursor and
+# any Agent Skills tool. (Claude Code updates through its plugin marketplace instead.)
+# Installs only tagged releases (mantar-code-guru--vX.Y.Z) from the mantar.ai repo,
+# never an untagged commit, then re-places the skills and agents for every tool
+# recorded at install.
+#
+#   mantar-code-update --install [--source <unpacked mantar-plugins>] --targets "<kind>:<dir> ..." [--updates auto|notify|manual]
+#        --source installs from the unzipped package; updates come from the repo once it is reachable
+#        kinds: skills (writes <dir>/.agents/skills), claude, codex, gemini, copilot, cursor (agents)
+#   mantar-code-update            update to the newest release now
+#   mantar-code-update --check    exit 10 and say so if a newer release exists, else 0
+#   --tools-only                  skip engine downloads (tests, quick repairs)
+set -euo pipefail
+H="${MANTAR_CODE_HOME:-$HOME/.mantar-code}"
+REPO="${MANTAR_CODE_REPO:-https://github.com/mantar-ai/mantar-plugins.git}"
+SRC="$H/src"
+install=0 check=0 targets="" updates="" source_dir="" setup_args=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --install) install=1 ;;
+    --check) check=1 ;;
+    --targets) targets="$2"; shift ;;
+    --updates) updates="$2"; shift ;;
+    --source) source_dir="$2"; shift ;;
+    --tools-only) setup_args+=(--tools-only) ;;
+    *) echo "usage: mantar-code-update [--install --targets '...'] [--updates auto|notify|manual] [--check] [--tools-only]" >&2; exit 64 ;;
+  esac
+  shift
+done
+mkdir -p "$H"
+
+place_targets() {
+  for t in $TARGETS; do
+    kind="${t%%:*}" dir="${t#*:}"
+    if [ "$kind" = skills ]; then "$H/bin/mantar-code-export" skills --root "$dir" >/dev/null
+    else "$H/bin/mantar-code-export" agents --tool "$kind" --root "$dir" >/dev/null; fi
+  done
+}
+
+if [ "$install" = 1 ]; then
+  [ -n "$targets" ] || { echo "mantar-code-update: --install needs --targets" >&2; exit 64; }
+  printf 'UPDATES=%s\nTARGETS="%s"\n' "${updates:-notify}" "$targets" > "$H/config"
+  if [ -n "$source_dir" ]; then
+    # Install from the unzipped package; the repo clone waits for the first update check.
+    "$source_dir/plugins/mantar-code-guru/bin/mantar-code-setup" "${setup_args[@]+"${setup_args[@]}"}" --quiet
+    source "$H/config"; place_targets
+    echo "Mantar Code Guru $(cat "$H/VERSION") installed from $source_dir. mantar.ai · built with Prompeteer™"
+    exit 0
+  fi
+  rm -rf "$SRC"
+elif [ -n "$updates" ] && [ -f "$H/config" ]; then
+  sed -i.bak "s/^UPDATES=.*/UPDATES=$updates/" "$H/config" && rm -f "$H/config.bak"
+fi
+[ -f "$H/config" ] || { echo "mantar-code-update: not installed yet; run with --install" >&2; exit 69; }
+source "$H/config"
+
+if [ ! -d "$SRC/.git" ]; then
+  rm -rf "$SRC"
+  if ! git clone --quiet "$REPO" "$SRC" 2>/dev/null; then
+    rm -rf "$SRC"
+    echo "Mantar Code Guru updates: $REPO is not reachable yet; you have $(cat "$H/VERSION" 2>/dev/null || echo none)."
+    [ "$check" = 1 ] && exit 0 || exit 69
+  fi
+fi
+git -C "$SRC" fetch --quiet --tags --force origin
+latest="$(git -C "$SRC" tag -l 'mantar-code-guru--v*' | sed 's/^mantar-code-guru--v//' | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)"
+[ -n "$latest" ] || { echo "mantar-code-update: no release tags found in $REPO" >&2; exit 69; }
+current="$(cat "$H/VERSION" 2>/dev/null || echo none)"
+
+if [ "$check" = 1 ]; then
+  date +%s > "$H/.last-update-check"
+  if [ "$current" != "$latest" ]; then
+    echo "Mantar Code Guru $latest is available (you have $current). Run: $H/bin/mantar-code-update"
+    exit 10
+  fi
+  exit 0
+fi
+
+git -C "$SRC" -c advice.detachedHead=false checkout --quiet "mantar-code-guru--v$latest"
+"$SRC/plugins/mantar-code-guru/bin/mantar-code-setup" "${setup_args[@]+"${setup_args[@]}"}" --quiet
+place_targets
+date +%s > "$H/.last-update-check"
+[ "$current" = "$latest" ] && echo "Mantar Code Guru $latest is current." || echo "Mantar Code Guru updated: $current -> $latest. mantar.ai · built with Prompeteer™"

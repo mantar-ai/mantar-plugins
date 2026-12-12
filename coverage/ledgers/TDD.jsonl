@@ -1,0 +1,223 @@
+{"id":"TDD-001","file":"test-driven-development/SKILL.md","line":3,"kind":"routing","text":"Use when implementing any feature or bugfix, before writing implementation code."}
+{"id":"TDD-002","file":"test-driven-development/SKILL.md","line":10,"kind":"rule","text":"Write the test first. Watch it fail. Write minimal code to pass."}
+{"id":"TDD-003","file":"test-driven-development/SKILL.md","line":12,"kind":"rule","text":"Core principle: if you didn't watch the test fail, you don't know if it tests the right thing."}
+{"id":"TDD-004","file":"test-driven-development/SKILL.md","line":14,"kind":"warning","text":"Violating the letter of the rules is violating the spirit of the rules."}
+{"id":"TDD-005","file":"test-driven-development/SKILL.md","line":19,"kind":"rule","text":"Always apply TDD to new features."}
+{"id":"TDD-006","file":"test-driven-development/SKILL.md","line":20,"kind":"rule","text":"Always apply TDD to bug fixes."}
+{"id":"TDD-007","file":"test-driven-development/SKILL.md","line":21,"kind":"rule","text":"Always apply TDD to refactoring."}
+{"id":"TDD-008","file":"test-driven-development/SKILL.md","line":22,"kind":"rule","text":"Always apply TDD to behavior changes."}
+{"id":"TDD-009","file":"test-driven-development/SKILL.md","line":25,"kind":"rule","text":"Exception (ask your human partner): throwaway prototypes."}
+{"id":"TDD-010","file":"test-driven-development/SKILL.md","line":26,"kind":"rule","text":"Exception (ask your human partner): generated code."}
+{"id":"TDD-011","file":"test-driven-development/SKILL.md","line":27,"kind":"rule","text":"Exception (ask your human partner): configuration files."}
+{"id":"TDD-012","file":"test-driven-development/SKILL.md","line":29,"kind":"redflag","text":"Thinking skip TDD just this once? Stop. That is rationalization."}
+{"id":"TDD-013","file":"test-driven-development/SKILL.md","line":34,"kind":"rule","text":"Iron Law: NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST."}
+{"id":"TDD-014","file":"test-driven-development/SKILL.md","line":37,"kind":"rule","text":"Write code before the test? Delete it. Start over."}
+{"id":"TDD-015","file":"test-driven-development/SKILL.md","line":40,"kind":"rule","text":"No exceptions: do not keep deleted code as reference."}
+{"id":"TDD-016","file":"test-driven-development/SKILL.md","line":41,"kind":"rule","text":"No exceptions: do not adapt deleted code while writing tests."}
+{"id":"TDD-017","file":"test-driven-development/SKILL.md","line":42,"kind":"rule","text":"No exceptions: do not look at the deleted code."}
+{"id":"TDD-018","file":"test-driven-development/SKILL.md","line":43,"kind":"rule","text":"Delete means delete."}
+{"id":"TDD-019","file":"test-driven-development/SKILL.md","line":45,"kind":"rule","text":"Implement fresh from tests. Period."}
+{"id":"TDD-020","file":"test-driven-development/SKILL.md","line":52,"kind":"step","text":"RED: write a failing test."}
+{"id":"TDD-021","file":"test-driven-development/SKILL.md","line":53,"kind":"step","text":"Verify the test fails correctly."}
+{"id":"TDD-022","file":"test-driven-development/SKILL.md","line":54,"kind":"step","text":"GREEN: write minimal code."}
+{"id":"TDD-023","file":"test-driven-development/SKILL.md","line":55,"kind":"step","text":"Verify all tests pass (green)."}
+{"id":"TDD-024","file":"test-driven-development/SKILL.md","line":56,"kind":"step","text":"REFACTOR: clean up."}
+{"id":"TDD-025","file":"test-driven-development/SKILL.md","line":57,"kind":"step","text":"Next: move on to the next feature."}
+{"id":"TDD-026","file":"test-driven-development/SKILL.md","line":60,"kind":"routing","text":"Verify red: if the failure is correct (yes), go to green."}
+{"id":"TDD-027","file":"test-driven-development/SKILL.md","line":61,"kind":"routing","text":"Verify red: if the failure is wrong, go back to red."}
+{"id":"TDD-028","file":"test-driven-development/SKILL.md","line":63,"kind":"routing","text":"Verify green: if all pass (yes), go to refactor."}
+{"id":"TDD-029","file":"test-driven-development/SKILL.md","line":64,"kind":"routing","text":"Verify green: if not all pass (no), go back to green."}
+{"id":"TDD-030","file":"test-driven-development/SKILL.md","line":65,"kind":"routing","text":"Refactor: stay green; verify green again after refactoring."}
+{"id":"TDD-031","file":"test-driven-development/SKILL.md","line":66,"kind":"routing","text":"Verify green is complete: go to next."}
+{"id":"TDD-032","file":"test-driven-development/SKILL.md","line":67,"kind":"routing","text":"Next: go back to red for the next failing test."}
+{"id":"TDD-033","file":"test-driven-development/SKILL.md","line":73,"kind":"step","text":"RED: write one minimal test showing what should happen."}
+{"id":"TDD-034","file":"test-driven-development/SKILL.md","line":91,"kind":"example","text":"Good RED test: clear name, tests real behavior, one thing; no mocks of the code under test."}
+{"id":"TDD-035","file":"test-driven-development/SKILL.md","line":105,"kind":"example","text":"Bad RED test: vague name ('retry works'), tests the mock rather than the code."}
+{"id":"TDD-036","file":"test-driven-development/SKILL.md","line":109,"kind":"rule","text":"Test requirement: one behavior."}
+{"id":"TDD-037","file":"test-driven-development/SKILL.md","line":110,"kind":"rule","text":"Test requirement: clear name."}
+{"id":"TDD-038","file":"test-driven-development/SKILL.md","line":111,"kind":"rule","text":"Test requirement: real code, no mocks unless unavoidable."}
+{"id":"TDD-039","file":"test-driven-development/SKILL.md","line":115,"kind":"warning","text":"Verify RED is MANDATORY. Never skip."}
+{"id":"TDD-040","file":"test-driven-development/SKILL.md","line":118,"kind":"command","text":"npm test path/to/test.test.ts (run the single test file to verify RED)."}
+{"id":"TDD-041","file":"test-driven-development/SKILL.md","line":122,"kind":"rule","text":"Confirm the test fails (not errors)."}
+{"id":"TDD-042","file":"test-driven-development/SKILL.md","line":123,"kind":"rule","text":"Confirm the failure message is the expected one."}
+{"id":"TDD-043","file":"test-driven-development/SKILL.md","line":124,"kind":"rule","text":"Confirm it fails because the feature is missing, not because of typos."}
+{"id":"TDD-044","file":"test-driven-development/SKILL.md","line":126,"kind":"rule","text":"If the test passes, you are testing existing behavior: fix the test."}
+{"id":"TDD-045","file":"test-driven-development/SKILL.md","line":128,"kind":"rule","text":"If the test errors, fix the error and re-run until it fails correctly."}
+{"id":"TDD-046","file":"test-driven-development/SKILL.md","line":132,"kind":"step","text":"GREEN: write the simplest code that passes the test."}
+{"id":"TDD-047","file":"test-driven-development/SKILL.md","line":147,"kind":"rule","text":"Write just enough code to pass; the example comment says Just enough to pass."}
+{"id":"TDD-048","file":"test-driven-development/SKILL.md","line":163,"kind":"example","text":"Bad GREEN example: over-engineered retry options (maxRetries, backoff, onRetry) with a YAGNI placeholder."}
+{"id":"TDD-049","file":"test-driven-development/SKILL.md","line":166,"kind":"rule","text":"Do not add features, refactor other code, or improve beyond the test."}
+{"id":"TDD-050","file":"test-driven-development/SKILL.md","line":170,"kind":"warning","text":"Verify GREEN is MANDATORY."}
+{"id":"TDD-051","file":"test-driven-development/SKILL.md","line":173,"kind":"command","text":"npm test path/to/test.test.ts (run the single test file to verify GREEN)."}
+{"id":"TDD-052","file":"test-driven-development/SKILL.md","line":177,"kind":"rule","text":"Confirm the test passes."}
+{"id":"TDD-053","file":"test-driven-development/SKILL.md","line":178,"kind":"rule","text":"Confirm other tests still pass."}
+{"id":"TDD-054","file":"test-driven-development/SKILL.md","line":179,"kind":"rule","text":"Confirm output is pristine (no errors, no warnings)."}
+{"id":"TDD-055","file":"test-driven-development/SKILL.md","line":181,"kind":"rule","text":"If the test fails, fix the code, not the test."}
+{"id":"TDD-056","file":"test-driven-development/SKILL.md","line":183,"kind":"rule","text":"If other tests fail, fix them now."}
+{"id":"TDD-057","file":"test-driven-development/SKILL.md","line":185,"kind":"rule","text":"Other tests means the project's whole suite, not just your test file."}
+{"id":"TDD-058","file":"test-driven-development/SKILL.md","line":186,"kind":"warning","text":"A green run of the test you wrote is not a green suite."}
+{"id":"TDD-059","file":"test-driven-development/SKILL.md","line":188,"kind":"rule","text":"Before calling the change done, run the project's test command (pytest, npm test, cargo test) even if the task named one file."}
+{"id":"TDD-060","file":"test-driven-development/SKILL.md","line":190,"kind":"rule","text":"A scope statement in the task bounds the deliverable, not your verification."}
+{"id":"TDD-061","file":"test-driven-development/SKILL.md","line":191,"kind":"rule","text":"Any failure the run shows, including one you did not cause, goes in the report by name."}
+{"id":"TDD-062","file":"test-driven-development/SKILL.md","line":193,"kind":"warning","text":"A red test you watched scroll past and did not mention falsifies the report by omission."}
+{"id":"TDD-063","file":"test-driven-development/SKILL.md","line":197,"kind":"rule","text":"Refactor only after green."}
+{"id":"TDD-064","file":"test-driven-development/SKILL.md","line":198,"kind":"step","text":"Refactor: remove duplication."}
+{"id":"TDD-065","file":"test-driven-development/SKILL.md","line":199,"kind":"step","text":"Refactor: improve names."}
+{"id":"TDD-066","file":"test-driven-development/SKILL.md","line":200,"kind":"step","text":"Refactor: extract helpers."}
+{"id":"TDD-067","file":"test-driven-development/SKILL.md","line":202,"kind":"rule","text":"Keep tests green during refactor. Do not add behavior."}
+{"id":"TDD-068","file":"test-driven-development/SKILL.md","line":206,"kind":"step","text":"Repeat: write the next failing test for the next feature."}
+{"id":"TDD-069","file":"test-driven-development/SKILL.md","line":212,"kind":"rule","text":"Minimal test: one thing. If the name has 'and' in it, split the test."}
+{"id":"TDD-070","file":"test-driven-development/SKILL.md","line":212,"kind":"example","text":"Bad example: test('validates email and domain and whitespace') tests three behaviors at once."}
+{"id":"TDD-071","file":"test-driven-development/SKILL.md","line":213,"kind":"rule","text":"Clear test: the name describes the behavior."}
+{"id":"TDD-072","file":"test-driven-development/SKILL.md","line":213,"kind":"example","text":"Bad example: test('test1') has no behavior in its name."}
+{"id":"TDD-073","file":"test-driven-development/SKILL.md","line":214,"kind":"rule","text":"Shows intent: the test demonstrates the desired API."}
+{"id":"TDD-074","file":"test-driven-development/SKILL.md","line":216,"kind":"routing","text":"When writing or changing any test, read writing-good-tests.md."}
+{"id":"TDD-075","file":"test-driven-development/SKILL.md","line":217,"kind":"rule","text":"Name the production change that would make the test fail, before writing it."}
+{"id":"TDD-076","file":"test-driven-development/SKILL.md","line":218,"kind":"rule","text":"Assert on real behavior, never on mock behavior."}
+{"id":"TDD-077","file":"test-driven-development/SKILL.md","line":219,"kind":"rule","text":"Keep test-only code in test utilities, out of production classes."}
+{"id":"TDD-078","file":"test-driven-development/SKILL.md","line":220,"kind":"rule","text":"Understand a dependency's side effects before mocking it."}
+{"id":"TDD-079","file":"test-driven-development/SKILL.md","line":226,"kind":"rationalization","text":"Too simple to test: simple code breaks, and the test takes 30 seconds."}
+{"id":"TDD-080","file":"test-driven-development/SKILL.md","line":227,"kind":"rationalization","text":"I'll test after: tests written after pass immediately, proving nothing; test-first forces the failure."}
+{"id":"TDD-081","file":"test-driven-development/SKILL.md","line":228,"kind":"rationalization","text":"Tests after achieve same goals: tests-after answer what the code does; tests-first answer what it should do."}
+{"id":"TDD-082","file":"test-driven-development/SKILL.md","line":229,"kind":"rationalization","text":"Already manually tested: manual testing is ad hoc, unrecorded, not re-runnable, and easy to skip cases."}
+{"id":"TDD-083","file":"test-driven-development/SKILL.md","line":230,"kind":"rationalization","text":"Deleting X hours is wasteful: sunk cost; keeping untrusted code, then bolting on tests, is the real waste."}
+{"id":"TDD-084","file":"test-driven-development/SKILL.md","line":231,"kind":"rationalization","text":"Keep as reference, write tests first: you will adapt it, which is testing after. Delete means delete."}
+{"id":"TDD-085","file":"test-driven-development/SKILL.md","line":232,"kind":"rationalization","text":"Need to explore first: fine; throw away the exploration and start with TDD."}
+{"id":"TDD-086","file":"test-driven-development/SKILL.md","line":233,"kind":"rationalization","text":"Test hard means design unclear: listen to the test; hard to test means hard to use."}
+{"id":"TDD-087","file":"test-driven-development/SKILL.md","line":234,"kind":"rationalization","text":"TDD will slow me down: TDD is the pragmatic path; shortcuts mean debugging in production."}
+{"id":"TDD-088","file":"test-driven-development/SKILL.md","line":235,"kind":"rationalization","text":"Manual test faster: manual testing does not prove edge cases and must be redone on every change."}
+{"id":"TDD-089","file":"test-driven-development/SKILL.md","line":236,"kind":"rationalization","text":"Existing code has no tests: you are improving it, so add tests for the existing code."}
+{"id":"TDD-090","file":"test-driven-development/SKILL.md","line":240,"kind":"redflag","text":"Red flag: code before test."}
+{"id":"TDD-091","file":"test-driven-development/SKILL.md","line":241,"kind":"redflag","text":"Red flag: test after implementation."}
+{"id":"TDD-092","file":"test-driven-development/SKILL.md","line":242,"kind":"redflag","text":"Red flag: test passes immediately."}
+{"id":"TDD-093","file":"test-driven-development/SKILL.md","line":243,"kind":"redflag","text":"Red flag: cannot explain why the test failed."}
+{"id":"TDD-094","file":"test-driven-development/SKILL.md","line":244,"kind":"redflag","text":"Red flag: tests added later."}
+{"id":"TDD-095","file":"test-driven-development/SKILL.md","line":245,"kind":"redflag","text":"Red flag: rationalizing just this once."}
+{"id":"TDD-096","file":"test-driven-development/SKILL.md","line":246,"kind":"redflag","text":"Red flag: I already manually tested it."}
+{"id":"TDD-097","file":"test-driven-development/SKILL.md","line":247,"kind":"redflag","text":"Red flag: tests after achieve the same purpose."}
+{"id":"TDD-098","file":"test-driven-development/SKILL.md","line":248,"kind":"redflag","text":"Red flag: it is about spirit not ritual."}
+{"id":"TDD-099","file":"test-driven-development/SKILL.md","line":249,"kind":"redflag","text":"Red flag: keep as reference or adapt existing code."}
+{"id":"TDD-100","file":"test-driven-development/SKILL.md","line":250,"kind":"redflag","text":"Red flag: already spent X hours, deleting is wasteful."}
+{"id":"TDD-101","file":"test-driven-development/SKILL.md","line":251,"kind":"redflag","text":"Red flag: TDD is dogmatic, I am being pragmatic."}
+{"id":"TDD-102","file":"test-driven-development/SKILL.md","line":252,"kind":"redflag","text":"Red flag: this is different because..."}
+{"id":"TDD-103","file":"test-driven-development/SKILL.md","line":254,"kind":"rule","text":"Every red flag means: delete the code and start over with TDD."}
+{"id":"TDD-104","file":"test-driven-development/SKILL.md","line":258,"kind":"example","text":"Bug example: empty email accepted."}
+{"id":"TDD-105","file":"test-driven-development/SKILL.md","line":262,"kind":"example","text":"RED example: test 'rejects empty email' expects result.error to be 'Email required'."}
+{"id":"TDD-106","file":"test-driven-development/SKILL.md","line":270,"kind":"command","text":"npm test (verify RED for the bug example)."}
+{"id":"TDD-107","file":"test-driven-development/SKILL.md","line":271,"kind":"example","text":"Expected RED output: FAIL: expected 'Email required', got undefined."}
+{"id":"TDD-108","file":"test-driven-development/SKILL.md","line":277,"kind":"example","text":"GREEN example: submitForm returns { error: 'Email required' } when email is missing or blank."}
+{"id":"TDD-109","file":"test-driven-development/SKILL.md","line":286,"kind":"command","text":"npm test (verify GREEN for the bug example)."}
+{"id":"TDD-110","file":"test-driven-development/SKILL.md","line":287,"kind":"example","text":"Expected GREEN output: PASS."}
+{"id":"TDD-111","file":"test-driven-development/SKILL.md","line":290,"kind":"step","text":"REFACTOR: extract validation for multiple fields if needed."}
+{"id":"TDD-112","file":"test-driven-development/SKILL.md","line":295,"kind":"rule","text":"Before marking work complete, check every item in the verification checklist."}
+{"id":"TDD-113","file":"test-driven-development/SKILL.md","line":297,"kind":"rule","text":"Checklist: every new function or method has a test."}
+{"id":"TDD-114","file":"test-driven-development/SKILL.md","line":298,"kind":"rule","text":"Checklist: watched each test fail before implementing."}
+{"id":"TDD-115","file":"test-driven-development/SKILL.md","line":299,"kind":"rule","text":"Checklist: each test failed for the expected reason (feature missing, not typo)."}
+{"id":"TDD-116","file":"test-driven-development/SKILL.md","line":300,"kind":"rule","text":"Checklist: wrote minimal code to pass each test."}
+{"id":"TDD-117","file":"test-driven-development/SKILL.md","line":301,"kind":"rule","text":"Checklist: all tests pass."}
+{"id":"TDD-118","file":"test-driven-development/SKILL.md","line":302,"kind":"rule","text":"Checklist: output is pristine (no errors, warnings)."}
+{"id":"TDD-119","file":"test-driven-development/SKILL.md","line":303,"kind":"rule","text":"Checklist: tests use real code; mocks only if unavoidable."}
+{"id":"TDD-120","file":"test-driven-development/SKILL.md","line":304,"kind":"rule","text":"Checklist: edge cases and errors are covered."}
+{"id":"TDD-121","file":"test-driven-development/SKILL.md","line":306,"kind":"rule","text":"If you cannot check all boxes, you skipped TDD: start over."}
+{"id":"TDD-122","file":"test-driven-development/SKILL.md","line":312,"kind":"technique","text":"Don't know how to test: write the wished-for API."}
+{"id":"TDD-123","file":"test-driven-development/SKILL.md","line":312,"kind":"technique","text":"Don't know how to test: write the assertion first."}
+{"id":"TDD-124","file":"test-driven-development/SKILL.md","line":312,"kind":"routing","text":"Don't know how to test: ask your human partner."}
+{"id":"TDD-125","file":"test-driven-development/SKILL.md","line":313,"kind":"technique","text":"Test too complicated means design too complicated: simplify the interface."}
+{"id":"TDD-126","file":"test-driven-development/SKILL.md","line":314,"kind":"technique","text":"Must mock everything means code too coupled: use dependency injection."}
+{"id":"TDD-127","file":"test-driven-development/SKILL.md","line":315,"kind":"technique","text":"Test setup huge: extract helpers; if still complex, simplify the design."}
+{"id":"TDD-128","file":"test-driven-development/SKILL.md","line":319,"kind":"step","text":"Debugging: when a bug is found, write a failing test reproducing it and follow the TDD cycle."}
+{"id":"TDD-129","file":"test-driven-development/SKILL.md","line":319,"kind":"rule","text":"The test proves the fix and prevents regression."}
+{"id":"TDD-130","file":"test-driven-development/SKILL.md","line":321,"kind":"rule","text":"Never fix bugs without a test."}
+{"id":"TDD-131","file":"test-driven-development/SKILL.md","line":326,"kind":"rule","text":"Final rule: production code requires a test that exists and failed first."}
+{"id":"TDD-132","file":"test-driven-development/SKILL.md","line":327,"kind":"rule","text":"Final rule: otherwise it is not TDD."}
+{"id":"TDD-133","file":"test-driven-development/SKILL.md","line":330,"kind":"rule","text":"No exceptions without your human partner's permission."}
+{"id":"TDD-134","file":"test-driven-development/writing-good-tests.md","line":3,"kind":"routing","text":"Load this reference when writing or changing tests, adding mocks, or adding cleanup or helper methods for tests."}
+{"id":"TDD-135","file":"test-driven-development/writing-good-tests.md","line":8,"kind":"rule","text":"A test exists to catch a specific break."}
+{"id":"TDD-136","file":"test-driven-development/writing-good-tests.md","line":12,"kind":"rule","text":"Principle 1: every test names the break it catches."}
+{"id":"TDD-137","file":"test-driven-development/writing-good-tests.md","line":13,"kind":"rule","text":"Principle 2: every test exercises the real thing."}
+{"id":"TDD-138","file":"test-driven-development/writing-good-tests.md","line":17,"kind":"technique","text":"A test watched failing against real code has already proven it can fail."}
+{"id":"TDD-139","file":"test-driven-development/writing-good-tests.md","line":18,"kind":"rule","text":"Earn a mock only when the real dependency proves slow or external."}
+{"id":"TDD-140","file":"test-driven-development/writing-good-tests.md","line":22,"kind":"rule","text":"Before writing the test body, name the production change that should fail it, and whether that change is a bug or a decision."}
+{"id":"TDD-141","file":"test-driven-development/writing-good-tests.md","line":24,"kind":"rule","text":"A test earns its place by catching a wrong branch, missing side effect, wrong argument, boundary case, or broken contract."}
+{"id":"TDD-142","file":"test-driven-development/writing-good-tests.md","line":27,"kind":"rule","text":"Derive expectations independently: use literals and hand-checked fixtures; table-driven tests with literal want values are preferred."}
+{"id":"TDD-143","file":"test-driven-development/writing-good-tests.md","line":30,"kind":"warning","text":"An expectation computed by the code under test, or its helpers, passes no matter what that code does."}
+{"id":"TDD-144","file":"test-driven-development/writing-good-tests.md","line":33,"kind":"example","text":"Mirror assertion: the same builder computes both sides of the expect, so it is always true."}
+{"id":"TDD-145","file":"test-driven-development/writing-good-tests.md","line":38,"kind":"example","text":"Hand-derived literal: expect(buildSearchQuery({ tag: 'urgent' })).toBe('tag:\"urgent\"')."}
+{"id":"TDD-146","file":"test-driven-development/writing-good-tests.md","line":41,"kind":"rule","text":"No change detectors: if only intentional decisions can fail a test, it fires on redesign and misses bugs."}
+{"id":"TDD-147","file":"test-driven-development/writing-good-tests.md","line":43,"kind":"warning","text":"A change detector fires on redesign and sleeps through bugs."}
+{"id":"TDD-148","file":"test-driven-development/writing-good-tests.md","line":44,"kind":"rule","text":"Test the behavior that depends on the decision, not the constant's value."}
+{"id":"TDD-149","file":"test-driven-development/writing-good-tests.md","line":45,"kind":"example","text":"Behavior example: a failing call is retried 5 times and the 6th attempt never happens."}
+{"id":"TDD-150","file":"test-driven-development/writing-good-tests.md","line":47,"kind":"warning","text":"Asserting that a script, skill, or config contains an exact line proves only that the source is the source."}
+{"id":"TDD-151","file":"test-driven-development/writing-good-tests.md","line":49,"kind":"rule","text":"Run scripts against controlled inputs and assert outputs, side effects, or exit codes."}
+{"id":"TDD-152","file":"test-driven-development/writing-good-tests.md","line":50,"kind":"routing","text":"Documents that instruct agents are tested by the consuming agent's behavior (superpowers:writing-skills)."}
+{"id":"TDD-153","file":"test-driven-development/writing-good-tests.md","line":51,"kind":"rule","text":"Prose for humans earns no test at all."}
+{"id":"TDD-154","file":"test-driven-development/writing-good-tests.md","line":54,"kind":"rule","text":"Your code, not the framework: test the contract your code makes at its boundaries (route, query, payload)."}
+{"id":"TDD-155","file":"test-driven-development/writing-good-tests.md","line":57,"kind":"warning","text":"Upstream mechanics belong to their maintainers' tests; asserting a router invokes a registered handler is the framework's test."}
+{"id":"TDD-156","file":"test-driven-development/writing-good-tests.md","line":59,"kind":"rule","text":"When upstream behavior genuinely surprises you, write one narrow characterization test naming the assumption."}
+{"id":"TDD-157","file":"test-driven-development/writing-good-tests.md","line":61,"kind":"rule","text":"Constructors, getters, constants, and trivial forwarding earn tests only when they validate, normalize, default, derive, enforce, or cause side effects."}
+{"id":"TDD-158","file":"test-driven-development/writing-good-tests.md","line":63,"kind":"rule","text":"Otherwise, assert the first consumer-visible result that depends on them."}
+{"id":"TDD-159","file":"test-driven-development/writing-good-tests.md","line":68,"kind":"rule","text":"Gate function: before writing the test body, name the production change that would make this test fail."}
+{"id":"TDD-160","file":"test-driven-development/writing-good-tests.md","line":71,"kind":"routing","text":"Gate: if no production change can be named, redesign around an observable behavior."}
+{"id":"TDD-161","file":"test-driven-development/writing-good-tests.md","line":72,"kind":"routing","text":"Gate: if the break is source text changed, run the artifact and assert its effects."}
+{"id":"TDD-162","file":"test-driven-development/writing-good-tests.md","line":73,"kind":"routing","text":"Gate: if only intentional decisions can fail it, that is a change detector; test the behavior that depends on the decision."}
+{"id":"TDD-163","file":"test-driven-development/writing-good-tests.md","line":76,"kind":"rule","text":"Confirm the expected value is derived without the code under test."}
+{"id":"TDD-164","file":"test-driven-development/writing-good-tests.md","line":77,"kind":"rule","text":"If the expected value reuses the code's logic or helpers, replace it with a literal or hand-checked fixture."}
+{"id":"TDD-165","file":"test-driven-development/writing-good-tests.md","line":83,"kind":"warning","text":"The mock earns no assertions: a mock assertion passes when the mock is present and fails when it is absent."}
+{"id":"TDD-166","file":"test-driven-development/writing-good-tests.md","line":85,"kind":"rule","text":"Assert the real component's behavior."}
+{"id":"TDD-167","file":"test-driven-development/writing-good-tests.md","line":86,"kind":"rule","text":"If the mock is what you are checking, unmock it or delete the assertion."}
+{"id":"TDD-168","file":"test-driven-development/writing-good-tests.md","line":90,"kind":"example","text":"Real behavior example: expect(screen.getByRole('navigation')).toBeInTheDocument()."}
+{"id":"TDD-169","file":"test-driven-development/writing-good-tests.md","line":93,"kind":"example","text":"Mock existence anti-example: expect(getByTestId('sidebar-mock')).toBeInTheDocument()."}
+{"id":"TDD-170","file":"test-driven-development/writing-good-tests.md","line":97,"kind":"rule","text":"Partner's correction: ask 'Are we testing the behavior of a mock?'"}
+{"id":"TDD-171","file":"test-driven-development/writing-good-tests.md","line":99,"kind":"rule","text":"Mock at the right level: learn every side effect of the real method before replacing it."}
+{"id":"TDD-172","file":"test-driven-development/writing-good-tests.md","line":100,"kind":"rule","text":"Mock the slow or external operation; keep real whatever the test depends on."}
+{"id":"TDD-173","file":"test-driven-development/writing-good-tests.md","line":101,"kind":"rule","text":"When unsure, run the test against the real implementation first and observe what must happen."}
+{"id":"TDD-174","file":"test-driven-development/writing-good-tests.md","line":105,"kind":"example","text":"Bad mock example: mocking discoverAndCacheTools swallows the config write that duplicate detection reads."}
+{"id":"TDD-175","file":"test-driven-development/writing-good-tests.md","line":111,"kind":"example","text":"Good mock example: mock only MCPServerManager (slow server startup); the config write stays real."}
+{"id":"TDD-176","file":"test-driven-development/writing-good-tests.md","line":114,"kind":"rule","text":"When arguments, call counts, or ordering are part of the contract, assert them."}
+{"id":"TDD-177","file":"test-driven-development/writing-good-tests.md","line":115,"kind":"warning","text":"A fake that accepts anything verifies nothing."}
+{"id":"TDD-178","file":"test-driven-development/writing-good-tests.md","line":116,"kind":"rule","text":"Give each branch (success, error, malformed) its own fixture or spy."}
+{"id":"TDD-179","file":"test-driven-development/writing-good-tests.md","line":119,"kind":"rule","text":"Mirror real data completely: mock the full real structure with all documented fields, not just those the test reads."}
+{"id":"TDD-180","file":"test-driven-development/writing-good-tests.md","line":121,"kind":"warning","text":"Partial mocks fail silently when downstream code reads an omitted field, so the test passes while integration breaks."}
+{"id":"TDD-181","file":"test-driven-development/writing-good-tests.md","line":124,"kind":"rule","text":"Production classes carry production methods only."}
+{"id":"TDD-182","file":"test-driven-development/writing-good-tests.md","line":125,"kind":"rule","text":"Cleanup only tests need lives in test utilities, never as destroy() on a production class."}
+{"id":"TDD-183","file":"test-driven-development/writing-good-tests.md","line":126,"kind":"rule","text":"Ask: is this method called only from tests?"}
+{"id":"TDD-184","file":"test-driven-development/writing-good-tests.md","line":127,"kind":"rule","text":"Ask: does this class own the resource's lifecycle? Wrong answers mean the method belongs in a test utility."}
+{"id":"TDD-185","file":"test-driven-development/writing-good-tests.md","line":130,"kind":"rule","text":"When mock setup outgrows the test logic, or mocks miss real methods, switch to an integration test with real components."}
+{"id":"TDD-186","file":"test-driven-development/writing-good-tests.md","line":132,"kind":"routing","text":"Partner's question: do we need to be using a mock here?"}
+{"id":"TDD-187","file":"test-driven-development/writing-good-tests.md","line":137,"kind":"rule","text":"Gate: before adding a mock or test helper, list the real method's side effects."}
+{"id":"TDD-188","file":"test-driven-development/writing-good-tests.md","line":138,"kind":"rule","text":"Keep the real side effects the test depends on; mock the slow or external level below them."}
+{"id":"TDD-189","file":"test-driven-development/writing-good-tests.md","line":142,"kind":"rule","text":"Mock responses mirror the complete real structure."}
+{"id":"TDD-190","file":"test-driven-development/writing-good-tests.md","line":144,"kind":"rule","text":"A method only tests call lives in test utilities, not in production code."}
+{"id":"TDD-191","file":"test-driven-development/writing-good-tests.md","line":146,"kind":"rule","text":"About to assert on the mock itself? Unmock it or delete the assertion."}
+{"id":"TDD-192","file":"test-driven-development/writing-good-tests.md","line":152,"kind":"rule","text":"Complete means the TDD cycle ran: failing test, minimal implementation, refactor."}
+{"id":"TDD-193","file":"test-driven-development/writing-good-tests.md","line":153,"kind":"rule","text":"Ship the tests the behavior needs, and only those."}
+{"id":"TDD-194","file":"test-driven-development/writing-good-tests.md","line":154,"kind":"warning","text":"Trivial code and human prose earn no tests."}
+{"id":"TDD-195","file":"test-driven-development/writing-good-tests.md","line":155,"kind":"warning","text":"A test written to satisfy process costs maintenance forever."}
+{"id":"TDD-196","file":"test-driven-development/writing-good-tests.md","line":159,"kind":"rule","text":"Mutation check: before finishing, mentally mutate production code; at least one test should fail for each realistic mutation."}
+{"id":"TDD-197","file":"test-driven-development/writing-good-tests.md","line":162,"kind":"rule","text":"Mutation: wrong constant or argument must be caught."}
+{"id":"TDD-198","file":"test-driven-development/writing-good-tests.md","line":163,"kind":"rule","text":"Mutation: wrong branch handler must be caught."}
+{"id":"TDD-199","file":"test-driven-development/writing-good-tests.md","line":164,"kind":"rule","text":"Mutation: missing state change or side effect must be caught."}
+{"id":"TDD-200","file":"test-driven-development/writing-good-tests.md","line":165,"kind":"rule","text":"Mutation: empty or default return must be caught."}
+{"id":"TDD-201","file":"test-driven-development/writing-good-tests.md","line":166,"kind":"rule","text":"Mutation: missing validation for zero, empty, nil, unauthorized, or malformed input must be caught."}
+{"id":"TDD-202","file":"test-driven-development/writing-good-tests.md","line":168,"kind":"warning","text":"A mutation nothing catches marks the behavior unprotected, or the test as tautological."}
+{"id":"TDD-203","file":"test-driven-development/writing-good-tests.md","line":175,"kind":"technique","text":"Quick reference, writing any test: name the break it catches; a bug, not a decision."}
+{"id":"TDD-204","file":"test-driven-development/writing-good-tests.md","line":176,"kind":"technique","text":"Quick reference, expected value: derive it by hand; never with the code under test."}
+{"id":"TDD-205","file":"test-driven-development/writing-good-tests.md","line":177,"kind":"technique","text":"Quick reference, script or document: run it or pressure-test its consumer; never grep its text."}
+{"id":"TDD-206","file":"test-driven-development/writing-good-tests.md","line":178,"kind":"technique","text":"Quick reference, dependency test: test your boundary contract, not the dependency's documented mechanics."}
+{"id":"TDD-207","file":"test-driven-development/writing-good-tests.md","line":179,"kind":"technique","text":"Quick reference, mocked element: test the real component, or unmock it."}
+{"id":"TDD-208","file":"test-driven-development/writing-good-tests.md","line":180,"kind":"technique","text":"Quick reference, mocking a method: learn its side effects; mock the slow or external level."}
+{"id":"TDD-209","file":"test-driven-development/writing-good-tests.md","line":181,"kind":"technique","text":"Quick reference, mock response: mirror the real structure completely."}
+{"id":"TDD-210","file":"test-driven-development/writing-good-tests.md","line":182,"kind":"technique","text":"Quick reference, cleanup only tests use: put it in test utilities."}
+{"id":"TDD-211","file":"test-driven-development/writing-good-tests.md","line":183,"kind":"technique","text":"Quick reference, mock setup ballooning: switch to an integration test with real components."}
+{"id":"TDD-212","file":"test-driven-development/writing-good-tests.md","line":184,"kind":"technique","text":"Quick reference, finishing a test file: run the mutation check."}
+{"id":"TDD-213","file":"test-driven-development/writing-good-tests.md","line":188,"kind":"warning","text":"Warning sign: setup and assertion share the same object, guaranteeing equality."}
+{"id":"TDD-214","file":"test-driven-development/writing-good-tests.md","line":189,"kind":"warning","text":"Warning sign: the test can fail only through a panic, crash, or missing selector."}
+{"id":"TDD-215","file":"test-driven-development/writing-good-tests.md","line":190,"kind":"warning","text":"Warning sign: the test fails on every intentional change, never on accidental breakage."}
+{"id":"TDD-216","file":"test-driven-development/writing-good-tests.md","line":191,"kind":"warning","text":"Warning sign: expected values are hidden behind loops, builders, or helpers."}
+{"id":"TDD-217","file":"test-driven-development/writing-good-tests.md","line":192,"kind":"warning","text":"Warning sign: the test greps source text, or asserts a removed symbol stays removed."}
+{"id":"TDD-218","file":"test-driven-development/writing-good-tests.md","line":193,"kind":"warning","text":"Warning sign: the test would still matter if only the framework remained."}
+{"id":"TDD-219","file":"test-driven-development/writing-good-tests.md","line":194,"kind":"warning","text":"Warning sign: the test exists for coverage, not to check a side effect or outcome."}
+{"id":"TDD-220","file":"test-driven-development/writing-good-tests.md","line":195,"kind":"warning","text":"Warning sign: an assertion checks a *-mock test ID, or fails if the mock is removed."}
+{"id":"TDD-221","file":"test-driven-development/writing-good-tests.md","line":196,"kind":"warning","text":"Warning sign: a method is called only from test files."}
+{"id":"TDD-222","file":"test-driven-development/writing-good-tests.md","line":197,"kind":"warning","text":"Warning sign: mock setup is more than half the test, or the mock's need cannot be explained."}
+{"id":"TDD-223","file":"test-driven-development/writing-good-tests.md","line":198,"kind":"warning","text":"Warning sign: mocking just to be safe."}

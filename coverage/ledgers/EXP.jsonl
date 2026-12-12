@@ -1,0 +1,316 @@
+{"id": "EXP-001", "file": "SKILL.md", "line": 3, "kind": "routing", "text": "Triggers on /explain, requests for an explainer, breakdown in STE or ASD-STE100, a diagram or schematic, an interactive page, or a 3b1b-style video."}
+{"id": "EXP-002", "file": "SKILL.md", "line": 3, "kind": "routing", "text": "Also triggers on Russian requests such as 'объясни через схему', 'объясни на STE', 'сделай видео-объяснение'."}
+{"id": "EXP-003", "file": "SKILL.md", "line": 3, "kind": "routing", "text": "Do NOT use for a quick one-line answer."}
+{"id": "EXP-004", "file": "SKILL.md", "line": 3, "kind": "routing", "text": "Do NOT use for editing the user's own prose."}
+{"id": "EXP-005", "file": "SKILL.md", "line": 3, "kind": "routing", "text": "Do NOT use for diagrams that belong inside the codebase, such as README mermaid or architecture docs."}
+{"id": "EXP-006", "file": "SKILL.md", "line": 8, "kind": "rule", "text": "Climb a ladder of formats; each rung is easier to absorb than the last."}
+{"id": "EXP-007", "file": "SKILL.md", "line": 13, "kind": "routing", "text": "Rung 1 mode ste (strict ASD-STE100) is best for procedures, specs, and anything that must be exact."}
+{"id": "EXP-008", "file": "SKILL.md", "line": 14, "kind": "routing", "text": "Rung 1 mode ste80 (80 percent STE, default) is best for normal explanations in chat."}
+{"id": "EXP-009", "file": "SKILL.md", "line": 15, "kind": "routing", "text": "Rung 2 mode diagram (technical-sheet HTML with inline SVG) is best for structure, flows, comparisons, how it fits."}
+{"id": "EXP-010", "file": "SKILL.md", "line": 16, "kind": "routing", "text": "Rung 3 mode html (interactive single-file page) is best for things with parameters, steps, or state to play with."}
+{"id": "EXP-011", "file": "SKILL.md", "line": 17, "kind": "routing", "text": "Rung 4 mode video (3Blue1Brown-style MP4 with narration) is best for intuition, math, and a story told step by step."}
+{"id": "EXP-012", "file": "SKILL.md", "line": 21, "kind": "format", "text": "Arguments: /explain <topic> [ste|ste80|diagram|html|video] [--lang <code>] [--voice <name>] [--engine elevenlabs|kokoro|piper]."}
+{"id": "EXP-013", "file": "SKILL.md", "line": 23, "kind": "routing", "text": "If the user named a mode, or said схема, страница, видео or STE, use that mode."}
+{"id": "EXP-014", "file": "SKILL.md", "line": 24, "kind": "rule", "text": "With no mode given, pick the highest rung that the topic earns."}
+{"id": "EXP-015", "file": "SKILL.md", "line": 24, "kind": "format", "text": "State which rung was picked in one line."}
+{"id": "EXP-016", "file": "SKILL.md", "line": 25, "kind": "routing", "text": "A short factual question maps to ste80 in chat."}
+{"id": "EXP-017", "file": "SKILL.md", "line": 26, "kind": "routing", "text": "A system with parts and connections maps to diagram."}
+{"id": "EXP-018", "file": "SKILL.md", "line": 27, "kind": "routing", "text": "A process with knobs, inputs, or stages the reader should try maps to html."}
+{"id": "EXP-019", "file": "SKILL.md", "line": 28, "kind": "routing", "text": "An idea needing intuition over time, with depth requested (math, algorithms, physics, ML), maps to video."}
+{"id": "EXP-020", "file": "SKILL.md", "line": 29, "kind": "rule", "text": "If unsure between two rungs, pick the lower one and offer the next rung in one line at the end."}
+{"id": "EXP-021", "file": "SKILL.md", "line": 33, "kind": "rule", "text": "Keep every fact; controlled language changes the form, never the content."}
+{"id": "EXP-022", "file": "SKILL.md", "line": 34, "kind": "step", "text": "Before finishing, compare output with the source and restore any fact, number, caveat, or condition that was dropped."}
+{"id": "EXP-023", "file": "SKILL.md", "line": 35, "kind": "warning", "text": "Simplified writing has a known failure mode: it quietly loses detail. Check for it every time."}
+{"id": "EXP-024", "file": "SKILL.md", "line": 36, "kind": "rule", "text": "Read the source first (code, file, URL, paper); do not explain from memory when the source is available."}
+{"id": "EXP-025", "file": "SKILL.md", "line": 38, "kind": "rule", "text": "All prose in every mode (diagram labels, page copy, video narration) is written in ste80 unless the user asked for ste."}
+{"id": "EXP-026", "file": "SKILL.md", "line": 39, "kind": "step", "text": "Read references/ste100.md once per session before writing STE-style text."}
+{"id": "EXP-027", "file": "SKILL.md", "line": 40, "kind": "rule", "text": "If the user writes in another language, answer in that language and apply the same STE principles."}
+{"id": "EXP-028", "file": "SKILL.md", "line": 42, "kind": "rule", "text": "Files go to explainers/<slug>/ in the current working directory, slug in short kebab-case, unless the user named another place."}
+{"id": "EXP-029", "file": "SKILL.md", "line": 43, "kind": "rule", "text": "Text in chat needs no file."}
+{"id": "EXP-030", "file": "SKILL.md", "line": 44, "kind": "step", "text": "Open the result with start (Windows), open (macOS), or xdg-open (Linux), and tell the user the path."}
+{"id": "EXP-031", "file": "SKILL.md", "line": 45, "kind": "step", "text": "Verify before handover: look at the output; open the page in a browser tool or view the video stills."}
+{"id": "EXP-032", "file": "SKILL.md", "line": 46, "kind": "rule", "text": "Fix overlaps, clipped text, and wrong facts before reporting."}
+{"id": "EXP-033", "file": "SKILL.md", "line": 50, "kind": "step", "text": "For ste and ste80, read references/ste100.md first, then write."}
+{"id": "EXP-034", "file": "SKILL.md", "line": 52, "kind": "rule", "text": "ste80 is the default for chat: short sentences, active voice, one idea per sentence, plain words."}
+{"id": "EXP-035", "file": "SKILL.md", "line": 53, "kind": "rule", "text": "ste is strict: write the text to a file, lint it, and fix every error."}
+{"id": "EXP-036", "file": "SKILL.md", "line": 55, "kind": "command", "text": "python scripts/ste_lint.py draft.md --mode strict"}
+{"id": "EXP-037", "file": "SKILL.md", "line": 57, "kind": "rule", "text": "scripts/ is next to SKILL.md; any Python 3.8+ works, and the linter uses only the standard library."}
+{"id": "EXP-038", "file": "SKILL.md", "line": 61, "kind": "step", "text": "For diagram mode, read references/diagram.md and copy assets/sheet-template.html to explainers/<slug>/diagram.html."}
+{"id": "EXP-039", "file": "SKILL.md", "line": 62, "kind": "rule", "text": "Replace the sample panels in the template; the style is an engineering drawing sheet."}
+{"id": "EXP-040", "file": "SKILL.md", "line": 63, "kind": "format", "text": "The sheet has a zone border, lettered panels, annotated callouts, and a title block."}
+{"id": "EXP-041", "file": "SKILL.md", "line": 63, "kind": "routing", "text": "For a quick answer in chat, a Mermaid block is fine."}
+{"id": "EXP-042", "file": "SKILL.md", "line": 64, "kind": "rule", "text": "After a Mermaid answer, say that the full sheet is one command away."}
+{"id": "EXP-043", "file": "SKILL.md", "line": 68, "kind": "step", "text": "For html mode, read references/html.md and write one self-contained explainers/<slug>/index.html."}
+{"id": "EXP-044", "file": "SKILL.md", "line": 68, "kind": "rule", "text": "The html page needs real interaction (sliders driving a live model, step-through, hover definitions) and no build step."}
+{"id": "EXP-045", "file": "SKILL.md", "line": 73, "kind": "step", "text": "For video mode, read references/video.md before writing anything."}
+{"id": "EXP-046", "file": "SKILL.md", "line": 75, "kind": "command", "text": "Check the toolchain with: python scripts/doctor.py"}
+{"id": "EXP-047", "file": "SKILL.md", "line": 76, "kind": "warning", "text": "If video setup is missing, tell the user it downloads about 400 MB (Manim, Kokoro voice model) before running setup."}
+{"id": "EXP-048", "file": "SKILL.md", "line": 77, "kind": "command", "text": "Run python scripts/setup.py; it installs uv first if needed."}
+{"id": "EXP-049", "file": "SKILL.md", "line": 78, "kind": "command", "text": "With no system Python, run: uv run --no-project --python 3.12 scripts/setup.py"}
+{"id": "EXP-050", "file": "SKILL.md", "line": 79, "kind": "step", "text": "Write explainers/<slug>/narration.json as the script, split into segments."}
+{"id": "EXP-051", "file": "SKILL.md", "line": 80, "kind": "command", "text": "Make the voice track with: $PY scripts/tts.py explainers/<slug>/narration.json"}
+{"id": "EXP-052", "file": "SKILL.md", "line": 81, "kind": "routing", "text": "tts uses ElevenLabs if ELEVENLABS_API_KEY is set; otherwise free local Kokoro or Piper."}
+{"id": "EXP-053", "file": "SKILL.md", "line": 82, "kind": "step", "text": "Write explainers/<slug>/scene.py in Manim, synced to the audio with narrate.py."}
+{"id": "EXP-054", "file": "SKILL.md", "line": 83, "kind": "command", "text": "Draft render: $PY scripts/render.py explainers/<slug>/scene.py --quality l"}
+{"id": "EXP-055", "file": "SKILL.md", "line": 83, "kind": "step", "text": "View the stills, fix problems, then render the final with --quality h."}
+{"id": "EXP-056", "file": "SKILL.md", "line": 85, "kind": "rule", "text": "$PY is the video environment's Python; python scripts/doctor.py prints its path."}
+{"id": "EXP-057", "file": "references/video.md", "line": 3, "kind": "rule", "text": "Video mode is a 3b1b-style narrated explainer, voiced by ElevenLabs or free local TTS (Kokoro, Piper)."}
+{"id": "EXP-058", "file": "references/video.md", "line": 7, "kind": "step", "text": "Pipeline: narration.json, then tts.py, then scene.py, then render.py (MP4, SRT, stills), then view stills, fix, final render."}
+{"id": "EXP-059", "file": "references/video.md", "line": 10, "kind": "rule", "text": "Run all video commands from the skill folder or with full paths."}
+{"id": "EXP-060", "file": "references/video.md", "line": 11, "kind": "rule", "text": "$PY is the video venv Python that doctor.py prints."}
+{"id": "EXP-061", "file": "references/video.md", "line": 12, "kind": "format", "text": "Windows $PY path: %USERPROFILE%\\.cache\\explain-skill\\venv\\Scripts\\python.exe"}
+{"id": "EXP-062", "file": "references/video.md", "line": 13, "kind": "format", "text": "macOS and Linux $PY path: ~/.cache/explain-skill/venv/bin/python"}
+{"id": "EXP-063", "file": "references/video.md", "line": 18, "kind": "command", "text": "python scripts/doctor.py checks the toolchain."}
+{"id": "EXP-064", "file": "references/video.md", "line": 18, "kind": "threshold", "text": "doctor.py exit code 2 means the video venv is missing or broken."}
+{"id": "EXP-065", "file": "references/video.md", "line": 20, "kind": "warning", "text": "If missing, tell the user that setup downloads about 400 MB before running setup."}
+{"id": "EXP-066", "file": "references/video.md", "line": 22, "kind": "command", "text": "python scripts/setup.py (installs uv first if needed)."}
+{"id": "EXP-067", "file": "references/video.md", "line": 24, "kind": "command", "text": "With no system Python: uv run --no-project --python 3.12 scripts/setup.py"}
+{"id": "EXP-068", "file": "references/video.md", "line": 26, "kind": "routing", "text": "tts.py --engine auto picks the voice engine from the table below."}
+{"id": "EXP-069", "file": "references/video.md", "line": 30, "kind": "routing", "text": "elevenlabs is used when ELEVENLABS_API_KEY is set: paid, best voice, any language."}
+{"id": "EXP-070", "file": "references/video.md", "line": 31, "kind": "routing", "text": "kokoro is used with no key for en, es, fr, it, pt, hi, ja, zh: free, local CPU, very good English."}
+{"id": "EXP-071", "file": "references/video.md", "line": 32, "kind": "routing", "text": "piper is used with no key for ru, uk, de, pl or any --voice: free, local CPU, clear but flatter."}
+{"id": "EXP-072", "file": "references/video.md", "line": 34, "kind": "warning", "text": "Never print, log, or write the API key into a file; read it from the environment only."}
+{"id": "EXP-073", "file": "references/video.md", "line": 38, "kind": "rule", "text": "Write a short plan before any code: one visual idea transforms on screen while the narration explains why."}
+{"id": "EXP-074", "file": "references/video.md", "line": 41, "kind": "step", "text": "Plan step 1: state the question, one sentence the viewer wants answered, and open with it."}
+{"id": "EXP-075", "file": "references/video.md", "line": 42, "kind": "step", "text": "Plan step 2: choose one picture that holds the answer; most of the video transforms this picture."}
+{"id": "EXP-076", "file": "references/video.md", "line": 44, "kind": "rule", "text": "Concrete before abstract: start with a specific example with real numbers; generalize after."}
+{"id": "EXP-077", "file": "references/video.md", "line": 45, "kind": "rule", "text": "Use 4-10 beats, each 1-3 sentences and one visual change."}
+{"id": "EXP-078", "file": "references/video.md", "line": 46, "kind": "technique", "text": "Typical arc: hook, concrete example, mechanism step by step, surprising consequence, recap."}
+{"id": "EXP-079", "file": "references/video.md", "line": 47, "kind": "threshold", "text": "Length 45-120 seconds unless the user asks for more; about 150 spoken words per minute."}
+{"id": "EXP-080", "file": "references/video.md", "line": 51, "kind": "format", "text": "narration.json has title, lang, a per-engine voice map, and segments with id, text, and optional pause."}
+{"id": "EXP-081", "file": "references/video.md", "line": 63, "kind": "rule", "text": "Narration is STE-80: short sentences, active voice, one idea per sentence, one term per concept."}
+{"id": "EXP-082", "file": "references/video.md", "line": 64, "kind": "technique", "text": "STE-80 narration is also what sounds best from a TTS engine."}
+{"id": "EXP-083", "file": "references/video.md", "line": 65, "kind": "rule", "text": "Write numbers and symbols as they are spoken: 'two point five', 'T equals zero point three', 'x squared'."}
+{"id": "EXP-084", "file": "references/video.md", "line": 66, "kind": "warning", "text": "TTS engines read 2.5x and e^x badly."}
+{"id": "EXP-085", "file": "references/video.md", "line": 67, "kind": "threshold", "text": "pause is silence after the clip in seconds (default 0.3); use 0.5-1.0 before a new idea."}
+{"id": "EXP-086", "file": "references/video.md", "line": 68, "kind": "format", "text": "voice can be a string or a per-engine map; Kokoro picks: af_heart (default), am_michael, bm_george."}
+{"id": "EXP-087", "file": "references/video.md", "line": 69, "kind": "format", "text": "Piper picks: ru_RU-dmitri-medium (default for ru) and ru_RU-irina-medium."}
+{"id": "EXP-088", "file": "references/video.md", "line": 70, "kind": "format", "text": "lang is the narration language; for Russian use lang ru (Piper, or ElevenLabs if a key is set)."}
+{"id": "EXP-089", "file": "references/video.md", "line": 74, "kind": "command", "text": "Make the audio with: $PY scripts/tts.py explainers/<slug>/narration.json"}
+{"id": "EXP-090", "file": "references/video.md", "line": 76, "kind": "rule", "text": "tts.py prints duration and words per minute per clip; edited clips are re-made, unchanged clips are cached."}
+{"id": "EXP-091", "file": "references/video.md", "line": 80, "kind": "step", "text": "Start scene.py from assets/video/example/scene.py."}
+{"id": "EXP-092", "file": "references/video.md", "line": 82, "kind": "rule", "text": "Sync: wrap each beat in with say('<id>') as seg; leaving the block waits for the clip to end."}
+{"id": "EXP-093", "file": "references/video.md", "line": 83, "kind": "rule", "text": "Keep animations in a block shorter than seg.duration; use seg.left() to fill the rest of the clip."}
+{"id": "EXP-094", "file": "references/video.md", "line": 85, "kind": "example", "text": "Example scene.py: Explainer(Scene) sets background #0f1115, creates Narration, and wraps beats in with say blocks."}
+{"id": "EXP-095", "file": "references/video.md", "line": 99, "kind": "rule", "text": "Dark background #0f1115, white text, one accent family: BLUE main object, YELLOW watch this, RED/GREEN bad or good."}
+{"id": "EXP-096", "file": "references/video.md", "line": 100, "kind": "rule", "text": "Same concept gets the same color for the whole video."}
+{"id": "EXP-097", "file": "references/video.md", "line": 101, "kind": "rule", "text": "Transform, do not cut: use ReplacementTransform, TransformMatchingShapes, ValueTracker with always_redraw, or .animate."}
+{"id": "EXP-098", "file": "references/video.md", "line": 102, "kind": "rule", "text": "The viewer should see where every new thing comes from."}
+{"id": "EXP-099", "file": "references/video.md", "line": 103, "kind": "rule", "text": "The math is real: compute positions with numpy from the real formula; do not fake a curve."}
+{"id": "EXP-100", "file": "references/video.md", "line": 104, "kind": "rule", "text": "Little text on screen: the voice carries the words; screen holds a title, labels, and at most one formula."}
+{"id": "EXP-101", "file": "references/video.md", "line": 105, "kind": "technique", "text": "Guide the eye: use Indicate, Circumscribe, Flash, or a color change on the thing the narration names, at that moment."}
+{"id": "EXP-102", "file": "references/video.md", "line": 107, "kind": "rule", "text": "One idea on screen at a time; clear the old picture with FadeOut before a new topic."}
+{"id": "EXP-103", "file": "references/video.md", "line": 108, "kind": "threshold", "text": "Motion speed 0.6-2 s per animation; use LaggedStart for groups."}
+{"id": "EXP-104", "file": "references/video.md", "line": 108, "kind": "rule", "text": "No spin or bounce effects."}
+{"id": "EXP-105", "file": "references/video.md", "line": 109, "kind": "rule", "text": "No characters or mascots from other creators (no pi creatures); make the style, not a copy."}
+{"id": "EXP-106", "file": "references/video.md", "line": 111, "kind": "threshold", "text": "Frame is 14.2 x 8 units centered at origin: x -7.1 to 7.1, y -4 to 4."}
+{"id": "EXP-107", "file": "references/video.md", "line": 112, "kind": "threshold", "text": "Keep content inside x +-6.5 and y +-3.6; title at to_edge(UP, buff=0.45)."}
+{"id": "EXP-108", "file": "references/video.md", "line": 113, "kind": "rule", "text": "Position with next_to, arrange, to_edge, and VGroup, not by eye-balled numbers alone."}
+{"id": "EXP-109", "file": "references/video.md", "line": 114, "kind": "threshold", "text": "Text font_size 24-48; a 40-character line at size 40 is about 10 units wide."}
+{"id": "EXP-110", "file": "references/video.md", "line": 116, "kind": "rule", "text": "No LaTeX by default: MathTex, Tex, DecimalNumber, Integer, and NumberLine/Axes number labels need a LaTeX install."}
+{"id": "EXP-111", "file": "references/video.md", "line": 117, "kind": "routing", "text": "If doctor.py says LaTeX: no, use Text, MarkupText (e<sup>x</sup>, x<sub>i</sub>), and always_redraw for live numbers."}
+{"id": "EXP-112", "file": "references/video.md", "line": 118, "kind": "rule", "text": "Without LaTeX, place axis labels yourself."}
+{"id": "EXP-113", "file": "references/video.md", "line": 123, "kind": "command", "text": "Draft render: $PY scripts/render.py explainers/<slug>/scene.py --quality l (480p15, fast)."}
+{"id": "EXP-114", "file": "references/video.md", "line": 125, "kind": "format", "text": "Render writes <slug>-draft.mp4, <slug>-draft.srt, and 6 stills in stills/."}
+{"id": "EXP-115", "file": "references/video.md", "line": 125, "kind": "step", "text": "Open every still (Read the PNG) before deciding anything is fine."}
+{"id": "EXP-116", "file": "references/video.md", "line": 127, "kind": "rule", "text": "Check: no text overlaps another object or leaves the frame."}
+{"id": "EXP-117", "file": "references/video.md", "line": 128, "kind": "rule", "text": "Check: every frame has something to look at; no empty black frames."}
+{"id": "EXP-118", "file": "references/video.md", "line": 129, "kind": "rule", "text": "Check: the highlighted object matches what the narration says at that moment."}
+{"id": "EXP-119", "file": "references/video.md", "line": 130, "kind": "rule", "text": "Check: render output shows audio: yes, with no 'used N of M segments' warning."}
+{"id": "EXP-120", "file": "references/video.md", "line": 132, "kind": "step", "text": "Fix problems, render the draft again, then make the final."}
+{"id": "EXP-121", "file": "references/video.md", "line": 134, "kind": "command", "text": "Final render: $PY scripts/render.py explainers/<slug>/scene.py --quality h --open (1080p60)."}
+{"id": "EXP-122", "file": "references/video.md", "line": 137, "kind": "format", "text": "Report to the user: MP4 path, its length, voice engine used, and SRT path, which is ready to upload as captions."}
+{"id": "EXP-123", "file": "references/video.md", "line": 143, "kind": "warning", "text": "FileNotFoundError: latex means MathTex, Tex, or DecimalNumber was used; switch to Text or MarkupText."}
+{"id": "EXP-124", "file": "references/video.md", "line": 144, "kind": "warning", "text": "manifest.json not found: run tts.py first, or make sure the scene is in the folder with audio/."}
+{"id": "EXP-125", "file": "references/video.md", "line": 145, "kind": "warning", "text": "No module named narrate: run through render.py, not manim directly, because it sets PYTHONPATH."}
+{"id": "EXP-126", "file": "references/video.md", "line": 146, "kind": "warning", "text": "Voice starts late or gaps appear: animations in a block are longer than the clip; shorten run_time."}
+{"id": "EXP-127", "file": "references/video.md", "line": 147, "kind": "warning", "text": "Ghost shapes: ReplacementTransform(a, group[0]) adds group[0] to the scene; remove the parts, not the group."}
+{"id": "EXP-128", "file": "references/video.md", "line": 148, "kind": "warning", "text": "Labels touch the frame edge: keep content inside x +-6.5; measure with mob.get_left()[0] and mob.width."}
+{"id": "EXP-129", "file": "references/video.md", "line": 149, "kind": "warning", "text": "ElevenLabs HTTP 401, 402, or 429 means key wrong, quota out, or rate limit; re-run with --engine kokoro."}
+{"id": "EXP-130", "file": "references/video.md", "line": 150, "kind": "warning", "text": "Linux pycairo or manimpango build fails: install libcairo2-dev, libpango1.0-dev, pkg-config, python3-dev."}
+{"id": "EXP-131", "file": "references/diagram.md", "line": 3, "kind": "technique", "text": "Ask the LLM for a diagram instead of prose; diagrams are easier to process, parse, and understand."}
+{"id": "EXP-132", "file": "references/diagram.md", "line": 6, "kind": "format", "text": "Output is one HTML file that looks like an engineering drawing sheet, with a zone border (1-8, A-D)."}
+{"id": "EXP-133", "file": "references/diagram.md", "line": 7, "kind": "format", "text": "The sheet has lettered panels, blue annotations, red for not-this, and a title block."}
+{"id": "EXP-134", "file": "references/diagram.md", "line": 7, "kind": "format", "text": "The sheet prints on A3 landscape and works in light and dark mode."}
+{"id": "EXP-135", "file": "references/diagram.md", "line": 8, "kind": "format", "text": "The sheet stacks to one column on a phone."}
+{"id": "EXP-136", "file": "references/diagram.md", "line": 12, "kind": "step", "text": "Find the structure first, before drawing: list the parts, the connections, and the one thing the reader must see."}
+{"id": "EXP-137", "file": "references/diagram.md", "line": 13, "kind": "step", "text": "Write down the parts as nouns, for yourself, not the user."}
+{"id": "EXP-138", "file": "references/diagram.md", "line": 14, "kind": "step", "text": "Write down how the parts connect as verbs and arrows."}
+{"id": "EXP-139", "file": "references/diagram.md", "line": 15, "kind": "rule", "text": "The one thing the reader must see goes in panel A, top left, biggest."}
+{"id": "EXP-140", "file": "references/diagram.md", "line": 16, "kind": "rule", "text": "Plan 4-6 panels, one question per panel."}
+{"id": "EXP-141", "file": "references/diagram.md", "line": 17, "kind": "format", "text": "Panel A: structure or flow, the main figure as inline SVG."}
+{"id": "EXP-142", "file": "references/diagram.md", "line": 18, "kind": "format", "text": "Panel B: anatomy, one real example annotated with callouts."}
+{"id": "EXP-143", "file": "references/diagram.md", "line": 19, "kind": "format", "text": "Panel C: comparison or reference table using table.spec with .ok and .no marks."}
+{"id": "EXP-144", "file": "references/diagram.md", "line": 20, "kind": "format", "text": "Panel D: numbers such as limits, sizes, and costs shown as gauges (.gauge)."}
+{"id": "EXP-145", "file": "references/diagram.md", "line": 21, "kind": "format", "text": "Panel E: sequence as a timeline or numbered steps."}
+{"id": "EXP-146", "file": "references/diagram.md", "line": 22, "kind": "format", "text": "Panel F: title block with title, subject, source, date, and sheet number; always keep it."}
+{"id": "EXP-147", "file": "references/diagram.md", "line": 23, "kind": "step", "text": "Copy assets/sheet-template.html to explainers/<slug>/diagram.html."}
+{"id": "EXP-148", "file": "references/diagram.md", "line": 24, "kind": "rule", "text": "Keep the style block, the frame, and the components; replace the sample panels."}
+{"id": "EXP-149", "file": "references/diagram.md", "line": 25, "kind": "rule", "text": "Change the title to a 2-4 word name."}
+{"id": "EXP-150", "file": "references/diagram.md", "line": 26, "kind": "step", "text": "Draw panel A as inline SVG with hand-placed coordinates."}
+{"id": "EXP-151", "file": "references/diagram.md", "line": 27, "kind": "format", "text": "Template SVG classes: .box (part), .key (blue fill), .thin (lines), .lead (blue leader), .ann (blue annotation), .mono (grey labels)."}
+{"id": "EXP-152", "file": "references/diagram.md", "line": 28, "kind": "command", "text": "Use marker-end=\"url(#arrow)\" for arrows."}
+{"id": "EXP-153", "file": "references/diagram.md", "line": 29, "kind": "step", "text": "Open the file and fix every overlap, clipped label, and arrow that crosses a box."}
+{"id": "EXP-154", "file": "references/diagram.md", "line": 33, "kind": "threshold", "text": "Panel grid has 12 columns using s4, s5, s6, s7, s8, s12 classes; each row must sum to 12."}
+{"id": "EXP-155", "file": "references/diagram.md", "line": 34, "kind": "threshold", "text": "Below 980 px wide, every panel takes the full width."}
+{"id": "EXP-156", "file": "references/diagram.md", "line": 38, "kind": "rule", "text": "One idea per panel; if a panel needs a paragraph, split it into two panels."}
+{"id": "EXP-157", "file": "references/diagram.md", "line": 39, "kind": "rule", "text": "Labels are words in STE-80: short, specific, active, such as 'Sends token', not 'Token is sent'."}
+{"id": "EXP-158", "file": "references/diagram.md", "line": 40, "kind": "rule", "text": "Show a real example: real command, number, or file name from the source; never foo/bar."}
+{"id": "EXP-159", "file": "references/diagram.md", "line": 41, "kind": "rule", "text": "Annotate, do not caption: point at the exact part with a leader line or underline callout."}
+{"id": "EXP-160", "file": "references/diagram.md", "line": 42, "kind": "format", "text": "Callout markup is span class m with data-n label; use .lo to drop a label one row when labels collide."}
+{"id": "EXP-161", "file": "references/diagram.md", "line": 43, "kind": "rule", "text": "Color has meaning: black is structure, blue is annotation or key part, red is wrong or not-this."}
+{"id": "EXP-162", "file": "references/diagram.md", "line": 44, "kind": "rule", "text": "Do not add other colors."}
+{"id": "EXP-163", "file": "references/diagram.md", "line": 45, "kind": "threshold", "text": "SVG text: set font-size on each text element, keeping it between 9 and 15."}
+{"id": "EXP-164", "file": "references/diagram.md", "line": 46, "kind": "threshold", "text": "Leave 8 px clear around every label; estimate width as 0.6 x font-size x characters."}
+{"id": "EXP-165", "file": "references/diagram.md", "line": 47, "kind": "rule", "text": "No decoration: no gradients, shadows, icons, or emoji."}
+{"id": "EXP-166", "file": "references/diagram.md", "line": 53, "kind": "example", "text": "Box-with-label SVG pattern: translated g, rect class box, title text at font-size 14, mono subtitle at font-size 10."}
+{"id": "EXP-167", "file": "references/diagram.md", "line": 60, "kind": "example", "text": "Arrow pattern: lead line with marker-end arrow between boxes, with an ann label above it."}
+{"id": "EXP-168", "file": "references/diagram.md", "line": 66, "kind": "example", "text": "Tree connector pattern: parent at top, children below, drawn with a thin path."}
+{"id": "EXP-169", "file": "references/diagram.md", "line": 73, "kind": "routing", "text": "For a fast answer inside chat, a Mermaid block is fine."}
+{"id": "EXP-170", "file": "references/diagram.md", "line": 77, "kind": "example", "text": "Mermaid example: flowchart LR from Prompt to Tokenizer, Transformer, Sampler, and Text."}
+{"id": "EXP-171", "file": "references/diagram.md", "line": 80, "kind": "rule", "text": "After a Mermaid answer, offer the full sheet in one line."}
+{"id": "EXP-172", "file": "references/ste100.md", "line": 3, "kind": "rule", "text": "ASD-STE100 is a controlled language; AECMA started it in 1979 for aircraft maintenance manuals."}
+{"id": "EXP-173", "file": "references/ste100.md", "line": 4, "kind": "rule", "text": "STE lets a reader who has English as a second language read a procedure one way only; now also used in defence and rail."}
+{"id": "EXP-174", "file": "references/ste100.md", "line": 7, "kind": "rule", "text": "Part 1 writing rules have nine sections: words, noun clusters, verbs, sentences, procedures, descriptive, safety, punctuation, writing practices."}
+{"id": "EXP-175", "file": "references/ste100.md", "line": 9, "kind": "rule", "text": "Part 2 dictionary has about 900 approved words; each has one meaning and one part of speech."}
+{"id": "EXP-176", "file": "references/ste100.md", "line": 10, "kind": "rule", "text": "You can also use technical names and technical verbs of your own field."}
+{"id": "EXP-177", "file": "references/ste100.md", "line": 12, "kind": "warning", "text": "The official specification is a free download from asd-ste100.org."}
+{"id": "EXP-178", "file": "references/ste100.md", "line": 13, "kind": "warning", "text": "This file is a working summary written for this skill, not a copy of the specification."}
+{"id": "EXP-179", "file": "references/ste100.md", "line": 20, "kind": "rule", "text": "Strict word rule 1: use approved words, technical names, and technical verbs only."}
+{"id": "EXP-180", "file": "references/ste100.md", "line": 21, "kind": "rule", "text": "Strict word rule 2: use a word only in its approved meaning and part of speech."}
+{"id": "EXP-181", "file": "references/ste100.md", "line": 21, "kind": "example", "text": "'Close' is a verb ('Close the valve'), not an adjective meaning near."}
+{"id": "EXP-182", "file": "references/ste100.md", "line": 22, "kind": "rule", "text": "Do not use 'test' as a noun in a procedure if a verb does the job."}
+{"id": "EXP-183", "file": "references/ste100.md", "line": 23, "kind": "rule", "text": "Strict word rule 3: one word for one thing; do not vary pump, unit, device for style."}
+{"id": "EXP-184", "file": "references/ste100.md", "line": 24, "kind": "rule", "text": "Keep the small words the, a, this, that; do not delete them to shorten text."}
+{"id": "EXP-185", "file": "references/ste100.md", "line": 25, "kind": "rule", "text": "Do not use phrasal verbs such as set up, carry out, fill in; use one verb such as install, do, write."}
+{"id": "EXP-186", "file": "references/ste100.md", "line": 26, "kind": "rule", "text": "Do not use slang, idioms, metaphors, or contractions."}
+{"id": "EXP-187", "file": "references/ste100.md", "line": 29, "kind": "threshold", "text": "A noun cluster has three words maximum; break a longer cluster with a preposition."}
+{"id": "EXP-188", "file": "references/ste100.md", "line": 30, "kind": "example", "text": "Break a long cluster: 'pressure of the hydraulic pump in the left system'."}
+{"id": "EXP-189", "file": "references/ste100.md", "line": 33, "kind": "rule", "text": "Verb rule 8: only approved verb forms are allowed; the table lists each form and its status."}
+{"id": "EXP-190", "file": "references/ste100.md", "line": 37, "kind": "rule", "text": "Imperative (command) form, for example 'Close the valve.', is approved."}
+{"id": "EXP-191", "file": "references/ste100.md", "line": 38, "kind": "rule", "text": "Simple present form, for example 'The valve closes.', is approved."}
+{"id": "EXP-192", "file": "references/ste100.md", "line": 39, "kind": "rule", "text": "Simple past form, for example 'The valve closed.', is approved."}
+{"id": "EXP-193", "file": "references/ste100.md", "line": 40, "kind": "rule", "text": "Simple future form, for example 'The valve will close.', is approved."}
+{"id": "EXP-194", "file": "references/ste100.md", "line": 41, "kind": "rule", "text": "Infinitive form, for example 'Turn the knob to close it.', is approved."}
+{"id": "EXP-195", "file": "references/ste100.md", "line": 42, "kind": "rule", "text": "Past participle as adjective, for example 'The closed valve', is approved."}
+{"id": "EXP-196", "file": "references/ste100.md", "line": 43, "kind": "rule", "text": "Progressive -ing form, for example 'The valve is closing.', is not approved."}
+{"id": "EXP-197", "file": "references/ste100.md", "line": 44, "kind": "rule", "text": "Perfect form, for example 'The valve has closed.', is not approved."}
+{"id": "EXP-198", "file": "references/ste100.md", "line": 45, "kind": "rule", "text": "Passive in procedures, for example 'The valve must be closed.', is not approved."}
+{"id": "EXP-199", "file": "references/ste100.md", "line": 47, "kind": "rule", "text": "The -ing form is allowed only inside a technical name, such as landing gear."}
+{"id": "EXP-200", "file": "references/ste100.md", "line": 48, "kind": "rule", "text": "Use active voice; in descriptive text, passive only when the actor is unknown or does not matter."}
+{"id": "EXP-201", "file": "references/ste100.md", "line": 51, "kind": "threshold", "text": "Procedural sentence: 20 words maximum."}
+{"id": "EXP-202", "file": "references/ste100.md", "line": 51, "kind": "threshold", "text": "Descriptive sentence: 25 words maximum."}
+{"id": "EXP-203", "file": "references/ste100.md", "line": 52, "kind": "rule", "text": "One instruction per sentence."}
+{"id": "EXP-204", "file": "references/ste100.md", "line": 53, "kind": "rule", "text": "Exception: two actions done at the same time may share a sentence, such as 'Push and hold the button'."}
+{"id": "EXP-205", "file": "references/ste100.md", "line": 54, "kind": "rule", "text": "One topic per paragraph."}
+{"id": "EXP-206", "file": "references/ste100.md", "line": 54, "kind": "threshold", "text": "A descriptive paragraph has six sentences maximum."}
+{"id": "EXP-207", "file": "references/ste100.md", "line": 57, "kind": "rule", "text": "Write instructions as commands (imperative)."}
+{"id": "EXP-208", "file": "references/ste100.md", "line": 58, "kind": "rule", "text": "Put a condition before the instruction."}
+{"id": "EXP-209", "file": "references/ste100.md", "line": 58, "kind": "example", "text": "'If the light comes on, stop the engine.'"}
+{"id": "EXP-210", "file": "references/ste100.md", "line": 59, "kind": "format", "text": "Use a vertical numbered list for steps, one step per item."}
+{"id": "EXP-211", "file": "references/ste100.md", "line": 60, "kind": "rule", "text": "Put a warning or caution before the step it applies to, not after."}
+{"id": "EXP-212", "file": "references/ste100.md", "line": 63, "kind": "rule", "text": "Put the most important information first; start a descriptive paragraph with its topic sentence."}
+{"id": "EXP-213", "file": "references/ste100.md", "line": 64, "kind": "rule", "text": "Use connectors such as because, if, then, but, thus to show logic."}
+{"id": "EXP-214", "file": "references/ste100.md", "line": 65, "kind": "format", "text": "Use a vertical list when a sentence holds a long series of items."}
+{"id": "EXP-215", "file": "references/ste100.md", "line": 68, "kind": "rule", "text": "WARNING means risk of injury or death; CAUTION means risk of damage to equipment."}
+{"id": "EXP-216", "file": "references/ste100.md", "line": 69, "kind": "rule", "text": "Start a safety instruction with a clear simple command, then give the risk in a second sentence."}
+{"id": "EXP-217", "file": "references/ste100.md", "line": 70, "kind": "example", "text": "'WARNING: Do not touch the brake unit until it is cool. Hot parts can cause injury.'"}
+{"id": "EXP-218", "file": "references/ste100.md", "line": 73, "kind": "rule", "text": "Do not use semicolons; make two sentences."}
+{"id": "EXP-219", "file": "references/ste100.md", "line": 74, "kind": "rule", "text": "Use a colon before a list."}
+{"id": "EXP-220", "file": "references/ste100.md", "line": 75, "kind": "rule", "text": "Do not hide important information in parentheses."}
+{"id": "EXP-221", "file": "references/ste100.md", "line": 78, "kind": "rule", "text": "Be specific: 'Tighten the bolt to 12 N m', not 'Tighten the bolt correctly'."}
+{"id": "EXP-222", "file": "references/ste100.md", "line": 79, "kind": "rule", "text": "Do not write etc.; give the full list or say for example."}
+{"id": "EXP-223", "file": "references/ste100.md", "line": 85, "kind": "rule", "text": "ste80 mode asks for about 80 percent of the way to the full standard, which is quite stringent."}
+{"id": "EXP-224", "file": "references/ste100.md", "line": 86, "kind": "rule", "text": "ste80 keeps the rules that make text easy to read and relaxes the rules that cost meaning."}
+{"id": "EXP-225", "file": "references/ste100.md", "line": 89, "kind": "threshold", "text": "ste80 sentences: 20 words or fewer for steps, 25 or fewer for descriptions; a few longer are OK if splitting hurts logic."}
+{"id": "EXP-226", "file": "references/ste100.md", "line": 90, "kind": "rule", "text": "ste80: one idea per sentence, one topic per paragraph, six sentences maximum per paragraph."}
+{"id": "EXP-227", "file": "references/ste100.md", "line": 91, "kind": "rule", "text": "ste80: active voice by default."}
+{"id": "EXP-228", "file": "references/ste100.md", "line": 92, "kind": "rule", "text": "ste80: one term per concept; define each technical term at first use in one short sentence."}
+{"id": "EXP-229", "file": "references/ste100.md", "line": 93, "kind": "rule", "text": "ste80: most important point first; conclusion before detail."}
+{"id": "EXP-230", "file": "references/ste100.md", "line": 94, "kind": "rule", "text": "ste80: conditions before instructions; numbered lists for steps."}
+{"id": "EXP-231", "file": "references/ste100.md", "line": 95, "kind": "rule", "text": "ste80: no filler, no hedging chains, no idioms, no hype words."}
+{"id": "EXP-232", "file": "references/ste100.md", "line": 96, "kind": "rule", "text": "ste80: use concrete numbers and names instead of some, various, significantly."}
+{"id": "EXP-233", "file": "references/ste100.md", "line": 99, "kind": "rule", "text": "ste80 relaxes word choice: any common English word is allowed; prefer short words such as use, not utilize."}
+{"id": "EXP-234", "file": "references/ste100.md", "line": 100, "kind": "rule", "text": "ste80 allows the -ing form and the passive when they read more naturally."}
+{"id": "EXP-235", "file": "references/ste100.md", "line": 101, "kind": "rule", "text": "ste80 allows analogies and examples; mark them as examples, such as 'For example, ...'."}
+{"id": "EXP-236", "file": "references/ste100.md", "line": 102, "kind": "rule", "text": "ste80 encourages headings, tables, and bold key terms."}
+{"id": "EXP-237", "file": "references/ste100.md", "line": 113, "kind": "rule", "text": "Substitution: write 'start' not 'commence' (example: Start the pump)."}
+{"id": "EXP-238", "file": "references/ste100.md", "line": 114, "kind": "rule", "text": "Substitution: write 'make sure' not 'ensure' (example: Make sure that the switch is off)."}
+{"id": "EXP-239", "file": "references/ste100.md", "line": 115, "kind": "rule", "text": "Substitution: write 'before' not 'prior to' (example: Before you start the engine)."}
+{"id": "EXP-240", "file": "references/ste100.md", "line": 116, "kind": "rule", "text": "Substitution: write 'fill' not 'replenish' (example: Fill the reservoir)."}
+{"id": "EXP-241", "file": "references/ste100.md", "line": 117, "kind": "rule", "text": "Substitution: write 'use' not 'utilize' (example: Use a torque wrench)."}
+{"id": "EXP-242", "file": "references/ste100.md", "line": 118, "kind": "rule", "text": "Substitution: write 'about' not 'approximately' (example: Wait for about 10 minutes)."}
+{"id": "EXP-243", "file": "references/ste100.md", "line": 119, "kind": "rule", "text": "Substitution: write 'to' not 'in order to' (example: Remove the panel to get access)."}
+{"id": "EXP-244", "file": "references/ste100.md", "line": 120, "kind": "rule", "text": "Substitution: write 'near' not 'close' meaning near (example: Put the tool near the panel)."}
+{"id": "EXP-245", "file": "references/ste100.md", "line": 121, "kind": "rule", "text": "Substitution: write 'do' or 'complete' not 'accomplish'."}
+{"id": "EXP-246", "file": "references/ste100.md", "line": 122, "kind": "rule", "text": "Substitution: write 'more' not 'additional'."}
+{"id": "EXP-247", "file": "references/ste100.md", "line": 123, "kind": "rule", "text": "Substitution: write 'near' or 'next to' not 'adjacent to'."}
+{"id": "EXP-248", "file": "references/ste100.md", "line": 124, "kind": "rule", "text": "Substitution: write 'help' not 'assist'."}
+{"id": "EXP-249", "file": "references/ste100.md", "line": 125, "kind": "rule", "text": "Substitution: write 'try' not 'attempt'."}
+{"id": "EXP-250", "file": "references/ste100.md", "line": 126, "kind": "rule", "text": "Substitution: write 'can' as a verb not 'capability' (example: The system can store 10 records)."}
+{"id": "EXP-251", "file": "references/ste100.md", "line": 127, "kind": "rule", "text": "Substitution: write 'contain' or 'consist of' not 'comprise'."}
+{"id": "EXP-252", "file": "references/ste100.md", "line": 128, "kind": "rule", "text": "Substitution: write 'show' not 'demonstrate'."}
+{"id": "EXP-253", "file": "references/ste100.md", "line": 129, "kind": "rule", "text": "Substitution: write 'because' not 'due to the fact that'."}
+{"id": "EXP-254", "file": "references/ste100.md", "line": 130, "kind": "rule", "text": "Substitution: write 'try' not 'endeavor'."}
+{"id": "EXP-255", "file": "references/ste100.md", "line": 131, "kind": "rule", "text": "Substitution: write 'help' or 'make easy' not 'facilitate'."}
+{"id": "EXP-256", "file": "references/ste100.md", "line": 132, "kind": "rule", "text": "Substitution: write 'do', 'make', or 'install' not 'implement'."}
+{"id": "EXP-257", "file": "references/ste100.md", "line": 133, "kind": "rule", "text": "Substitution: write 'show' not 'indicate'."}
+{"id": "EXP-258", "file": "references/ste100.md", "line": 134, "kind": "rule", "text": "Substitution: write 'start' not 'initiate'."}
+{"id": "EXP-259", "file": "references/ste100.md", "line": 135, "kind": "rule", "text": "Substitution: write 'use' not 'leverage'."}
+{"id": "EXP-260", "file": "references/ste100.md", "line": 136, "kind": "rule", "text": "Substitution: write 'many' not 'numerous'."}
+{"id": "EXP-261", "file": "references/ste100.md", "line": 137, "kind": "rule", "text": "Substitution: write 'get' not 'obtain'."}
+{"id": "EXP-262", "file": "references/ste100.md", "line": 138, "kind": "rule", "text": "Substitution: write 'do' not 'perform'."}
+{"id": "EXP-263", "file": "references/ste100.md", "line": 139, "kind": "rule", "text": "Substitution: write 'go' or 'continue' not 'proceed'."}
+{"id": "EXP-264", "file": "references/ste100.md", "line": 140, "kind": "rule", "text": "Substitution: write 'give' not 'provide'."}
+{"id": "EXP-265", "file": "references/ste100.md", "line": 141, "kind": "rule", "text": "Substitution: write 'buy' not 'purchase'."}
+{"id": "EXP-266", "file": "references/ste100.md", "line": 142, "kind": "rule", "text": "Substitution: write 'need' not 'require'."}
+{"id": "EXP-267", "file": "references/ste100.md", "line": 143, "kind": "rule", "text": "Substitution: write 'enough' not 'sufficient'."}
+{"id": "EXP-268", "file": "references/ste100.md", "line": 144, "kind": "rule", "text": "Substitution: write 'stop' not 'terminate'."}
+{"id": "EXP-269", "file": "references/ste100.md", "line": 145, "kind": "rule", "text": "Substitution: write 'then' or 'after this' not 'subsequently'."}
+{"id": "EXP-270", "file": "references/ste100.md", "line": 146, "kind": "rule", "text": "Substitution: write 'thus' or 'as a result' not 'therefore'."}
+{"id": "EXP-271", "file": "references/ste100.md", "line": 147, "kind": "rule", "text": "Substitution: write 'make sure' or 'check' not 'verify'."}
+{"id": "EXP-272", "file": "references/ste100.md", "line": 148, "kind": "rule", "text": "Substitution: write 'if' not 'whether or not'."}
+{"id": "EXP-273", "file": "references/ste100.md", "line": 149, "kind": "rule", "text": "Substitution: write 'install' or 'prepare' not 'set up'."}
+{"id": "EXP-274", "file": "references/ste100.md", "line": 150, "kind": "rule", "text": "Substitution: write 'do' not 'carry out'."}
+{"id": "EXP-275", "file": "references/ste100.md", "line": 151, "kind": "rule", "text": "Substitution: write 'find' or 'identify' not 'find out'."}
+{"id": "EXP-276", "file": "references/ste100.md", "line": 152, "kind": "rule", "text": "Substitution: write 'use' not 'make use of'."}
+{"id": "EXP-277", "file": "references/ste100.md", "line": 154, "kind": "command", "text": "scripts/ste_lint.py flags banned words, long sentences and paragraphs, -ing forms, perfect tenses, passives, semicolons, and contractions."}
+{"id": "EXP-278", "file": "references/ste100.md", "line": 161, "kind": "example", "text": "Before: 'It is imperative that the operator ensures the hydraulic reservoir is replenished prior to commencing operation.'"}
+{"id": "EXP-279", "file": "references/ste100.md", "line": 164, "kind": "example", "text": "STE (13 words, limit 20): 'Make sure that the hydraulic reservoir is full before you start the operation.'"}
+{"id": "EXP-280", "file": "references/ste100.md", "line": 167, "kind": "example", "text": "Descriptive before: 'Fuel is being supplied to the engine by the pump whenever the switch has been turned on.'"}
+{"id": "EXP-281", "file": "references/ste100.md", "line": 170, "kind": "example", "text": "STE (12 words, limit 25): 'The pump supplies fuel to the engine when the switch is on.'"}
+{"id": "EXP-282", "file": "references/ste100.md", "line": 175, "kind": "step", "text": "Self-check: count the words in each sentence and split any sentence over the limit."}
+{"id": "EXP-283", "file": "references/ste100.md", "line": 176, "kind": "step", "text": "Self-check: scan for -ing verbs, has/have/had plus verb, and is/are/was/were plus -ed forms."}
+{"id": "EXP-284", "file": "references/ste100.md", "line": 177, "kind": "step", "text": "Self-check: scan for two words that name the same thing, and pick one."}
+{"id": "EXP-285", "file": "references/ste100.md", "line": 178, "kind": "step", "text": "Self-check: compare with the source and restore any fact that was dropped."}
+{"id": "EXP-286", "file": "references/html.md", "line": 3, "kind": "technique", "text": "Ask for output 'in HTML' to get a beautiful interactive webpage with animations, since LLMs are good at frontend."}
+{"id": "EXP-287", "file": "references/html.md", "line": 6, "kind": "format", "text": "Output is one self-contained explainers/<slug>/index.html with no build step and no server; it opens with a double-click."}
+{"id": "EXP-288", "file": "references/html.md", "line": 11, "kind": "rule", "text": "A page earns rung 3 only if the reader can do something that changes what they see; pick at least one interaction."}
+{"id": "EXP-289", "file": "references/html.md", "line": 15, "kind": "routing", "text": "Slider to live model: use for a quantity that depends on another, such as a temperature slider reshaping a softmax chart."}
+{"id": "EXP-290", "file": "references/html.md", "line": 16, "kind": "routing", "text": "Step-through: use for a process in stages, such as Next walking a packet through a TCP handshake."}
+{"id": "EXP-291", "file": "references/html.md", "line": 17, "kind": "routing", "text": "Play with input: use for a transform the reader can test, such as typing text to see tokens and ids."}
+{"id": "EXP-292", "file": "references/html.md", "line": 18, "kind": "routing", "text": "Hover or tap reveal: use for dense figures with many parts, such as hovering a layer to see its shape and role."}
+{"id": "EXP-293", "file": "references/html.md", "line": 19, "kind": "routing", "text": "Toggle compare: use for two designs or before and after, such as toggling O(n squared) and O(n log n)."}
+{"id": "EXP-294", "file": "references/html.md", "line": 20, "kind": "routing", "text": "Scroll story: use for a narrative where a sticky figure changes as text steps scroll past."}
+{"id": "EXP-295", "file": "references/html.md", "line": 22, "kind": "rule", "text": "Run the real algorithm in JavaScript when you can, such as a real softmax, tokenizer, or sort."}
+{"id": "EXP-296", "file": "references/html.md", "line": 23, "kind": "warning", "text": "A fake animation that only looks right teaches the wrong thing."}
+{"id": "EXP-297", "file": "references/html.md", "line": 27, "kind": "step", "text": "Page structure 1, hook: one screen with the question in one sentence and the figure that answers it."}
+{"id": "EXP-298", "file": "references/html.md", "line": 28, "kind": "step", "text": "Page structure 2, interactive core: the main toy, big, with 1-3 controls and a live readout."}
+{"id": "EXP-299", "file": "references/html.md", "line": 29, "kind": "step", "text": "Page structure 3, step by step: 3-6 short sections, each changing one thing in a figure."}
+{"id": "EXP-300", "file": "references/html.md", "line": 30, "kind": "step", "text": "Page structure 4, try this: 2-3 concrete things to do with the controls, each with what to notice."}
+{"id": "EXP-301", "file": "references/html.md", "line": 31, "kind": "step", "text": "Page structure 5, summary: 3-5 bullets in STE-80, then the source (file, paper, or link)."}
+{"id": "EXP-302", "file": "references/html.md", "line": 35, "kind": "rule", "text": "Single file: inline CSS and JS; external loads allowed are Google Fonts and pinned CDN libraries when they save real work."}
+{"id": "EXP-303", "file": "references/html.md", "line": 37, "kind": "rule", "text": "Pin exact CDN versions, such as d3@7.9.0 and katex@0.16.11."}
+{"id": "EXP-304", "file": "references/html.md", "line": 38, "kind": "rule", "text": "Define colors as CSS variables on :root."}
+{"id": "EXP-305", "file": "references/html.md", "line": 39, "kind": "rule", "text": "Support dark mode with @media (prefers-color-scheme: dark); give body an explicit background."}
+{"id": "EXP-306", "file": "references/html.md", "line": 40, "kind": "rule", "text": "Typography: one sans for text, one mono for code and numbers; body 16-18 px; line length 60-75 characters."}
+{"id": "EXP-307", "file": "references/html.md", "line": 41, "kind": "threshold", "text": "Works at 375 px wide: 16 px side padding, no horizontal scroll, touch targets 40 px or more."}
+{"id": "EXP-308", "file": "references/html.md", "line": 42, "kind": "threshold", "text": "Animate state changes at 200-400 ms ease, not decoration."}
+{"id": "EXP-309", "file": "references/html.md", "line": 42, "kind": "rule", "text": "Respect prefers-reduced-motion."}
+{"id": "EXP-310", "file": "references/html.md", "line": 43, "kind": "rule", "text": "Copy is STE-80; label every axis and unit."}
+{"id": "EXP-311", "file": "references/html.md", "line": 44, "kind": "rule", "text": "Accessible: real button and input type range with label; visible focus; figures get aria-label."}
+{"id": "EXP-312", "file": "references/html.md", "line": 45, "kind": "rule", "text": "No dead ends: every control has a visible effect within one frame."}
+{"id": "EXP-313", "file": "references/html.md", "line": 49, "kind": "example", "text": "Skeleton: single-file HTML with doctype, lang en, viewport meta, and title Softmax Temperature."}
+{"id": "EXP-314", "file": "references/html.md", "line": 63, "kind": "example", "text": "Skeleton CSS disables transitions and animations under prefers-reduced-motion reduce."}
+{"id": "EXP-315", "file": "references/html.md", "line": 80, "kind": "step", "text": "Verify: open the page; if a browser tool exists, load the file and click every control."}
+{"id": "EXP-316", "file": "references/html.md", "line": 81, "kind": "step", "text": "Verify: screenshot at desktop width and 375 px, check the console for errors, and fix before reporting."}

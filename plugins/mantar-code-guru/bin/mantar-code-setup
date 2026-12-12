@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Mantar Code Guru setup, from mantar.ai. Installs the tools into
+# ~/.mantar-code/bin and the pinned engines into ~/.mantar-code/engines,
+# never into a project. Safe to re-run: what is already there is kept.
+#
+#   mantar-code-setup               tools, then any missing engine
+#   mantar-code-setup --tools-only  tools only (fast; used at session start)
+#   mantar-code-setup --check       report what's installed; exit 1 if an engine is missing
+#   --quiet                         print nothing unless something fails
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+source "$here/_env"
+
+tools_only=0 check=0 quiet=0
+for arg in "$@"; do
+  case "$arg" in
+    --tools-only) tools_only=1 ;;
+    --check) check=1 ;;
+    --quiet) quiet=1 ;;
+    *) echo "usage: mantar-code-setup [--tools-only] [--check] [--quiet]" >&2; exit 64 ;;
+  esac
+done
+say() { [ "$quiet" = 1 ] || echo "$@"; }
+
+engine_status() {
+  local missing=0
+  if [ -f "$ARCHIFY_DIR/bin/archify.mjs" ]; then say "archify: installed"; else echo "archify: missing"; missing=1; fi
+  if [ -x "$CODEGRAPH_PKG/node" ]; then say "codegraph: installed ($CODEGRAPH_PLATFORM)"; else echo "codegraph: missing"; missing=1; fi
+  if [ -d "$EXPLAIN_DIR/skills" ]; then say "explain-skill: installed"; else echo "explain-skill: missing (needed only for narrated video)"; fi
+  if [ -d "$VIDEO_EXPLAINER_DIR/skills" ]; then say "video-explainer: installed"; else echo "video-explainer: missing (needed only for narrated video)"; fi
+  return $missing
+}
+
+if [ "$check" = 1 ]; then engine_status; exit $?; fi
+
+# Tools: copy only when the installed version differs, so session-start runs cost nothing.
+installed="$(cat "$MANTAR_CODE_HOME/VERSION" 2>/dev/null || true)"
+if [ "$installed" != "$MANTAR_CODE_VERSION" ]; then
+  mkdir -p "$MANTAR_CODE_HOME/bin" "$MANTAR_CODE_HOME/scripts" "$MANTAR_CODE_HOME/out"
+  if [ "$here" != "$MANTAR_CODE_HOME/bin" ]; then
+    cp "$here"/_env "$here"/cg "$here"/cg-index "$here"/archify "$here"/cite "$here"/find-polluter "$here"/mantar-code-setup "$here"/mantar-code-context "$here"/mantar-code-export "$here"/mantar-code-notes "$here"/mantar-code-update "$MANTAR_CODE_HOME/bin/"
+    cp "$here"/../scripts/verify-citations.mjs "$MANTAR_CODE_HOME/scripts/"
+    # Skills and agents travel with the tools so mantar-code-export can place them for any tool.
+    for d in skills agents; do rm -rf "$MANTAR_CODE_HOME/$d"; cp -R "$here/../$d" "$MANTAR_CODE_HOME/$d"; done
+  fi
+  chmod +x "$MANTAR_CODE_HOME"/bin/*
+  echo "$MANTAR_CODE_VERSION" > "$MANTAR_CODE_HOME/VERSION"
+  say "mantar-code: tools $MANTAR_CODE_VERSION in $MANTAR_CODE_HOME/bin"
+fi
+[ "$tools_only" = 1 ] && exit 0
+
+# Engines.
+command -v node >/dev/null || { echo "mantar-code-setup: Node.js 18+ is required" >&2; exit 69; }
+[ "$(node -p 'process.versions.node.split(".")[0]')" -ge 18 ] || { echo "mantar-code-setup: Node.js 18+ is required" >&2; exit 69; }
+case "$CODEGRAPH_PLATFORM" in *unsupported*) echo "mantar-code-setup: unsupported platform $(uname -sm); on Windows use WSL" >&2; exit 69 ;; esac
+mkdir -p "$MANTAR_CODE_HOME/engines"
+work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
+
+clone_pinned() { # url commit dest
+  git clone --quiet "$1" "$work/clone" && git -C "$work/clone" -c advice.detachedHead=false checkout --quiet "$2"
+}
+
+if [ ! -f "$ARCHIFY_DIR/bin/archify.mjs" ]; then
+  clone_pinned https://github.com/tt-a1i/archify "$ARCHIFY_COMMIT"
+  cp -R "$work/clone/archify" "$ARCHIFY_DIR"; echo "$ARCHIFY_COMMIT" > "$ARCHIFY_DIR/.pinned-commit"; rm -rf "$work/clone"
+  say "archify: installed 3.3.5"
+fi
+if [ ! -x "$CODEGRAPH_PKG/node" ]; then
+  (cd "$work" && npm pack --silent "@colbymchenry/codegraph-$CODEGRAPH_PLATFORM@$CODEGRAPH_VERSION" >/dev/null)
+  tar xzf "$work"/colbymchenry-codegraph-*.tgz -C "$work"
+  cp -R "$work/package" "$CODEGRAPH_PKG"; rm -rf "$work/package"
+  say "codegraph: installed $CODEGRAPH_VERSION ($CODEGRAPH_PLATFORM)"
+fi
+for pair in "https://github.com/undefined-ui/explain-skill $EXPLAIN_COMMIT $EXPLAIN_DIR" \
+            "https://github.com/petergyang/video-explainer $VIDEO_EXPLAINER_COMMIT $VIDEO_EXPLAINER_DIR"; do
+  set -- $pair
+  if [ ! -d "$3/skills" ]; then
+    clone_pinned "$1" "$2"; rm -rf "$work/clone/.git"; mv "$work/clone" "$3"; echo "$2" > "$3/.pinned-commit"
+    say "$(basename "$3"): installed at ${2:0:8} (its own setup runs the first time you make a narrated video)"
+  fi
+done
+
+"$MANTAR_CODE_HOME/bin/cg" --version >/dev/null && say "codegraph: runs, telemetry off"
+"$MANTAR_CODE_HOME/bin/archify" doctor >/dev/null && say "archify: doctor passes, update check off"
+say "Mantar Code Guru is ready. mantar.ai · built with Prompeteer™"

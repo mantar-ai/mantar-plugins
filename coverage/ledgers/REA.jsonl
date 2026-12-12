@@ -1,0 +1,459 @@
+{ "id": "REA-001", "file": "SKILL.md", "line": 10, "kind": "rule", "text": "Use REA when a claim depends on a shipped binary or package, decompilation, passive runtime evidence, or behavior comparison." }
+{ "id": "REA-002", "file": "SKILL.md", "line": 12, "kind": "routing", "text": "For ordinary analysis of a complete source repository, use normal repository tools instead of REA." }
+{ "id": "REA-003", "file": "SKILL.md", "line": 13, "kind": "warning", "text": "For ordinary source-repository analysis, do not run REA readiness or provider commands." }
+{ "id": "REA-004", "file": "SKILL.md", "line": 18, "kind": "warning", "text": "Installing this skill does not register the REA MCP server, install analysis engines, or add tools to a running agent." }
+{ "id": "REA-005", "file": "SKILL.md", "line": 21, "kind": "rule", "text": "If REA tools are available and registration is not known stale, proceed directly to the target." }
+{ "id": "REA-006", "file": "SKILL.md", "line": 22, "kind": "rule", "text": "Do not run diagnostics or setup before every investigation." }
+{ "id": "REA-007", "file": "SKILL.md", "line": 23, "kind": "rule", "text": "Use the connected server's actual tool list and input schemas." }
+{ "id": "REA-008", "file": "SKILL.md", "line": 24, "kind": "warning", "text": "A skill installed from repository main may describe capabilities absent from an older npm release." }
+{ "id": "REA-009", "file": "SKILL.md", "line": 25, "kind": "rule", "text": "Keep complete inline Evidence when the server does not advertise retained references." }
+{ "id": "REA-010", "file": "SKILL.md", "line": 28, "kind": "routing", "text": "If tools are absent, blocked by the client, or a provider is unavailable, read the connection-and-recovery guide." }
+{ "id": "REA-011", "file": "SKILL.md", "line": 30, "kind": "rule", "text": "Diagnose the observed blocker, continue useful supported work, and resume the original task after repair." }
+{ "id": "REA-012", "file": "SKILL.md", "line": 31, "kind": "warning", "text": "Client approval, shell PATH, registration and engine availability have different remedies; avoid repeating setup for all." }
+{ "id": "REA-013", "file": "SKILL.md", "line": 34, "kind": "technique", "text": "Prefer an existing rea CLI; otherwise, when acquisition is authorized, use npx -y rea-agents@latest." }
+{ "id": "REA-014", "file": "SKILL.md", "line": 36, "kind": "rule", "text": "Configuration repair starts with a read-only setup plan." }
+{ "id": "REA-015", "file": "SKILL.md", "line": 37, "kind": "rule", "text": "Show paths, backups and skill replacement before applying authorized configuration changes." }
+{ "id": "REA-016", "file": "SKILL.md", "line": 37, "kind": "rule", "text": "Preserve existing approval and target-execution boundaries during REA setup." }
+{ "id": "REA-017", "file": "SKILL.md", "line": 38, "kind": "warning", "text": "REA setup never installs or upgrades Node.js, npm, Homebrew, Java, Ghidra, IDA, JADX, Binwalk or Unblob." }
+{ "id": "REA-018", "file": "SKILL.md", "line": 43, "kind": "routing", "text": "Choose the first tool from the target the user supplied." }
+{ "id": "REA-019", "file": "SKILL.md", "line": 43, "kind": "routing", "text": "Use open_binary for active-target native or archive workflows." }
+{ "id": "REA-020", "file": "SKILL.md", "line": 44, "kind": "routing", "text": "Target-free tools take their own explicit path or endpoint and need no active target." }
+{ "id": "REA-021", "file": "SKILL.md", "line": 47, "kind": "routing", "text": "ASAR or extracted JavaScript/Electron tree goes to analyze_javascript_application." }
+{ "id": "REA-022", "file": "SKILL.md", "line": 49, "kind": "routing", "text": "Archive or package member inventory (ZIP/APK/IPA/MSIX/AppX/DMG) goes to open_binary with the supplied local path." }
+{ "id": "REA-023", "file": "SKILL.md", "line": 50, "kind": "routing", "text": "Use inspect_artifact for archives when its graph and findings help answer the question." }
+{ "id": "REA-024", "file": "SKILL.md", "line": 52, "kind": "routing", "text": "Android APK code, classes, methods or references go to inspect_android_package, then focused Android tools when advertised." }
+{ "id": "REA-025", "file": "SKILL.md", "line": 54, "kind": "routing", "text": "Archive member inventory of an APK still uses the archive route, not the Android route." }
+{ "id": "REA-026", "file": "SKILL.md", "line": 55, "kind": "routing", "text": "Managed PE/CLI assembly goes to inspect_managed_artifact." }
+{ "id": "REA-027", "file": "SKILL.md", "line": 56, "kind": "routing", "text": "Firmware image goes to inspect_firmware_regions when advertised." }
+{ "id": "REA-028", "file": "SKILL.md", "line": 57, "kind": "routing", "text": "Use extract_firmware when extraction is requested, with a caller-selected new absolute output directory." }
+{ "id": "REA-029", "file": "SKILL.md", "line": 58, "kind": "warning", "text": "Firmware tools use caller-supplied Binwalk or Unblob on Linux." }
+{ "id": "REA-030", "file": "SKILL.md", "line": 60, "kind": "routing", "text": ".NET NativeAOT PE/ELF goes to native Ghidra analysis." }
+{ "id": "REA-031", "file": "SKILL.md", "line": 60, "kind": "technique", "text": "Native NativeAOT code can yield pseudocode; consult the NativeAOT workflow in native-and-artifacts for metadata recovery." }
+{ "id": "REA-032", "file": "SKILL.md", "line": 62, "kind": "warning", "text": "NativeAOT optional metadata recovery has a supported host and layout boundary." }
+{ "id": "REA-033", "file": "SKILL.md", "line": 63, "kind": "routing", "text": "User-owned browser page already open goes to list_browser_targets." }
+{ "id": "REA-034", "file": "SKILL.md", "line": 64, "kind": "routing", "text": "Retained HAR or native mitmproxy capture goes to inspect_web_network_capture." }
+{ "id": "REA-035", "file": "SKILL.md", "line": 65, "kind": "technique", "text": "Select original record ordinals when useful; inspect producer fields and byte/number sidecars." }
+{ "id": "REA-036", "file": "SKILL.md", "line": 66, "kind": "warning", "text": "Captures are inspected offline: do not fetch recorded URLs or claim live attribution." }
+{ "id": "REA-037", "file": "SKILL.md", "line": 69, "kind": "routing", "text": "User-owned Electron runtime already open goes to list_electron_targets." }
+{ "id": "REA-038", "file": "SKILL.md", "line": 70, "kind": "routing", "text": "Explicit local EVM bytecode goes to inspect_evm_interface with caller-selected raw or hex encoding." }
+{ "id": "REA-039", "file": "SKILL.md", "line": 71, "kind": "rule", "text": "Preserve carrier and decoded digests for EVM bytecode results." }
+{ "id": "REA-040", "file": "SKILL.md", "line": 72, "kind": "warning", "text": "EVM selectors, argument strings and mutability are inferred candidates, not facts." }
+{ "id": "REA-041", "file": "SKILL.md", "line": 73, "kind": "warning", "text": "EVM bytecode inspection performs no chain lookup or target execution." }
+{ "id": "REA-042", "file": "SKILL.md", "line": 75, "kind": "routing", "text": "Explicit Linux ELF for offline layout, symbols, relocations or mitigation evidence goes to inspect_binary_layout." }
+{ "id": "REA-043", "file": "SKILL.md", "line": 76, "kind": "warning", "text": "inspect_binary_layout is target-free and uses caller-supplied pwntools without opening a disassembler database." }
+{ "id": "REA-044", "file": "SKILL.md", "line": 77, "kind": "rule", "text": "Preserve raw locations and inference or coverage limits from binary layout results." }
+{ "id": "REA-045", "file": "SKILL.md", "line": 80, "kind": "routing", "text": "Supplied Linux x86-64 ELF core goes to inspect_recorded_crash." }
+{ "id": "REA-046", "file": "SKILL.md", "line": 81, "kind": "rule", "text": "inspect_recorded_crash reads every recorded thread, raw note and source-bound register without a live target." }
+{ "id": "REA-047", "file": "SKILL.md", "line": 82, "kind": "warning", "text": "Historical PIDs never select live processes." }
+{ "id": "REA-048", "file": "SKILL.md", "line": 82, "kind": "rule", "text": "Request include_debugger_context only when core-only mapping candidates help." }
+{ "id": "REA-049", "file": "SKILL.md", "line": 85, "kind": "routing", "text": "PE resource trees and icon group references go to inspect_pe_resources with an explicit path." }
+{ "id": "REA-050", "file": "SKILL.md", "line": 86, "kind": "warning", "text": "inspect_pe_resources is portable and needs no active target or engine." }
+{ "id": "REA-051", "file": "SKILL.md", "line": 87, "kind": "rule", "text": "Opaque PE resource payloads retain file ranges and SHA-256." }
+{ "id": "REA-052", "file": "SKILL.md", "line": 88, "kind": "routing", "text": "Native executable, library or analysis database goes to open_binary, then focused analysis tools." }
+{ "id": "REA-053", "file": "SKILL.md", "line": 89, "kind": "technique", "text": "Call binary_overview when metadata or inventory context is useful and provided by the selected provider." }
+{ "id": "REA-054", "file": "SKILL.md", "line": 92, "kind": "routing", "text": "For an existing IDA MCP configuration, use open_binary with the original input binary and provider_id ida." }
+{ "id": "REA-055", "file": "SKILL.md", "line": 93, "kind": "warning", "text": "Do not pass an .idb or .i64 database to open_binary for IDA." }
+{ "id": "REA-056", "file": "SKILL.md", "line": 94, "kind": "technique", "text": "The legacy attached IDA profile binds the already-open GUI input by SHA-256 and leaves its database open." }
+{ "id": "REA-057", "file": "SKILL.md", "line": 95, "kind": "technique", "text": "The modern headless IDA profile creates and closes an owned private database without saving." }
+{ "id": "REA-058", "file": "SKILL.md", "line": 99, "kind": "rule", "text": "After opening an IDA target, proceed directly to analyze_function, pseudocode, or function and string searches." }
+{ "id": "REA-059", "file": "SKILL.md", "line": 100, "kind": "warning", "text": "IDA does not supply binary_overview." }
+{ "id": "REA-060", "file": "SKILL.md", "line": 100, "kind": "rule", "text": "Consult session availability when composing broader workflows." }
+{ "id": "REA-061", "file": "SKILL.md", "line": 101, "kind": "warning", "text": "Modern direct callers and unsupported dossier facets remain unknown; live IDA results are not replayed from snapshots." }
+{ "id": "REA-062", "file": "SKILL.md", "line": 104, "kind": "rule", "text": "If the user says only 'my app' with no target selected, ask which app before searching for artifacts." }
+{ "id": "REA-063", "file": "SKILL.md", "line": 105, "kind": "warning", "text": "Paths in unrelated saved reports and nearby test fixtures do not select the user's target." }
+{ "id": "REA-064", "file": "SKILL.md", "line": 106, "kind": "rule", "text": "Resolve an actual human-readable app name to one clear installed artifact when possible." }
+{ "id": "REA-065", "file": "SKILL.md", "line": 107, "kind": "rule", "text": "Ask when matches are ambiguous; never choose an example app on the user's behalf." }
+{ "id": "REA-066", "file": "SKILL.md", "line": 110, "kind": "routing", "text": "In a target-free session, use open_binary to bind archive, package or native targets whose analysis needs an active target." }
+{ "id": "REA-067", "file": "SKILL.md", "line": 111, "kind": "warning", "text": "Do not call a tool that is not advertised." }
+{ "id": "REA-068", "file": "SKILL.md", "line": 112, "kind": "technique", "text": "Inspect binary_session with empty arguments and its result.tool_availability for availability reasons and remediation." }
+{ "id": "REA-069", "file": "SKILL.md", "line": 114, "kind": "warning", "text": "The tool list stays complete; availability depends on the operation, target and host." }
+{ "id": "REA-070", "file": "SKILL.md", "line": 118, "kind": "rule", "text": "Start with the default result and use its inline Evidence and graph context." }
+{ "id": "REA-071", "file": "SKILL.md", "line": 119, "kind": "routing", "text": "For a JavaScript application or ELF layout of unknown or large size, call with detail summary first." }
+{ "id": "REA-072", "file": "SKILL.md", "line": 121, "kind": "technique", "text": "Inspect the retained parent_evidence_id with inspect_analysis_view." }
+{ "id": "REA-073", "file": "SKILL.md", "line": 123, "kind": "technique", "text": "Page module identities and select the returned node_id before requesting an item." }
+{ "id": "REA-074", "file": "SKILL.md", "line": 124, "kind": "warning", "text": "A single file path can represent several graph roles." }
+{ "id": "REA-075", "file": "SKILL.md", "line": 125, "kind": "rule", "text": "Do not repeat an identical analysis or rejected call without a changed input or resolved blocker." }
+{ "id": "REA-076", "file": "SKILL.md", "line": 126, "kind": "rule", "text": "Recheck session state when a lifecycle change makes that status useful." }
+{ "id": "REA-077", "file": "SKILL.md", "line": 127, "kind": "rule", "text": "Make a focused follow-up only when the result leaves a specific question unanswered." }
+{ "id": "REA-078", "file": "SKILL.md", "line": 130, "kind": "routing", "text": "On resource_constraint with details.resource transport, call inspect_analysis_view with the same-session Evidence reference." }
+{ "id": "REA-079", "file": "SKILL.md", "line": 132, "kind": "technique", "text": "Use trace_application_feature once a seed is known." }
+{ "id": "REA-080", "file": "SKILL.md", "line": 133, "kind": "technique", "text": "export_evidence_bundle writes the complete session to a selected path." }
+{ "id": "REA-081", "file": "SKILL.md", "line": 134, "kind": "rule", "text": "The analysis stays complete in the ledger; do not repeat it just to request the same oversized response." }
+{ "id": "REA-082", "file": "SKILL.md", "line": 135, "kind": "warning", "text": "Complete CLI JSON output also streams without a single MCP frame." }
+{ "id": "REA-083", "file": "SKILL.md", "line": 138, "kind": "warning", "text": "A client can truncate a successful tool result without a REA transport error; treat the preview as incomplete." }
+{ "id": "REA-084", "file": "SKILL.md", "line": 139, "kind": "rule", "text": "Use the retained parent ID for smaller views, or export when the full record is needed." }
+{ "id": "REA-085", "file": "SKILL.md", "line": 140, "kind": "rule", "text": "Do not parse a truncated preview as canonical JSON or repeat the producer." }
+{ "id": "REA-086", "file": "SKILL.md", "line": 141, "kind": "routing", "text": "For JavaScript, read the module-view and trace recipes before drilling into a large graph." }
+{ "id": "REA-087", "file": "SKILL.md", "line": 143, "kind": "warning", "text": "A broad bidirectional trace can expand unrelated containment relationships even after summary analysis." }
+{ "id": "REA-088", "file": "SKILL.md", "line": 146, "kind": "rule", "text": "Every conclusion must distinguish observations, inferences, and unknowns." }
+{ "id": "REA-089", "file": "SKILL.md", "line": 146, "kind": "rule", "text": "Cite Evidence IDs and preserve limitations and incomplete coverage." }
+{ "id": "REA-090", "file": "SKILL.md", "line": 147, "kind": "warning", "text": "Never imply that static analysis observed execution." }
+{ "id": "REA-091", "file": "SKILL.md", "line": 148, "kind": "rule", "text": "Runtime requests execute the declared target and lifecycle; do not broaden the target or action beyond those fields." }
+{ "id": "REA-092", "file": "SKILL.md", "line": 151, "kind": "rule", "text": "Within the user's requested investigation, call available analysis tools directly." }
+{ "id": "REA-093", "file": "SKILL.md", "line": 152, "kind": "warning", "text": "REA does not require permission grants or per-call approval flags." }
+{ "id": "REA-094", "file": "SKILL.md", "line": 153, "kind": "warning", "text": "The agent client can independently require approval." }
+{ "id": "REA-095", "file": "SKILL.md", "line": 154, "kind": "rule", "text": "Follow the declared request scope and the host's access requirements." }
+{ "id": "REA-096", "file": "SKILL.md", "line": 155, "kind": "routing", "text": "Use the recovery guide for an observed client-policy rejection." }
+{ "id": "REA-097", "file": "SKILL.md", "line": 159, "kind": "rule", "text": "For requests spanning multiple features or subsystems, use a staged workflow." }
+{ "id": "REA-098", "file": "SKILL.md", "line": 161, "kind": "technique", "text": "Turn the request into a checklist of questions and the evidence each answer needs." }
+{ "id": "REA-099", "file": "SKILL.md", "line": 162, "kind": "rule", "text": "Resolve target identity and constraints from the conversation and workspace before asking again." }
+{ "id": "REA-100", "file": "SKILL.md", "line": 164, "kind": "technique", "text": "Inspect the current REA session, artifact identity, saved analysis database, bookmarks, and prior evidence." }
+{ "id": "REA-101", "file": "SKILL.md", "line": 165, "kind": "rule", "text": "Reuse matching state; do not open duplicate sessions or repeat identical analysis." }
+{ "id": "REA-102", "file": "SKILL.md", "line": 167, "kind": "technique", "text": "Start with the smallest useful overview or inventory." }
+{ "id": "REA-103", "file": "SKILL.md", "line": 168, "kind": "technique", "text": "Follow each question from its entry point through relevant data and state changes to its result." }
+{ "id": "REA-104", "file": "SKILL.md", "line": 169, "kind": "technique", "text": "Batch related operations around a specific hypothesis." }
+{ "id": "REA-105", "file": "SKILL.md", "line": 170, "kind": "rule", "text": "Expand only when the returned evidence leaves a concrete gap." }
+{ "id": "REA-106", "file": "SKILL.md", "line": 171, "kind": "rule", "text": "Inspect relevant packaged resources and configuration alongside code when they affect the question." }
+{ "id": "REA-107", "file": "SKILL.md", "line": 172, "kind": "technique", "text": "Use format-aware inventory and parsers." }
+{ "id": "REA-108", "file": "SKILL.md", "line": 173, "kind": "warning", "text": "Do not infer behavior from filenames, strings, or layout alone." }
+{ "id": "REA-109", "file": "SKILL.md", "line": 174, "kind": "rule", "text": "Corroborate a conclusion with the evidence type it requires." }
+{ "id": "REA-110", "file": "SKILL.md", "line": 175, "kind": "rule", "text": "Use runtime observation only when static evidence cannot answer and the host runtime and OS access are available." }
+{ "id": "REA-111", "file": "SKILL.md", "line": 177, "kind": "technique", "text": "For JavaScript behavior, run probes against the actual app through the browser, Electron, or process capture workflow." }
+{ "id": "REA-112", "file": "SKILL.md", "line": 179, "kind": "rule", "text": "Decompose work into independent questions." }
+{ "id": "REA-113", "file": "SKILL.md", "line": 180, "kind": "rule", "text": "When parallel workers are available and questions are independent, assign distinct scopes and point workers to existing evidence." }
+{ "id": "REA-114", "file": "SKILL.md", "line": 181, "kind": "rule", "text": "Ask workers to return sources, conclusions, and unresolved gaps; otherwise work sequentially." }
+{ "id": "REA-115", "file": "SKILL.md", "line": 183, "kind": "technique", "text": "Keep a concise finding ledger linking each conclusion to Evidence IDs, evidence type, search boundary and unknowns." }
+{ "id": "REA-116", "file": "SKILL.md", "line": 185, "kind": "rule", "text": "Update the shared index or investigation report so later passes can reuse results." }
+{ "id": "REA-117", "file": "SKILL.md", "line": 187, "kind": "rule", "text": "Before finishing, revisit the original checklist and mark each question answered, partially answered, or unresolved." }
+{ "id": "REA-118", "file": "SKILL.md", "line": 189, "kind": "rule", "text": "Keep bounded negative searches bounded; do not call a broad investigation complete while required questions remain open." }
+{ "id": "REA-119", "file": "SKILL.md", "line": 207, "kind": "rule", "text": "Explain findings in plain language and tie them to returned evidence." }
+{ "id": "REA-120", "file": "SKILL.md", "line": 208, "kind": "rule", "text": "When the user asks to build something, use normal coding tools and separate observed behavior from design choices." }
+{ "id": "REA-121", "file": "SKILL.md", "line": 209, "kind": "technique", "text": "Close an opened native session with close_binary when the investigation is complete." }
+{ "id": "REA-122", "file": "SKILL.md", "line": 194, "kind": "routing", "text": "Native binaries, managed assemblies, archives and extraction are covered in references/native-and-artifacts.md." }
+{ "id": "REA-123", "file": "SKILL.md", "line": 196, "kind": "routing", "text": "ASARs, extracted JavaScript, feature tracing and version comparison are covered in references/javascript-applications.md." }
+{ "id": "REA-124", "file": "SKILL.md", "line": 198, "kind": "routing", "text": "Android APK declarations, classes, methods and static references are covered in references/android-applications.md." }
+{ "id": "REA-125", "file": "SKILL.md", "line": 200, "kind": "routing", "text": "Passive browser and Electron observation and static/runtime reconciliation are covered in references/runtime-observation.md." }
+{ "id": "REA-126", "file": "SKILL.md", "line": 202, "kind": "routing", "text": "Evidence paging, comparisons, residual unknowns and verification are covered in references/evidence-workflows.md." }
+{ "id": "REA-127", "file": "references/javascript-applications.md", "line": 3, "kind": "routing", "text": "Use analyze_javascript_application directly on the operator-supplied ASAR or extracted tree." }
+{ "id": "REA-128", "file": "references/javascript-applications.md", "line": 4, "kind": "rule", "text": "When size is unknown or large and detail is advertised, request detail summary." }
+{ "id": "REA-129", "file": "references/javascript-applications.md", "line": 5, "kind": "technique", "text": "A summary returns an inspect_analysis_view Evidence record with a distinct ID." }
+{ "id": "REA-130", "file": "references/javascript-applications.md", "line": 6, "kind": "technique", "text": "normalized_result.parent_evidence_id references the complete retained application analysis." }
+{ "id": "REA-131", "file": "references/javascript-applications.md", "line": 7, "kind": "rule", "text": "Source-map contents are part of that static analysis." }
+{ "id": "REA-132", "file": "references/javascript-applications.md", "line": 8, "kind": "technique", "text": "Read findings, coverage, limitations and unknowns, then follow a specific unanswered question." }
+{ "id": "REA-133", "file": "references/javascript-applications.md", "line": 9, "kind": "rule", "text": "Older servers without detail return the complete application Evidence inline when it fits." }
+{ "id": "REA-134", "file": "references/javascript-applications.md", "line": 12, "kind": "rule", "text": "When max_heap_mb and analysis_timeout_ms are advertised, they select the isolated analyzer's old-space heap and per-source deadline." }
+{ "id": "REA-135", "file": "references/javascript-applications.md", "line": 14, "kind": "threshold", "text": "Defaults are 1024 MiB for the analyzer heap and 300000 ms for the per-source deadline." }
+{ "id": "REA-136", "file": "references/javascript-applications.md", "line": 15, "kind": "warning", "text": "These limit options do not change the MCP process heap." }
+{ "id": "REA-137", "file": "references/javascript-applications.md", "line": 15, "kind": "warning", "text": "Resource-limited analyses preserve completed static facts and report partial semantic coverage with specific unknown scopes." }
+{ "id": "REA-138", "file": "references/javascript-applications.md", "line": 16, "kind": "warning", "text": "A resource-limited analysis does not mean the source is malformed." }
+{ "id": "REA-139", "file": "references/javascript-applications.md", "line": 17, "kind": "rule", "text": "Inspect those limits before retrying a source." }
+{ "id": "REA-140", "file": "references/javascript-applications.md", "line": 18, "kind": "technique", "text": "When expanded relationships exceed available parent memory, inspect the file's modules item view for static_analysis and semantic_module_analysis." }
+{ "id": "REA-141", "file": "references/javascript-applications.md", "line": 20, "kind": "warning", "text": "Module facts remain available even when graph links are unknown." }
+{ "id": "REA-142", "file": "references/javascript-applications.md", "line": 21, "kind": "warning", "text": "Cumulative result exhaustion can stop analysis before every file is examined." }
+{ "id": "REA-143", "file": "references/javascript-applications.md", "line": 22, "kind": "technique", "text": "The inventory and remaining unknown scopes distinguish cumulative exhaustion from completed analysis." }
+{ "id": "REA-144", "file": "references/javascript-applications.md", "line": 23, "kind": "rule", "text": "Timeout or cancellation after source analysis begins retains partial Evidence in the same session." }
+{ "id": "REA-145", "file": "references/javascript-applications.md", "line": 24, "kind": "technique", "text": "A returned error.details.partial_observation reference can be supplied directly to inspect_analysis_view." }
+{ "id": "REA-146", "file": "references/javascript-applications.md", "line": 25, "kind": "technique", "text": "If the SDK cancels locally, retrieve its recorded ID from the Evidence bundle before inspecting partial analysis." }
+{ "id": "REA-147", "file": "references/javascript-applications.md", "line": 30, "kind": "rule", "text": "Use the actual returned parent ID on the same connection as source.evidence_id." }
+{ "id": "REA-148", "file": "references/javascript-applications.md", "line": 30, "kind": "warning", "text": "IDs in the examples are placeholders to replace with returned values." }
+{ "id": "REA-149", "file": "references/javascript-applications.md", "line": 33, "kind": "technique", "text": "When the module node ID is not known, page module identities before selecting an item." }
+{ "id": "REA-150", "file": "references/javascript-applications.md", "line": 33, "kind": "warning", "text": "Pages return only node IDs, paths and roles." }
+{ "id": "REA-151", "file": "references/javascript-applications.md", "line": 34, "kind": "rule", "text": "Choose a useful page size and follow coverage.next_offset when another page matters." }
+{ "id": "REA-152", "file": "references/javascript-applications.md", "line": 42, "kind": "command", "text": "Page request: source retained-evidence, view kind page, collection modules, offset 0, limit 16." }
+{ "id": "REA-153", "file": "references/javascript-applications.md", "line": 46, "kind": "technique", "text": "Select the relevant page entry by its exact node_id and recorded role." }
+{ "id": "REA-154", "file": "references/javascript-applications.md", "line": 57, "kind": "command", "text": "Item request: view kind item, collection modules, selector node_id from the returned page." }
+{ "id": "REA-155", "file": "references/javascript-applications.md", "line": 62, "kind": "warning", "text": "Module pages include asset, bundled and source module roles, so one path can identify several entries." }
+{ "id": "REA-156", "file": "references/javascript-applications.md", "line": 64, "kind": "rule", "text": "Use selector.path only when uniqueness is established." }
+{ "id": "REA-157", "file": "references/javascript-applications.md", "line": 64, "kind": "technique", "text": "The returned node ID proves uniqueness without needing a complete inventory." }
+{ "id": "REA-158", "file": "references/javascript-applications.md", "line": 65, "kind": "rule", "text": "On ambiguity, select the matching node ID from the page or the error's candidates." }
+{ "id": "REA-159", "file": "references/javascript-applications.md", "line": 66, "kind": "rule", "text": "Follow next_offset when another page matters." }
+{ "id": "REA-160", "file": "references/javascript-applications.md", "line": 66, "kind": "technique", "text": "An item exposes the module node's recorded observations, identity, hashes, exports and source ranges." }
+{ "id": "REA-161", "file": "references/javascript-applications.md", "line": 68, "kind": "warning", "text": "An item does not include every child syntax observation, related edge or original source file." }
+{ "id": "REA-162", "file": "references/javascript-applications.md", "line": 69, "kind": "warning", "text": "An absent item fact is not evidence of absence from the whole application." }
+{ "id": "REA-163", "file": "references/javascript-applications.md", "line": 72, "kind": "routing", "text": "Use trace_application_feature on the parent application Evidence for one literal node ID, route, string, API, IPC channel, module or native export." }
+{ "id": "REA-164", "file": "references/javascript-applications.md", "line": 73, "kind": "technique", "text": "Select incoming for relationships leading to the seed, outgoing for those leaving it, or both when the question needs both." }
+{ "id": "REA-165", "file": "references/javascript-applications.md", "line": 74, "kind": "warning", "text": "Trace traversal includes containment relationships, so even a narrow seed can expand many nodes." }
+{ "id": "REA-166", "file": "references/javascript-applications.md", "line": 75, "kind": "warning", "text": "A bidirectional trace can reach unrelated sibling modules." }
+{ "id": "REA-167", "file": "references/javascript-applications.md", "line": 76, "kind": "technique", "text": "A module item or page is preferable when its observations already answer the question." }
+{ "id": "REA-168", "file": "references/javascript-applications.md", "line": 78, "kind": "warning", "text": "Do not treat all reached nodes as participants in the feature." }
+{ "id": "REA-169", "file": "references/javascript-applications.md", "line": 80, "kind": "rule", "text": "Reuse retained parent Evidence when the server advertises it, or supply complete Evidence inline." }
+{ "id": "REA-170", "file": "references/javascript-applications.md", "line": 82, "kind": "rule", "text": "Include Hopper or Ghidra Evidence only when its artifact digest matches exactly." }
+{ "id": "REA-171", "file": "references/javascript-applications.md", "line": 88, "kind": "routing", "text": "An oversized response reports resource_constraint with details.resource transport." }
+{ "id": "REA-172", "file": "references/javascript-applications.md", "line": 89, "kind": "technique", "text": "Reuse details.reported_limits.evidence_reference with inspect_analysis_view for a summary, one module, or a stable page." }
+{ "id": "REA-173", "file": "references/javascript-applications.md", "line": 91, "kind": "technique", "text": "export_evidence_bundle writes the complete canonical session to a caller-selected file." }
+{ "id": "REA-174", "file": "references/javascript-applications.md", "line": 93, "kind": "warning", "text": "A broad follow-up can also exceed framing." }
+{ "id": "REA-175", "file": "references/javascript-applications.md", "line": 96, "kind": "warning", "text": "A client can truncate a successful result without a resource_constraint; treat the truncation notice as a display limitation." }
+{ "id": "REA-176", "file": "references/javascript-applications.md", "line": 98, "kind": "rule", "text": "Reuse the known parent ID for smaller views, or export complete Evidence while the session is open." }
+{ "id": "REA-177", "file": "references/javascript-applications.md", "line": 99, "kind": "rule", "text": "If the parent ID was lost, use the prior summary or ledger; do not invent an ID or rerun analysis to reproduce a display." }
+{ "id": "REA-178", "file": "references/javascript-applications.md", "line": 104, "kind": "warning", "text": "BrowserWindow preferences, preload and contextBridge surfaces, IPC registrations, utility processes and native binding requests are static syntax observations." }
+{ "id": "REA-179", "file": "references/javascript-applications.md", "line": 108, "kind": "rule", "text": "Only a unique exact literal IPC channel match supports an inferred pairing." }
+{ "id": "REA-180", "file": "references/javascript-applications.md", "line": 108, "kind": "warning", "text": "Dynamic or ambiguous IPC channels remain unresolved." }
+{ "id": "REA-181", "file": "references/javascript-applications.md", "line": 108, "kind": "warning", "text": "A requested .node member is not a verified native export." }
+{ "id": "REA-182", "file": "references/javascript-applications.md", "line": 109, "kind": "warning", "text": "Never claim runtime reachability, registration, defaults or policy enforcement from static analysis." }
+{ "id": "REA-183", "file": "references/javascript-applications.md", "line": 110, "kind": "technique", "text": "For version comparison, analyze each version once, then call compare_application_versions." }
+{ "id": "REA-184", "file": "references/javascript-applications.md", "line": 111, "kind": "rule", "text": "Accept only digest, source-map, structural fingerprint or non-module semantic matches." }
+{ "id": "REA-185", "file": "references/javascript-applications.md", "line": 112, "kind": "warning", "text": "Module ordinals and minified names are not persistent identity." }
+{ "id": "REA-186", "file": "references/javascript-applications.md", "line": 113, "kind": "rule", "text": "Report added or removed only with complete opposite-side coverage; otherwise report unknown." }
+{ "id": "REA-187", "file": "references/javascript-applications.md", "line": 117, "kind": "technique", "text": "To see how one exact exported callable's returned object shape changed, analyze each version once, then call compare_javascript_export_shapes." }
+{ "id": "REA-188", "file": "references/javascript-applications.md", "line": 118, "kind": "rule", "text": "compare_javascript_export_shapes takes explicit module paths and export names." }
+{ "id": "REA-189", "file": "references/javascript-applications.md", "line": 119, "kind": "rule", "text": "Use returned IDs on the same connection, or complete inline Evidence from both analysis calls." }
+{ "id": "REA-190", "file": "references/javascript-applications.md", "line": 120, "kind": "rule", "text": "Accept variant pairing only through the tool's unique exact literal discriminant." }
+{ "id": "REA-191", "file": "references/javascript-applications.md", "line": 121, "kind": "rule", "text": "Read property_inventories and each change's presence before treating unknown as 'not observed'." }
+{ "id": "REA-192", "file": "references/javascript-applications.md", "line": 124, "kind": "warning", "text": "Inventories list observed property names even when values stay unknown." }
+{ "id": "REA-193", "file": "references/javascript-applications.md", "line": 124, "kind": "technique", "text": "Each inventory entry carries a source_range for every paired or unpaired variant." }
+{ "id": "REA-194", "file": "references/javascript-applications.md", "line": 125, "kind": "warning", "text": "Array holes and mutation-invalidated slots are not observed properties." }
+{ "id": "REA-195", "file": "references/javascript-applications.md", "line": 126, "kind": "rule", "text": "Complete parent coverage reports presence-only added and removed independently of unresolved values." }
+{ "id": "REA-196", "file": "references/javascript-applications.md", "line": 128, "kind": "rule", "text": "Cite the comparison Evidence and report JSON Pointer changes." }
+{ "id": "REA-197", "file": "references/javascript-applications.md", "line": 129, "kind": "warning", "text": "Dynamic values, ambiguous variants and incomplete parent-property coverage stay unknown." }
+{ "id": "REA-198", "file": "references/javascript-applications.md", "line": 131, "kind": "warning", "text": "Export-shape comparison is static inference, not runtime behavior." }
+{ "id": "REA-199", "file": "references/javascript-applications.md", "line": 131, "kind": "technique", "text": "When runtime semantics are needed, run behavioral probes on the relevant versions through browser, Electron or process workflows." }
+{ "id": "REA-200", "file": "references/javascript-applications.md", "line": 137, "kind": "rule", "text": "When advertised, trace and compare tools accept complete inline Evidence or a retained-evidence reference for application input." }
+{ "id": "REA-201", "file": "references/javascript-applications.md", "line": 139, "kind": "command", "text": "Retained reference form: kind retained-evidence with evidence_id ev_ followed by 64 lowercase hex characters, used as a template." }
+{ "id": "REA-202", "file": "references/javascript-applications.md", "line": 139, "kind": "technique", "text": "inspect_analysis_view uses the retained-reference form in source, or portable inline Evidence, for a summary, module page or module item." }
+{ "id": "REA-203", "file": "references/javascript-applications.md", "line": 141, "kind": "warning", "text": "Versions before 4.1.0 accept only full inline Evidence." }
+{ "id": "REA-204", "file": "references/javascript-applications.md", "line": 143, "kind": "rule", "text": "Use the exact ID returned by the producer on the same MCP connection." }
+{ "id": "REA-205", "file": "references/javascript-applications.md", "line": 143, "kind": "warning", "text": "Resolving a retained reference does not run analysis or select a provider; findings remain inline." }
+{ "id": "REA-206", "file": "references/javascript-applications.md", "line": 144, "kind": "warning", "text": "Native observation arrays still take full Evidence." }
+{ "id": "REA-207", "file": "references/javascript-applications.md", "line": 145, "kind": "warning", "text": "close_binary clears retained references; export a bundle before closing or supply portable inline Evidence on another connection." }
+{ "id": "REA-208", "file": "references/javascript-applications.md", "line": 147, "kind": "warning", "text": "A missing reference error includes its ID and recovery guidance." }
+{ "id": "REA-209", "file": "references/runtime-observation.md", "line": 3, "kind": "rule", "text": "Supply the existing browser or Electron instance's literal-port loopback CDP endpoint in the request." }
+{ "id": "REA-210", "file": "references/runtime-observation.md", "line": 4, "kind": "rule", "text": "No separate permission configuration or per-call approval flag is needed for passive observation." }
+{ "id": "REA-211", "file": "references/runtime-observation.md", "line": 5, "kind": "technique", "text": "Browser discovery lists eligible HTTP(S) pages." }
+{ "id": "REA-212", "file": "references/runtime-observation.md", "line": 5, "kind": "technique", "text": "allowed_origins optionally filters browser discovery." }
+{ "id": "REA-213", "file": "references/runtime-observation.md", "line": 6, "kind": "rule", "text": "An individual browser capture defaults to the selected page's current origin." }
+{ "id": "REA-214", "file": "references/runtime-observation.md", "line": 7, "kind": "technique", "text": "Electron discovery lists eligible local file:// targets without a configured file-root allowlist." }
+{ "id": "REA-215", "file": "references/runtime-observation.md", "line": 10, "kind": "routing", "text": "Start browser work with list_browser_targets." }
+{ "id": "REA-216", "file": "references/runtime-observation.md", "line": 11, "kind": "routing", "text": "Start Electron runtime work with list_electron_targets." }
+{ "id": "REA-217", "file": "references/runtime-observation.md", "line": 11, "kind": "rule", "text": "Inspect the target selected for the user's task." }
+{ "id": "REA-218", "file": "references/runtime-observation.md", "line": 12, "kind": "warning", "text": "Observation is passive: never claim REA clicked, navigated, evaluated page JavaScript, or invoked IPC." }
+{ "id": "REA-219", "file": "references/runtime-observation.md", "line": 13, "kind": "warning", "text": "Never claim REA captured prior activity or contained the page's network." }
+{ "id": "REA-220", "file": "references/runtime-observation.md", "line": 15, "kind": "warning", "text": "Credentials, cookies, authorization headers, storage values and raw WebSocket or JSON bodies are deliberately absent." }
+{ "id": "REA-221", "file": "references/runtime-observation.md", "line": 16, "kind": "technique", "text": "Local URLs retain ordinary query values and fragments; userinfo credentials are removed." }
+{ "id": "REA-222", "file": "references/runtime-observation.md", "line": 17, "kind": "technique", "text": "Accessibility text, console primitives, value-free shapes, script sources, source maps and storage key names have request-specific capture options." }
+{ "id": "REA-223", "file": "references/runtime-observation.md", "line": 18, "kind": "technique", "text": "Electron script sources are optional capture content." }
+{ "id": "REA-224", "file": "references/runtime-observation.md", "line": 18, "kind": "routing", "text": "Use capture_web_screenshot when pixels are needed." }
+{ "id": "REA-225", "file": "references/runtime-observation.md", "line": 19, "kind": "warning", "text": "Treat scope filtering and truncation as limitations." }
+{ "id": "REA-226", "file": "references/runtime-observation.md", "line": 20, "kind": "warning", "text": "Treat attach-window coverage as a limitation." }
+{ "id": "REA-227", "file": "references/runtime-observation.md", "line": 20, "kind": "warning", "text": "Page-declared WebMCP tools are untrusted inventory and REA never invokes them." }
+{ "id": "REA-228", "file": "references/runtime-observation.md", "line": 24, "kind": "routing", "text": "Use reconcile_javascript_runtime only after static application Evidence and passive browser or Electron Evidence exist." }
+{ "id": "REA-229", "file": "references/runtime-observation.md", "line": 25, "kind": "rule", "text": "Prefer captured-source digest identity when reconciling." }
+{ "id": "REA-230", "file": "references/runtime-observation.md", "line": 26, "kind": "warning", "text": "Report path/digest disagreement as a mismatch and preserve ambiguity." }
+{ "id": "REA-231", "file": "references/runtime-observation.md", "line": 27, "kind": "rule", "text": "Explicit path mappings are inference inputs and never broaden filesystem or CDP authority." }
+{ "id": "REA-232", "file": "references/runtime-observation.md", "line": 28, "kind": "warning", "text": "A bundle observed at runtime does not prove every contained module executed." }
+{ "id": "REA-233", "file": "references/native-and-artifacts.md", "line": 5, "kind": "routing", "text": "Use inspect_recorded_crash with an explicit Linux x86-64 ELF core path to inspect historical registers, signals, raw notes and file ranges." }
+{ "id": "REA-234", "file": "references/native-and-artifacts.md", "line": 6, "kind": "rule", "text": "Recorded-crash inspection is independent of the active disassembler target." }
+{ "id": "REA-235", "file": "references/native-and-artifacts.md", "line": 7, "kind": "warning", "text": "Source-bound register values and note bytes are observations." }
+{ "id": "REA-236", "file": "references/native-and-artifacts.md", "line": 8, "kind": "warning", "text": "Missing notes, signal-thread association and current executable or library identity remain unknown." }
+{ "id": "REA-237", "file": "references/native-and-artifacts.md", "line": 9, "kind": "warning", "text": "PIDs are historical metadata and never authorize live attach or control." }
+{ "id": "REA-238", "file": "references/native-and-artifacts.md", "line": 12, "kind": "technique", "text": "The include_debugger_context facet adds mapping candidates via caller-supplied GDB or pwndbg in an owned core-only session." }
+{ "id": "REA-239", "file": "references/native-and-artifacts.md", "line": 14, "kind": "warning", "text": "Display names do not establish current file identity; zero reported flags leave permissions unknown." }
+{ "id": "REA-240", "file": "references/native-and-artifacts.md", "line": 14, "kind": "rule", "text": "Requested unavailable debugger context fails with setup guidance." }
+{ "id": "REA-241", "file": "references/native-and-artifacts.md", "line": 21, "kind": "routing", "text": "Use inspect_binary_layout with an explicit local ELF path for sections, symbols, relocations, linkage names and static mitigation inferences." }
+{ "id": "REA-242", "file": "references/native-and-artifacts.md", "line": 21, "kind": "warning", "text": "inspect_binary_layout runs without opening a disassembler target." }
+{ "id": "REA-243", "file": "references/native-and-artifacts.md", "line": 23, "kind": "technique", "text": "With a retained complete layout record, call inspect_analysis_view for a summary, mitigations or linkage facet, one section or symbol, or a stable page." }
+{ "id": "REA-244", "file": "references/native-and-artifacts.md", "line": 25, "kind": "rule", "text": "Do not re-run the decoder to read a single object." }
+{ "id": "REA-245", "file": "references/native-and-artifacts.md", "line": 30, "kind": "rule", "text": "After open_binary, use focused search, procedure, or function tools directly." }
+{ "id": "REA-246", "file": "references/native-and-artifacts.md", "line": 31, "kind": "technique", "text": "Use binary_overview when target metadata or inventory context helps answer the question." }
+{ "id": "REA-247", "file": "references/native-and-artifacts.md", "line": 32, "kind": "technique", "text": "Prefer literal search, names, decompilation, callers, callees and cross-references." }
+{ "id": "REA-248", "file": "references/native-and-artifacts.md", "line": 33, "kind": "warning", "text": "Addresses and recovered pseudocode are analysis observations, not original source." }
+{ "id": "REA-249", "file": "references/native-and-artifacts.md", "line": 34, "kind": "warning", "text": "Provider unavailability and unsupported metadata remain unknown rather than false." }
+{ "id": "REA-250", "file": "references/native-and-artifacts.md", "line": 37, "kind": "routing", "text": "For a completed analyze_function dossier, read selected facts with inspect_analysis_view using the exact retained Evidence ID." }
+{ "id": "REA-251", "file": "references/native-and-artifacts.md", "line": 38, "kind": "command", "text": "Native value-flow view: kind native, facet value_flow_operations, offset 0, limit 32." }
+{ "id": "REA-252", "file": "references/native-and-artifacts.md", "line": 41, "kind": "technique", "text": "Native facets include procedure, pseudocode, assembly, basic blocks, comments, callers/callees, references, unresolved calls, referenced strings and names, the native API record, and value-flow summaries." }
+{ "id": "REA-253", "file": "references/native-and-artifacts.md", "line": 42, "kind": "rule", "text": "Pseudocode offsets and limits count UTF-16 code units." }
+{ "id": "REA-254", "file": "references/native-and-artifacts.md", "line": 42, "kind": "rule", "text": "Use the returned next_offset for continuation." }
+{ "id": "REA-255", "file": "references/native-and-artifacts.md", "line": 43, "kind": "warning", "text": "Provider limitations and unavailable facts stay explicit; the complete parent Evidence is retained." }
+{ "id": "REA-256", "file": "references/native-and-artifacts.md", "line": 46, "kind": "technique", "text": "Use observe_native_calls with explicit breakpoints and bounded duration_ms and max_events to see which functions or Objective-C methods a Mach-O calls in one run." }
+{ "id": "REA-257", "file": "references/native-and-artifacts.md", "line": 48, "kind": "warning", "text": "observe_native_calls launches a new process under LLDB; the target runs and may change files or use the network." }
+{ "id": "REA-258", "file": "references/native-and-artifacts.md", "line": 49, "kind": "warning", "text": "Hardened-runtime targets need the get-task-allow entitlement for observe_native_calls." }
+{ "id": "REA-259", "file": "references/native-and-artifacts.md", "line": 52, "kind": "technique", "text": "Use binary_session with no arguments to check the open target, selected provider and alignment." }
+{ "id": "REA-260", "file": "references/native-and-artifacts.md", "line": 53, "kind": "technique", "text": "binary_session default result.tool_availability includes the complete tool inventory with availability reasons and remediation." }
+{ "id": "REA-261", "file": "references/native-and-artifacts.md", "line": 55, "kind": "rule", "text": "Use the tool's entry in tool_availability when choosing a tool; tools/list keeps the complete catalog." }
+{ "id": "REA-262", "file": "references/native-and-artifacts.md", "line": 58, "kind": "routing", "text": "For an admitted DOS MZ target, use inspect_native_load_image to check loaded bytes, file mappings, relocations and entry against the immutable snapshot." }
+{ "id": "REA-263", "file": "references/native-and-artifacts.md", "line": 60, "kind": "rule", "text": "Keep mismatch and unsupported results explicit." }
+{ "id": "REA-264", "file": "references/native-and-artifacts.md", "line": 61, "kind": "warning", "text": "Verified import covers the reported static image, not runtime DOS or PC-98 hardware behavior." }
+{ "id": "REA-265", "file": "references/native-and-artifacts.md", "line": 64, "kind": "technique", "text": "Use read_bytes for initialized analysis memory." }
+{ "id": "REA-266", "file": "references/native-and-artifacts.md", "line": 64, "kind": "technique", "text": "Use address_to_file_offset to anchor one observed address to original file bytes." }
+{ "id": "REA-267", "file": "references/native-and-artifacts.md", "line": 65, "kind": "warning", "text": "Loader fixups can change a word; a source offset does not imply byte equality." }
+{ "id": "REA-268", "file": "references/native-and-artifacts.md", "line": 66, "kind": "warning", "text": "Complete function body ranges use inclusive ends and can contain gaps." }
+{ "id": "REA-269", "file": "references/native-and-artifacts.md", "line": 67, "kind": "warning", "text": "Do not treat an enclosing function span as code." }
+{ "id": "REA-270", "file": "references/native-and-artifacts.md", "line": 68, "kind": "rule", "text": "For packed targets, retain the original and separately derived artifact identities." }
+{ "id": "REA-271", "file": "references/native-and-artifacts.md", "line": 69, "kind": "warning", "text": "Decompiling an unpacking stub does not recover the unpacked program." }
+{ "id": "REA-272", "file": "references/native-and-artifacts.md", "line": 72, "kind": "rule", "text": "When reading Objective-C dispatch metadata, distinguish class implementation methods from protocol requirements." }
+{ "id": "REA-273", "file": "references/native-and-artifacts.md", "line": 73, "kind": "warning", "text": "Class methods report null requirement flags; decoded protocol declarations retain required and optional facts." }
+{ "id": "REA-274", "file": "references/native-and-artifacts.md", "line": 74, "kind": "technique", "text": "Property attributes remain raw name/value tokens; use the atomicity field for the decoded N marker or default atomic behavior." }
+{ "id": "REA-275", "file": "references/native-and-artifacts.md", "line": 76, "kind": "warning", "text": "Null class or meta flags, ivar counts, atomicity or read-only values mean the provider did not establish the fact." }
+{ "id": "REA-276", "file": "references/native-and-artifacts.md", "line": 77, "kind": "warning", "text": "Symbol names alone do not prove that a class is a root class or has no ivars." }
+{ "id": "REA-277", "file": "references/native-and-artifacts.md", "line": 83, "kind": "routing", "text": "Start managed PE/CLI analysis with inspect_managed_artifact." }
+{ "id": "REA-278", "file": "references/native-and-artifacts.md", "line": 83, "kind": "warning", "text": "Canonical managed inspection is execution-free; do not claim it loaded, reflected, executed or resolved the assembly." }
+{ "id": "REA-279", "file": "references/native-and-artifacts.md", "line": 84, "kind": "rule", "text": "Keep managed/native boundaries and unavailable reconstruction facts explicit." }
+{ "id": "REA-280", "file": "references/native-and-artifacts.md", "line": 85, "kind": "warning", "text": "A bring-your-own reconstruction oracle is separate from the canonical parser and must not become an implicit setup dependency." }
+{ "id": "REA-281", "file": "references/native-and-artifacts.md", "line": 91, "kind": "rule", "text": "NativeAOT images with no managed metadata or CIL are a native-analysis route, not source recovery." }
+{ "id": "REA-282", "file": "references/native-and-artifacts.md", "line": 93, "kind": "technique", "text": "Open the NativeAOT image with the selected deep provider and inspect functions, strings, calls and references." }
+{ "id": "REA-283", "file": "references/native-and-artifacts.md", "line": 95, "kind": "rule", "text": "Describe NativeAOT decompiler output as pseudocode and inference." }
+{ "id": "REA-284", "file": "references/native-and-artifacts.md", "line": 97, "kind": "warning", "text": "NativeAOT images can be PE/COFF, ELF or Mach-O executables and shared libraries." }
+{ "id": "REA-285", "file": "references/native-and-artifacts.md", "line": 98, "kind": "rule", "text": "Identify NativeAOT images by file bytes and loader metadata, not by suffix." }
+{ "id": "REA-286", "file": "references/native-and-artifacts.md", "line": 99, "kind": "technique", "text": "For packaged apps, inventory or extract with REA artifact tools and retain the exact contained image identity." }
+{ "id": "REA-287", "file": "references/native-and-artifacts.md", "line": 100, "kind": "warning", "text": "PDB, ELF debug or dSYM sidecars are extra evidence only when the provider accepts and matches them." }
+{ "id": "REA-288", "file": "references/native-and-artifacts.md", "line": 104, "kind": "technique", "text": "The optional Ghidra NativeAOT analyzer rehydrates ReadyToRun metadata to recover method tables, type relationships, frozen objects and strings." }
+{ "id": "REA-289", "file": "references/native-and-artifacts.md", "line": 107, "kind": "warning", "text": "The Ghidra NativeAOT analyzer is a separate Ghidra extension with its own install, not part of REA's managed parser or headless bridge." }
+{ "id": "REA-290", "file": "references/native-and-artifacts.md", "line": 109, "kind": "rule", "text": "Treat analyzer annotations as analysis evidence, retain the binary identity, and do not present recovered types as source." }
+{ "id": "REA-291", "file": "references/native-and-artifacts.md", "line": 110, "kind": "warning", "text": "Header discovery may require a symbol or analyst identification of the ReadyToRun header." }
+{ "id": "REA-292", "file": "references/native-and-artifacts.md", "line": 116, "kind": "routing", "text": "Use inspect_artifact for bundles, archives, ZIP/APK/IPA/MSIX/AppX, ASAR or DMG inputs when the artifact graph helps." }
+{ "id": "REA-293", "file": "references/native-and-artifacts.md", "line": 118, "kind": "rule", "text": "inspect_artifact returns the complete artifact graph inline; cite graph manifest IDs when using them." }
+{ "id": "REA-294", "file": "references/native-and-artifacts.md", "line": 121, "kind": "routing", "text": "For an IPA or macOS .app, ZIP or DMG, pass the inventory Evidence to project_apple_application_graph." }
+{ "id": "REA-295", "file": "references/native-and-artifacts.md", "line": 123, "kind": "technique", "text": "project_apple_application_graph reports app roots and nested bundles by path convention: extensions, XPC services, frameworks, login items, system and driver extensions, plug-ins." }
+{ "id": "REA-296", "file": "references/native-and-artifacts.md", "line": 126, "kind": "technique", "text": "project_apple_application_graph also lists privileged helpers, launchd plists, symlinks, each bundle's info_plist_path and executable candidates." }
+{ "id": "REA-297", "file": "references/native-and-artifacts.md", "line": 127, "kind": "warning", "text": "Roles from project_apple_application_graph are path conventions, not parsed plists." }
+{ "id": "REA-298", "file": "references/native-and-artifacts.md", "line": 127, "kind": "routing", "text": "Read the plists listed by the graph with inspect_plist." }
+{ "id": "REA-299", "file": "references/native-and-artifacts.md", "line": 129, "kind": "routing", "text": "After open_binary on a .app or Mach-O, use trace_dylib_resolution for @rpath, @loader_path and @executable_path loads." }
+{ "id": "REA-300", "file": "references/native-and-artifacts.md", "line": 131, "kind": "technique", "text": "trace_dylib_resolution lists missing or weak loads and earlier @rpath candidates that are absent." }
+{ "id": "REA-301", "file": "references/native-and-artifacts.md", "line": 132, "kind": "technique", "text": "Narrow large bundles with roots or architecture in trace_dylib_resolution." }
+{ "id": "REA-302", "file": "references/native-and-artifacts.md", "line": 132, "kind": "warning", "text": "System paths stay undetermined because the dyld shared cache provides them." }
+{ "id": "REA-303", "file": "references/native-and-artifacts.md", "line": 136, "kind": "routing", "text": "Use extract_artifact when materialized files are needed." }
+{ "id": "REA-304", "file": "references/native-and-artifacts.md", "line": 137, "kind": "rule", "text": "extract_artifact takes no arguments and materializes all regular files into a fresh temporary directory chosen by REA." }
+{ "id": "REA-305", "file": "references/native-and-artifacts.md", "line": 137, "kind": "warning", "text": "Symlinks and encrypted entries are inventory facts, not extractable files." }
+{ "id": "REA-306", "file": "references/native-and-artifacts.md", "line": 138, "kind": "rule", "text": "The extraction result reports the materialized directory; callers do not choose the destination." }
+{ "id": "REA-307", "file": "references/native-and-artifacts.md", "line": 139, "kind": "warning", "text": "extract_artifact needs no separate permission grant." }
+{ "id": "REA-308", "file": "references/native-and-artifacts.md", "line": 142, "kind": "technique", "text": "Native DMG traversal automatically uses a read-only mount on supported macOS hosts, with an owned temporary mount directory and cleanup." }
+{ "id": "REA-309", "file": "references/native-and-artifacts.md", "line": 144, "kind": "warning", "text": "DMG traversal needs no approval flag." }
+{ "id": "REA-310", "file": "references/native-and-artifacts.md", "line": 144, "kind": "warning", "text": "Unsupported hosts or mount failures remain explicit limitations." }
+{ "id": "REA-311", "file": "references/native-and-artifacts.md", "line": 145, "kind": "warning", "text": "Do not claim child inventory when only root identity is available." }
+{ "id": "REA-312", "file": "references/native-and-artifacts.md", "line": 146, "kind": "warning", "text": "DMG extraction is a separate filesystem-writing operation." }
+{ "id": "REA-313", "file": "references/native-and-artifacts.md", "line": 148, "kind": "routing", "text": "For a headerless DOS COM target, explicitly open with format dos-com (CLI --target-format dos-com)." }
+{ "id": "REA-314", "file": "references/native-and-artifacts.md", "line": 149, "kind": "technique", "text": "Inspect the DOS COM load image before trusting function analysis: entry 0x10100, file offset zero, imposed real-mode segment context." }
+{ "id": "REA-315", "file": "references/native-and-artifacts.md", "line": 150, "kind": "warning", "text": "PSP, stack and device state remain unmodeled for DOS COM analysis." }
+{ "id": "REA-316", "file": "references/native-and-artifacts.md", "line": 155, "kind": "routing", "text": "Use annotate_native_function for one function name and/or entry comments, with at least one explicit change." }
+{ "id": "REA-317", "file": "references/native-and-artifacts.md", "line": 155, "kind": "technique", "text": "Review the annotation readback and refreshed dossier inline after annotate_native_function." }
+{ "id": "REA-318", "file": "references/native-and-artifacts.md", "line": 155, "kind": "rule", "text": "Annotation changes are atomic and session-scoped; empty comments clear them and omitted fields preserve them." }
+{ "id": "REA-319", "file": "references/native-and-artifacts.md", "line": 155, "kind": "warning", "text": "Later MCP calls observe annotation edits until the session closes." }
+{ "id": "REA-320", "file": "references/native-and-artifacts.md", "line": 155, "kind": "technique", "text": "CLI annotate-native-function returns the updated analysis before discarding the session." }
+{ "id": "REA-321", "file": "references/native-and-artifacts.md", "line": 155, "kind": "warning", "text": "Original executable bytes are unchanged by annotations; edits invalidate immutable snapshots." }
+{ "id": "REA-322", "file": "references/native-and-artifacts.md", "line": 155, "kind": "warning", "text": "Windows P0 does not admit database mutations." }
+{ "id": "REA-323", "file": "references/native-and-artifacts.md", "line": 155, "kind": "routing", "text": "For naming only, set_address_name or set_addresses_names also work with Ghidra and return compact per-address success booleans." }
+{ "id": "REA-324", "file": "references/native-and-artifacts.md", "line": 155, "kind": "technique", "text": "set_address_name names function entries or data addresses as primary labels." }
+{ "id": "REA-325", "file": "references/native-and-artifacts.md", "line": 159, "kind": "routing", "text": "Use inspect_pe_resources with an absolute path, or rea inspect-pe-resources ./selected.exe --json, for PE32 and PE32+ resource inspection." }
+{ "id": "REA-326", "file": "references/native-and-artifacts.md", "line": 160, "kind": "rule", "text": "Preserve type, name and language IDs, UTF-16 names, and original directory, data and payload ranges from PE resource Evidence." }
+{ "id": "REA-327", "file": "references/native-and-artifacts.md", "line": 161, "kind": "rule", "text": "Preserve code pages, payload hashes and static icon-group references from PE resource Evidence." }
+{ "id": "REA-328", "file": "references/native-and-artifacts.md", "line": 162, "kind": "technique", "text": "Same-language icon resolution is explicit; missing references and size mismatch remain visible." }
+{ "id": "REA-329", "file": "references/native-and-artifacts.md", "line": 163, "kind": "warning", "text": "Other PE resource payloads are opaque; the operation does not decode images or simulate Windows resource loading." }
+{ "id": "REA-330", "file": "references/native-and-artifacts.md", "line": 165, "kind": "technique", "text": "Consult the budgets and supported tree profile in the offline binary diagnostics guide for PE resource inspection." }
+{ "id": "REA-331", "file": "references/evidence-workflows.md", "line": 3, "kind": "technique", "text": "Evidence-producing tools return the complete Evidence record directly in MCP structuredContent and CLI JSON." }
+{ "id": "REA-332", "file": "references/evidence-workflows.md", "line": 5, "kind": "rule", "text": "Read normalized_result for operation data." }
+{ "id": "REA-333", "file": "references/evidence-workflows.md", "line": 5, "kind": "rule", "text": "Cite evidence_id when another tool or the explanation needs a stable reference." }
+{ "id": "REA-334", "file": "references/evidence-workflows.md", "line": 6, "kind": "rule", "text": "Preserve authority, limitations, coverage and residual unknowns." }
+{ "id": "REA-335", "file": "references/evidence-workflows.md", "line": 7, "kind": "rule", "text": "Continue with an incomplete or paginated result only when the remaining data matters to the task." }
+{ "id": "REA-336", "file": "references/evidence-workflows.md", "line": 8, "kind": "rule", "text": "Do not fetch a bundle or resource merely to read a result already returned inline." }
+{ "id": "REA-337", "file": "references/evidence-workflows.md", "line": 9, "kind": "technique", "text": "With complete inspect_binary_layout or analyze_javascript_application Evidence retained, call inspect_analysis_view instead of repeating the producer." }
+{ "id": "REA-338", "file": "references/evidence-workflows.md", "line": 14, "kind": "technique", "text": "Use record_unknown to track unresolved questions in the user's investigation." }
+{ "id": "REA-339", "file": "references/evidence-workflows.md", "line": 14, "kind": "rule", "text": "record_unknown must name the authority or environment still required." }
+{ "id": "REA-340", "file": "references/evidence-workflows.md", "line": 15, "kind": "rule", "text": "record_unknown takes supporting and contradicting evidence IDs." }
+{ "id": "REA-341", "file": "references/evidence-workflows.md", "line": 16, "kind": "technique", "text": "record_unknown updates the session registry directly." }
+{ "id": "REA-342", "file": "references/evidence-workflows.md", "line": 17, "kind": "rule", "text": "update_unknown requires the current revision." }
+{ "id": "REA-343", "file": "references/evidence-workflows.md", "line": 18, "kind": "rule", "text": "After a stale revision, reread instead of retrying blindly." }
+{ "id": "REA-344", "file": "references/evidence-workflows.md", "line": 19, "kind": "warning", "text": "Only qualifying observed evidence can verify an unknown's resolution." }
+{ "id": "REA-345", "file": "references/evidence-workflows.md", "line": 21, "kind": "rule", "text": "Use comparisons with complete, compatible page sets when claiming equivalence or absence." }
+{ "id": "REA-346", "file": "references/evidence-workflows.md", "line": 24, "kind": "technique", "text": "compare_artifacts compares inventory pages by occurrence path, content, metadata and graph relations." }
+{ "id": "REA-347", "file": "references/evidence-workflows.md", "line": 25, "kind": "technique", "text": "compare_functions compares explicit function Evidence, not fuzzy whole-binary matches." }
+{ "id": "REA-348", "file": "references/evidence-workflows.md", "line": 26, "kind": "technique", "text": "compare_bundles compares canonical bundle membership and unknown history." }
+{ "id": "REA-349", "file": "references/evidence-workflows.md", "line": 27, "kind": "technique", "text": "find_changed_behavior combines existing comparisons." }
+{ "id": "REA-350", "file": "references/evidence-workflows.md", "line": 28, "kind": "warning", "text": "Static differences from find_changed_behavior remain candidates, not causal proof." }
+{ "id": "REA-351", "file": "references/evidence-workflows.md", "line": 31, "kind": "rule", "text": "build_call_path needs explicit function dossiers from one artifact or provider." }
+{ "id": "REA-352", "file": "references/evidence-workflows.md", "line": 31, "kind": "warning", "text": "With an incomplete frontier, call-path absence is unknown." }
+{ "id": "REA-353", "file": "references/evidence-workflows.md", "line": 33, "kind": "technique", "text": "correlate_static_and_runtime uses explicit mappings." }
+{ "id": "REA-354", "file": "references/evidence-workflows.md", "line": 33, "kind": "warning", "text": "Matching patterns from correlate_static_and_runtime are hypotheses, not causality." }
+{ "id": "REA-355", "file": "references/evidence-workflows.md", "line": 34, "kind": "technique", "text": "verify_reconstruction evaluates a finite typed specification." }
+{ "id": "REA-356", "file": "references/evidence-workflows.md", "line": 35, "kind": "warning", "text": "A verify_reconstruction pass covers only declared comparable claims, not global equivalence." }
+{ "id": "REA-357", "file": "references/evidence-workflows.md", "line": 38, "kind": "warning", "text": "Process captures are opt-in behavioral evidence, not a security sandbox." }
+{ "id": "REA-358", "file": "references/evidence-workflows.md", "line": 38, "kind": "warning", "text": "V3 captures cannot be upgraded to V4; rerun the original scenario." }
+{ "id": "REA-359", "file": "references/evidence-workflows.md", "line": 39, "kind": "rule", "text": "Distinguish root exit from descendant settlement in process captures." }
+{ "id": "REA-360", "file": "references/evidence-workflows.md", "line": 39, "kind": "rule", "text": "Require freshness in process captures when the task needs it." }
+{ "id": "REA-361", "file": "references/connection-and-recovery.md", "line": 16, "kind": "routing", "text": "If no REA tools are in the active session, inspect registration with rea doctor --client codex --json." }
+{ "id": "REA-362", "file": "references/connection-and-recovery.md", "line": 16, "kind": "warning", "text": "A skill installation alone does not register MCP." }
+{ "id": "REA-363", "file": "references/connection-and-recovery.md", "line": 17, "kind": "routing", "text": "For missing, malformed or stale registration, prepare a scoped setup plan and apply only authorized changes with backups." }
+{ "id": "REA-364", "file": "references/connection-and-recovery.md", "line": 18, "kind": "routing", "text": "For aligned registration with no connected tools, restart or reconnect the client." }
+{ "id": "REA-365", "file": "references/connection-and-recovery.md", "line": 18, "kind": "warning", "text": "Doctor checks registration but cannot establish the current agent's connection." }
+{ "id": "REA-366", "file": "references/connection-and-recovery.md", "line": 18, "kind": "technique", "text": "If reconnection fails, inspect the client's launch error." }
+{ "id": "REA-367", "file": "references/connection-and-recovery.md", "line": 19, "kind": "routing", "text": "A Codex approval rejection occurs before REA runs; do not install an engine or repeat setup to solve it." }
+{ "id": "REA-368", "file": "references/connection-and-recovery.md", "line": 20, "kind": "routing", "text": "For provider_unavailable or an unavailable tool entry, read the provider diagnostics or binary_session.result.tool_availability." }
+{ "id": "REA-369", "file": "references/connection-and-recovery.md", "line": 20, "kind": "rule", "text": "Resolve only the prerequisite needed for the task." }
+{ "id": "REA-370", "file": "references/connection-and-recovery.md", "line": 20, "kind": "warning", "text": "A complete tool catalog does not imply every operation is available." }
+{ "id": "REA-371", "file": "references/connection-and-recovery.md", "line": 21, "kind": "routing", "text": "If rea is missing in a child shell or Node is incompatible, inspect the actual shell PATH and launcher or runtime." }
+{ "id": "REA-372", "file": "references/connection-and-recovery.md", "line": 21, "kind": "warning", "text": "A prefix installation may be absent from a login shell PATH; that alone does not mean the MCP registration is broken." }
+{ "id": "REA-373", "file": "references/connection-and-recovery.md", "line": 23, "kind": "routing", "text": "If the client cannot launch its shell or sandbox helper or read the installed skill, inspect its launch diagnostic." }
+{ "id": "REA-374", "file": "references/connection-and-recovery.md", "line": 25, "kind": "warning", "text": "Codex can refuse helper aliases when CODEX_HOME is under /tmp." }
+{ "id": "REA-375", "file": "references/connection-and-recovery.md", "line": 26, "kind": "rule", "text": "Use an authorized profile outside the OS temporary directory." }
+{ "id": "REA-376", "file": "references/connection-and-recovery.md", "line": 26, "kind": "warning", "text": "REA setup cannot repair the client's executor." }
+{ "id": "REA-377", "file": "references/connection-and-recovery.md", "line": 27, "kind": "rule", "text": "Preserve the sandbox instead of silently disabling it to make an analysis command work." }
+{ "id": "REA-378", "file": "references/connection-and-recovery.md", "line": 29, "kind": "warning", "text": "Static JavaScript and ordinary ZIP inventory need neither Hopper nor Ghidra." }
+{ "id": "REA-379", "file": "references/connection-and-recovery.md", "line": 30, "kind": "warning", "text": "HAR inspection is offline and does not require a live browser." }
+{ "id": "REA-380", "file": "references/connection-and-recovery.md", "line": 31, "kind": "warning", "text": "Native decompilation, Android analysis and firmware extraction have their own bring-your-own prerequisites." }
+{ "id": "REA-381", "file": "references/connection-and-recovery.md", "line": 32, "kind": "rule", "text": "Use supported inventory or static evidence that answers part of the question, and name the unavailable evidence separately." }
+{ "id": "REA-382", "file": "references/connection-and-recovery.md", "line": 33, "kind": "warning", "text": "Do not substitute another target for an unavailable one." }
+{ "id": "REA-383", "file": "references/connection-and-recovery.md", "line": 34, "kind": "rule", "text": "Label observations from ordinary shell tools as such; only actual REA output supplies REA Evidence." }
+{ "id": "REA-384", "file": "references/connection-and-recovery.md", "line": 42, "kind": "command", "text": "rea doctor --client codex --json" }
+{ "id": "REA-385", "file": "references/connection-and-recovery.md", "line": 43, "kind": "command", "text": "rea setup --client codex --dry-run --json" }
+{ "id": "REA-386", "file": "references/connection-and-recovery.md", "line": 46, "kind": "technique", "text": "Use the current supported client ID: claude_code, claude_desktop, codex, cursor, gemini_cli, windsurf, devin, opencode, antigravity, copilot_cli, commandcode, qwen_code, vscode, grok_build, omp, pi, hermes, grok_bot." }
+{ "id": "REA-387", "file": "references/connection-and-recovery.md", "line": 49, "kind": "rule", "text": "If the client ID is unknown, inspect doctor --json before choosing a scope." }
+{ "id": "REA-388", "file": "references/connection-and-recovery.md", "line": 50, "kind": "technique", "text": "grok_bot uses a chat registration step rather than a local mcp.json." }
+{ "id": "REA-389", "file": "references/connection-and-recovery.md", "line": 51, "kind": "technique", "text": "For unsupported clients, use version-pinned manual stdio registration or CLI." }
+{ "id": "REA-390", "file": "references/connection-and-recovery.md", "line": 53, "kind": "rule", "text": "Show the plan's exact paths, backups, changes and bundled-skill replacement before any write." }
+{ "id": "REA-391", "file": "references/connection-and-recovery.md", "line": 55, "kind": "rule", "text": "Obtain approval for writes when the concrete scope is not already authorized." }
+{ "id": "REA-392", "file": "references/connection-and-recovery.md", "line": 56, "kind": "command", "text": "rea setup --client codex --yes applies the same scope." }
+{ "id": "REA-393", "file": "references/connection-and-recovery.md", "line": 56, "kind": "warning", "text": "Add --install-hopper only when separately needed and explicitly approved." }
+{ "id": "REA-394", "file": "references/connection-and-recovery.md", "line": 57, "kind": "warning", "text": "Do not install or upgrade unrelated prerequisites." }
+{ "id": "REA-395", "file": "references/connection-and-recovery.md", "line": 57, "kind": "rule", "text": "After setup, restart or reconnect, verify the tools actually appear, and resume the original task." }
+{ "id": "REA-396", "file": "references/connection-and-recovery.md", "line": 58, "kind": "rule", "text": "If tools remain absent, inspect the launch failure rather than looping through setup." }
+{ "id": "REA-397", "file": "references/connection-and-recovery.md", "line": 63, "kind": "warning", "text": "REA tools have no permission-grant handshake." }
+{ "id": "REA-398", "file": "references/connection-and-recovery.md", "line": 63, "kind": "warning", "text": "Codex can still require approval when an operation creates owned resources, launches a helper or has cleanup effects." }
+{ "id": "REA-399", "file": "references/connection-and-recovery.md", "line": 65, "kind": "warning", "text": "An advertised tool or a successful doctor result does not override the client's approval policy." }
+{ "id": "REA-400", "file": "references/connection-and-recovery.md", "line": 66, "kind": "warning", "text": "workspace-write alone does not resolve an MCP approval rejection." }
+{ "id": "REA-401", "file": "references/connection-and-recovery.md", "line": 67, "kind": "warning", "text": "approval_policy = never does not mean every MCP tool is preapproved." }
+{ "id": "REA-402", "file": "references/connection-and-recovery.md", "line": 69, "kind": "rule", "text": "When interactive approval is available, use the client's approval flow for the requested operation." }
+{ "id": "REA-403", "file": "references/connection-and-recovery.md", "line": 71, "kind": "rule", "text": "In an unattended run, continue through an authorized CLI workflow if the environment permits, or report the blocked operation and needed approval." }
+{ "id": "REA-404", "file": "references/connection-and-recovery.md", "line": 72, "kind": "warning", "text": "Do not retry the same rejected call, silently broaden approvals, or rewrite MCP effects as read-only." }
+{ "id": "REA-405", "file": "references/connection-and-recovery.md", "line": 75, "kind": "technique", "text": "To preapprove named operations in a disposable Codex profile, use per-tool configuration." }
+{ "id": "REA-406", "file": "references/connection-and-recovery.md", "line": 80, "kind": "command", "text": "[mcp_servers.rea.tools.open_binary] with approval_mode = approve." }
+{ "id": "REA-407", "file": "references/connection-and-recovery.md", "line": 84, "kind": "command", "text": "[mcp_servers.rea.tools.close_binary] with approval_mode = approve." }
+{ "id": "REA-408", "file": "references/connection-and-recovery.md", "line": 87, "kind": "warning", "text": "The per-tool example does not approve inspection, extraction or runtime execution." }
+{ "id": "REA-409", "file": "references/connection-and-recovery.md", "line": 88, "kind": "rule", "text": "Use the actual server ID and approve only operations whose effects were approved." }
+{ "id": "REA-410", "file": "references/connection-and-recovery.md", "line": 89, "kind": "rule", "text": "Show the proposed config edit and preserve unrelated entries and backups before writing." }
+{ "id": "REA-411", "file": "references/connection-and-recovery.md", "line": 90, "kind": "warning", "text": "Managed policy can constrain client settings." }
+{ "id": "REA-412", "file": "references/connection-and-recovery.md", "line": 91, "kind": "rule", "text": "Consult the installed client's configuration reference for supported settings." }
+{ "id": "REA-413", "file": "references/connection-and-recovery.md", "line": 92, "kind": "warning", "text": "Per-tool approval is an optional recovery choice, not a prerequisite for every REA task." }
+{ "id": "REA-414", "file": "references/connection-and-recovery.md", "line": 98, "kind": "technique", "text": "Check the command environment only if the launcher fails: command -v rea, command -v node, node --version, rea --version." }
+{ "id": "REA-415", "file": "references/connection-and-recovery.md", "line": 101, "kind": "technique", "text": "When a child shell loses the prefix installation, use the public launcher at its known path with a supported existing Node on PATH." }
+{ "id": "REA-416", "file": "references/connection-and-recovery.md", "line": 102, "kind": "warning", "text": "Avoid internal dist/cli.js entrypoints or global toolchain changes." }
+{ "id": "REA-417", "file": "references/connection-and-recovery.md", "line": 103, "kind": "warning", "text": "MCP may have its own valid launcher even when a shell cannot resolve rea." }
+{ "id": "REA-418", "file": "references/connection-and-recovery.md", "line": 107, "kind": "technique", "text": "For a user-supplied JavaScript tree or ASAR, select output files in the authorized workspace and save complete Evidence before reading a view." }
+{ "id": "REA-419", "file": "references/connection-and-recovery.md", "line": 112, "kind": "command", "text": "rea analyze-javascript-application /absolute/path/to/app --json > app-evidence.json" }
+{ "id": "REA-420", "file": "references/connection-and-recovery.md", "line": 113, "kind": "command", "text": "jq -c with source kind inline and evidence from the saved file, view kind summary, redirected to app-view.json." }
+{ "id": "REA-421", "file": "references/connection-and-recovery.md", "line": 114, "kind": "command", "text": "rea inspect-analysis-view app-view.json" }
+{ "id": "REA-422", "file": "references/connection-and-recovery.md", "line": 116, "kind": "warning", "text": "CLI commands do not register MCP or install an analysis engine." }
+{ "id": "REA-423", "file": "references/connection-and-recovery.md", "line": 117, "kind": "warning", "text": "CLI JavaScript JSON is complete and can be very large; redirect it rather than loading it into context." }
+{ "id": "REA-424", "file": "references/connection-and-recovery.md", "line": 118, "kind": "rule", "text": "Use an existing JSON processor if jq is absent, without installing one just for this recipe." }
+{ "id": "REA-425", "file": "references/connection-and-recovery.md", "line": 119, "kind": "rule", "text": "Inspect a module page or item using the same inline source and the JavaScript recipes." }
+{ "id": "REA-426", "file": "references/connection-and-recovery.md", "line": 120, "kind": "rule", "text": "Preserve graph coverage, limitations and unknowns." }
+{ "id": "REA-427", "file": "references/connection-and-recovery.md", "line": 122, "kind": "warning", "text": "Native CLI analysis still requires its selected engine." }
+{ "id": "REA-428", "file": "references/connection-and-recovery.md", "line": 122, "kind": "warning", "text": "All CLI operations retain the host's execution permissions." }
+{ "id": "REA-429", "file": "references/android-applications.md", "line": 3, "kind": "rule", "text": "Use the connected server's advertised Android tools; a skill installation alone does not add them to an older server." }
+{ "id": "REA-430", "file": "references/android-applications.md", "line": 4, "kind": "warning", "text": "Repository main and npm 4.1.0 include the Android tool family." }
+{ "id": "REA-431", "file": "references/android-applications.md", "line": 7, "kind": "routing", "text": "Start Android analysis with inspect_android_package on the caller's APK path." }
+{ "id": "REA-432", "file": "references/android-applications.md", "line": 7, "kind": "technique", "text": "inspect_android_package returns package identity, manifest declarations, coverage and inline Evidence." }
+{ "id": "REA-433", "file": "references/android-applications.md", "line": 8, "kind": "technique", "text": "Use search_android_classes to find candidate classes." }
+{ "id": "REA-434", "file": "references/android-applications.md", "line": 8, "kind": "technique", "text": "Use inspect_android_class for one class's members." }
+{ "id": "REA-435", "file": "references/android-applications.md", "line": 9, "kind": "technique", "text": "Use inspect_android_method for decompilation." }
+{ "id": "REA-436", "file": "references/android-applications.md", "line": 9, "kind": "technique", "text": "Use trace_android_references for incoming static references." }
+{ "id": "REA-437", "file": "references/android-applications.md", "line": 10, "kind": "rule", "text": "Each Android call takes its own APK path and explicit selectors." }
+{ "id": "REA-438", "file": "references/android-applications.md", "line": 11, "kind": "rule", "text": "Do not open a native session first for Android analysis." }
+{ "id": "REA-439", "file": "references/android-applications.md", "line": 12, "kind": "rule", "text": "Choose overload_index from the class inventory when methods are ambiguous, instead of guessing." }
+{ "id": "REA-440", "file": "references/android-applications.md", "line": 16, "kind": "warning", "text": "The JADX provider requires a separately supplied headless JADX MCP JAR 0.7.1." }
+{ "id": "REA-441", "file": "references/android-applications.md", "line": 16, "kind": "warning", "text": "The JADX provider requires Java 17 or newer." }
+{ "id": "REA-442", "file": "references/android-applications.md", "line": 16, "kind": "technique", "text": "REA_JADX_MCP_JAR selects the absolute JAR path." }
+{ "id": "REA-443", "file": "references/android-applications.md", "line": 17, "kind": "technique", "text": "JAVA_HOME can select the Java runtime." }
+{ "id": "REA-444", "file": "references/android-applications.md", "line": 17, "kind": "warning", "text": "REA setup does not install or configure the JADX JAR." }
+{ "id": "REA-445", "file": "references/android-applications.md", "line": 18, "kind": "warning", "text": "Doctor provider scopes cover Hopper and Ghidra, not JADX." }
+{ "id": "REA-446", "file": "references/android-applications.md", "line": 19, "kind": "rule", "text": "Use existing tools and report missing prerequisites for the Android task specifically." }
+{ "id": "REA-447", "file": "references/android-applications.md", "line": 23, "kind": "technique", "text": "Linux and macOS use the POSIX owned-process boundary." }
+{ "id": "REA-448", "file": "references/android-applications.md", "line": 24, "kind": "technique", "text": "Windows x64 uses matching bundled native controls and an owned Job Object with bidirectional stdio." }
+{ "id": "REA-449", "file": "references/android-applications.md", "line": 25, "kind": "warning", "text": "A full JDK including jdk.compiler is required on every host." }
+{ "id": "REA-450", "file": "references/android-applications.md", "line": 25, "kind": "technique", "text": "On Windows, JAVA_HOME selects bin\\java.exe." }
+{ "id": "REA-451", "file": "references/android-applications.md", "line": 26, "kind": "rule", "text": "Consult the Android guide for actual host verification coverage." }
+{ "id": "REA-452", "file": "references/android-applications.md", "line": 26, "kind": "technique", "text": "Android calls use one worker and provider deadlines." }
+{ "id": "REA-453", "file": "references/android-applications.md", "line": 27, "kind": "technique", "text": "Optional REA_JADX_HEAP_MIB selects the JVM heap." }
+{ "id": "REA-454", "file": "references/android-applications.md", "line": 27, "kind": "warning", "text": "The APK is never launched and no emulator is required." }
+{ "id": "REA-455", "file": "references/android-applications.md", "line": 30, "kind": "warning", "text": "Manifest entries and decompiled text are static observations, not execution or policy enforcement." }
+{ "id": "REA-456", "file": "references/android-applications.md", "line": 31, "kind": "warning", "text": "Incoming references are recovered static relationships." }
+{ "id": "REA-457", "file": "references/android-applications.md", "line": 31, "kind": "warning", "text": "Reflection, dynamic loading and unresolved calls remain unknown." }
+{ "id": "REA-458", "file": "references/android-applications.md", "line": 32, "kind": "rule", "text": "Preserve artifact digests, locations, diagnostics and incomplete coverage." }
+{ "id": "REA-459", "file": "references/android-applications.md", "line": 33, "kind": "routing", "text": "For archive members rather than code analysis, use open_binary and inspect_artifact." }

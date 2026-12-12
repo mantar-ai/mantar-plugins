@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Index a repo with no prompts, no git hooks and .codegraph/ ignored by git.
+# Usage: cg-index [repo-root]
+cd "${1:-.}" || exit 1
+CG="$(dirname "$0")/cg"
+if [ -d .codegraph ]; then "$CG" sync . || "$CG" index .; else "$CG" init . --yes --local-only; fi

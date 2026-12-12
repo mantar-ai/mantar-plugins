@@ -1,0 +1,325 @@
+{"id": "DBG-001", "file": "SKILL.md", "line": 3, "kind": "routing", "text": "Skill applies to any bug, test failure, or unexpected behavior, and must run before proposing fixes."}
+{"id": "DBG-002", "file": "SKILL.md", "line": 10, "kind": "rule", "text": "Core principle: always find root cause before attempting fixes; symptom fixes are failure."}
+{"id": "DBG-003", "file": "SKILL.md", "line": 12, "kind": "rule", "text": "Violating the letter of this process is violating the spirit of debugging."}
+{"id": "DBG-004", "file": "SKILL.md", "line": 17, "kind": "rule", "text": "Iron law: NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST."}
+{"id": "DBG-005", "file": "SKILL.md", "line": 20, "kind": "rule", "text": "If Phase 1 is not completed, fixes cannot be proposed."}
+{"id": "DBG-006", "file": "SKILL.md", "line": 24, "kind": "routing", "text": "Use for any technical issue: test failures, production bugs, unexpected behavior, performance, build failures, integration issues."}
+{"id": "DBG-007", "file": "SKILL.md", "line": 33, "kind": "routing", "text": "Use especially under time pressure, when emergencies make guessing tempting."}
+{"id": "DBG-008", "file": "SKILL.md", "line": 34, "kind": "routing", "text": "Use especially when a just one quick fix seems obvious."}
+{"id": "DBG-009", "file": "SKILL.md", "line": 35, "kind": "routing", "text": "Use especially after multiple fixes have already been tried."}
+{"id": "DBG-010", "file": "SKILL.md", "line": 36, "kind": "routing", "text": "Use especially when the previous fix did not work."}
+{"id": "DBG-011", "file": "SKILL.md", "line": 37, "kind": "routing", "text": "Use especially when you don't fully understand the issue."}
+{"id": "DBG-012", "file": "SKILL.md", "line": 40, "kind": "rationalization", "text": "Don't skip for simple issues: simple bugs have root causes too."}
+{"id": "DBG-013", "file": "SKILL.md", "line": 41, "kind": "rationalization", "text": "Don't skip when in a hurry: rushing guarantees rework."}
+{"id": "DBG-014", "file": "SKILL.md", "line": 42, "kind": "rationalization", "text": "Don't skip when manager wants it fixed now: systematic debugging is faster than thrashing."}
+{"id": "DBG-015", "file": "SKILL.md", "line": 46, "kind": "rule", "text": "Each phase must be completed before proceeding to the next phase."}
+{"id": "DBG-016", "file": "SKILL.md", "line": 50, "kind": "rule", "text": "Before attempting ANY fix, complete Phase 1 root cause investigation."}
+{"id": "DBG-017", "file": "SKILL.md", "line": 52, "kind": "step", "text": "Read error messages carefully; do not skip past errors or warnings."}
+{"id": "DBG-018", "file": "SKILL.md", "line": 54, "kind": "technique", "text": "Error messages often contain the exact solution."}
+{"id": "DBG-019", "file": "SKILL.md", "line": 55, "kind": "step", "text": "Read stack traces completely."}
+{"id": "DBG-020", "file": "SKILL.md", "line": 56, "kind": "step", "text": "Note line numbers, file paths, and error codes."}
+{"id": "DBG-021", "file": "SKILL.md", "line": 58, "kind": "step", "text": "Reproduce the issue consistently before investigating."}
+{"id": "DBG-022", "file": "SKILL.md", "line": 59, "kind": "step", "text": "Ask whether the issue can be triggered reliably."}
+{"id": "DBG-023", "file": "SKILL.md", "line": 60, "kind": "step", "text": "Record the exact steps that trigger the issue."}
+{"id": "DBG-024", "file": "SKILL.md", "line": 62, "kind": "rule", "text": "If the issue is not reproducible, gather more data instead of guessing."}
+{"id": "DBG-025", "file": "SKILL.md", "line": 64, "kind": "step", "text": "Check recent changes that could cause this issue."}
+{"id": "DBG-026", "file": "SKILL.md", "line": 65, "kind": "step", "text": "Check git diff and recent commits."}
+{"id": "DBG-027", "file": "SKILL.md", "line": 66, "kind": "step", "text": "Check new dependencies and config changes."}
+{"id": "DBG-028", "file": "SKILL.md", "line": 67, "kind": "step", "text": "Check environmental differences."}
+{"id": "DBG-029", "file": "SKILL.md", "line": 70, "kind": "step", "text": "In multi-component systems, add diagnostic evidence at each component boundary before proposing fixes."}
+{"id": "DBG-030", "file": "SKILL.md", "line": 77, "kind": "step", "text": "For each component boundary, log what data enters the component."}
+{"id": "DBG-031", "file": "SKILL.md", "line": 78, "kind": "step", "text": "For each component boundary, log what data exits the component."}
+{"id": "DBG-032", "file": "SKILL.md", "line": 79, "kind": "step", "text": "Verify environment and config propagation at each boundary."}
+{"id": "DBG-033", "file": "SKILL.md", "line": 80, "kind": "step", "text": "Check state at each layer."}
+{"id": "DBG-034", "file": "SKILL.md", "line": 82, "kind": "step", "text": "Run the instrumentation once to gather evidence showing where it breaks."}
+{"id": "DBG-035", "file": "SKILL.md", "line": 83, "kind": "step", "text": "Analyze the evidence to identify the failing component."}
+{"id": "DBG-036", "file": "SKILL.md", "line": 84, "kind": "step", "text": "Then investigate that specific component."}
+{"id": "DBG-037", "file": "SKILL.md", "line": 91, "kind": "command", "text": "Example: echo the IDENTITY secret as SET or UNSET to check the workflow layer."}
+{"id": "DBG-038", "file": "SKILL.md", "line": 95, "kind": "command", "text": "Example: printenv IDENTITY in the build script to confirm IDENTITY is in the environment."}
+{"id": "DBG-039", "file": "SKILL.md", "line": 99, "kind": "command", "text": "Example: security list-keychains to inspect keychain state in the signing script."}
+{"id": "DBG-040", "file": "SKILL.md", "line": 100, "kind": "command", "text": "Example: security find-identity -v to list valid signing identities."}
+{"id": "DBG-041", "file": "SKILL.md", "line": 103, "kind": "command", "text": "Example: codesign --sign with IDENTITY, --verbose=4 and APP to test the actual signing layer."}
+{"id": "DBG-042", "file": "SKILL.md", "line": 106, "kind": "technique", "text": "Layer evidence reveals which layer fails, for example secrets reach workflow but workflow to build fails."}
+{"id": "DBG-043", "file": "SKILL.md", "line": 110, "kind": "routing", "text": "When the error is deep in the call stack, trace the data flow backward."}
+{"id": "DBG-044", "file": "SKILL.md", "line": 112, "kind": "routing", "text": "See root-cause-tracing.md in this directory for the complete backward tracing technique."}
+{"id": "DBG-045", "file": "SKILL.md", "line": 115, "kind": "step", "text": "Quick tracing: ask where the bad value originates."}
+{"id": "DBG-046", "file": "SKILL.md", "line": 116, "kind": "step", "text": "Quick tracing: ask what called this with the bad value."}
+{"id": "DBG-047", "file": "SKILL.md", "line": 117, "kind": "step", "text": "Quick tracing: keep tracing up until the source is found."}
+{"id": "DBG-048", "file": "SKILL.md", "line": 118, "kind": "rule", "text": "Fix at the source, not at the symptom."}
+{"id": "DBG-049", "file": "SKILL.md", "line": 124, "kind": "step", "text": "Phase 2: locate similar working code in the same codebase."}
+{"id": "DBG-050", "file": "SKILL.md", "line": 125, "kind": "step", "text": "Phase 2: ask what works that is similar to what is broken."}
+{"id": "DBG-051", "file": "SKILL.md", "line": 128, "kind": "step", "text": "When implementing a pattern, compare against the reference implementation."}
+{"id": "DBG-052", "file": "SKILL.md", "line": 129, "kind": "rule", "text": "Read the reference implementation completely, every line, not skimmed."}
+{"id": "DBG-053", "file": "SKILL.md", "line": 131, "kind": "rule", "text": "Understand the pattern fully before applying it."}
+{"id": "DBG-054", "file": "SKILL.md", "line": 133, "kind": "step", "text": "Identify differences between working and broken code."}
+{"id": "DBG-055", "file": "SKILL.md", "line": 135, "kind": "step", "text": "List every difference, however small."}
+{"id": "DBG-056", "file": "SKILL.md", "line": 136, "kind": "rationalization", "text": "Don't assume that a small difference cannot matter."}
+{"id": "DBG-057", "file": "SKILL.md", "line": 139, "kind": "step", "text": "Identify what other components the code under investigation depends on."}
+{"id": "DBG-058", "file": "SKILL.md", "line": 140, "kind": "step", "text": "Identify the settings, config, and environment it needs."}
+{"id": "DBG-059", "file": "SKILL.md", "line": 141, "kind": "step", "text": "Identify what assumptions the code makes."}
+{"id": "DBG-060", "file": "SKILL.md", "line": 148, "kind": "step", "text": "State a single hypothesis as: I think X is the root cause because Y."}
+{"id": "DBG-061", "file": "SKILL.md", "line": 149, "kind": "step", "text": "Write the hypothesis down."}
+{"id": "DBG-062", "file": "SKILL.md", "line": 150, "kind": "step", "text": "Make the hypothesis specific, not vague."}
+{"id": "DBG-063", "file": "SKILL.md", "line": 153, "kind": "step", "text": "Test the hypothesis with the smallest possible change."}
+{"id": "DBG-064", "file": "SKILL.md", "line": 154, "kind": "step", "text": "Change one variable at a time."}
+{"id": "DBG-065", "file": "SKILL.md", "line": 155, "kind": "rule", "text": "Do not fix multiple things at once."}
+{"id": "DBG-066", "file": "SKILL.md", "line": 157, "kind": "step", "text": "Verify the hypothesis result before continuing."}
+{"id": "DBG-067", "file": "SKILL.md", "line": 158, "kind": "step", "text": "If the change worked, proceed to Phase 4."}
+{"id": "DBG-068", "file": "SKILL.md", "line": 159, "kind": "step", "text": "If the change did not work, form a new hypothesis."}
+{"id": "DBG-069", "file": "SKILL.md", "line": 160, "kind": "redflag", "text": "Do not add more fixes on top of a failed attempt."}
+{"id": "DBG-070", "file": "SKILL.md", "line": 163, "kind": "step", "text": "When you don't know, say I don't understand X."}
+{"id": "DBG-071", "file": "SKILL.md", "line": 164, "kind": "rule", "text": "Don't pretend to know."}
+{"id": "DBG-072", "file": "SKILL.md", "line": 165, "kind": "step", "text": "When uncertain, ask for help."}
+{"id": "DBG-073", "file": "SKILL.md", "line": 166, "kind": "step", "text": "When uncertain, research more."}
+{"id": "DBG-074", "file": "SKILL.md", "line": 173, "kind": "step", "text": "Phase 4: create the simplest possible failing reproduction test."}
+{"id": "DBG-075", "file": "SKILL.md", "line": 174, "kind": "step", "text": "Prefer an automated test for the failing reproduction."}
+{"id": "DBG-076", "file": "SKILL.md", "line": 175, "kind": "step", "text": "If no test framework exists, use a one-off test script."}
+{"id": "DBG-077", "file": "SKILL.md", "line": 176, "kind": "rule", "text": "The failing test must exist before fixing the bug."}
+{"id": "DBG-078", "file": "SKILL.md", "line": 177, "kind": "routing", "text": "Use superpowers:test-driven-development for writing proper failing tests."}
+{"id": "DBG-079", "file": "SKILL.md", "line": 180, "kind": "step", "text": "Implement a single fix that addresses the identified root cause."}
+{"id": "DBG-080", "file": "SKILL.md", "line": 181, "kind": "rule", "text": "Make one change at a time."}
+{"id": "DBG-081", "file": "SKILL.md", "line": 182, "kind": "rule", "text": "No while-I'm-here improvements."}
+{"id": "DBG-082", "file": "SKILL.md", "line": 183, "kind": "rule", "text": "No bundled refactoring with the fix."}
+{"id": "DBG-083", "file": "SKILL.md", "line": 186, "kind": "step", "text": "Verify the fix: check that the test now passes."}
+{"id": "DBG-084", "file": "SKILL.md", "line": 187, "kind": "step", "text": "Verify the fix: check that no other tests broke."}
+{"id": "DBG-085", "file": "SKILL.md", "line": 188, "kind": "step", "text": "Verify the fix: check that the issue is actually resolved."}
+{"id": "DBG-086", "file": "SKILL.md", "line": 189, "kind": "routing", "text": "Use superpowers:verification-before-completion before claiming success."}
+{"id": "DBG-087", "file": "SKILL.md", "line": 192, "kind": "rule", "text": "If the fix does not work, STOP."}
+{"id": "DBG-088", "file": "SKILL.md", "line": 193, "kind": "step", "text": "Count how many fixes have been tried."}
+{"id": "DBG-089", "file": "SKILL.md", "line": 194, "kind": "threshold", "text": "If fewer than 3 fixes have been tried, return to Phase 1 and re-analyze with new information."}
+{"id": "DBG-090", "file": "SKILL.md", "line": 195, "kind": "threshold", "text": "If 3 or more fixes have failed, STOP and question the architecture."}
+{"id": "DBG-091", "file": "SKILL.md", "line": 196, "kind": "rule", "text": "Do not attempt Fix #4 without architectural discussion."}
+{"id": "DBG-092", "file": "SKILL.md", "line": 201, "kind": "redflag", "text": "Architectural signal: each fix reveals new shared state, coupling, or problem in a different place."}
+{"id": "DBG-093", "file": "SKILL.md", "line": 202, "kind": "redflag", "text": "Architectural signal: fixes require massive refactoring to implement."}
+{"id": "DBG-094", "file": "SKILL.md", "line": 203, "kind": "redflag", "text": "Architectural signal: each fix creates new symptoms elsewhere."}
+{"id": "DBG-095", "file": "SKILL.md", "line": 206, "kind": "step", "text": "Question whether the pattern is fundamentally sound."}
+{"id": "DBG-096", "file": "SKILL.md", "line": 207, "kind": "redflag", "text": "Ask whether the team is sticking with the pattern through sheer inertia."}
+{"id": "DBG-097", "file": "SKILL.md", "line": 208, "kind": "step", "text": "Decide whether to refactor architecture or continue fixing symptoms."}
+{"id": "DBG-098", "file": "SKILL.md", "line": 210, "kind": "routing", "text": "Discuss with the human partner before attempting more fixes."}
+{"id": "DBG-099", "file": "SKILL.md", "line": 212, "kind": "warning", "text": "Three or more failed fixes indicate a wrong architecture, not a failed hypothesis."}
+{"id": "DBG-100", "file": "SKILL.md", "line": 217, "kind": "redflag", "text": "Red flag: Quick fix for now, investigate later."}
+{"id": "DBG-101", "file": "SKILL.md", "line": 218, "kind": "redflag", "text": "Red flag: Just try changing X and see if it works."}
+{"id": "DBG-102", "file": "SKILL.md", "line": 219, "kind": "redflag", "text": "Red flag: Add multiple changes, run tests."}
+{"id": "DBG-103", "file": "SKILL.md", "line": 220, "kind": "redflag", "text": "Red flag: Skip the test, I'll manually verify."}
+{"id": "DBG-104", "file": "SKILL.md", "line": 221, "kind": "redflag", "text": "Red flag: It's probably X, let me fix that."}
+{"id": "DBG-105", "file": "SKILL.md", "line": 222, "kind": "redflag", "text": "Red flag: I don't fully understand but this might work."}
+{"id": "DBG-106", "file": "SKILL.md", "line": 223, "kind": "redflag", "text": "Red flag: Pattern says X but I'll adapt it differently."}
+{"id": "DBG-107", "file": "SKILL.md", "line": 224, "kind": "redflag", "text": "Red flag: listing main problems and fixes without investigation."}
+{"id": "DBG-108", "file": "SKILL.md", "line": 225, "kind": "redflag", "text": "Red flag: proposing solutions before tracing data flow."}
+{"id": "DBG-109", "file": "SKILL.md", "line": 226, "kind": "redflag", "text": "Red flag: One more fix attempt when already tried 2 or more."}
+{"id": "DBG-110", "file": "SKILL.md", "line": 227, "kind": "redflag", "text": "Red flag: each fix reveals a new problem in a different place."}
+{"id": "DBG-111", "file": "SKILL.md", "line": 229, "kind": "rule", "text": "All red flags mean STOP and return to Phase 1."}
+{"id": "DBG-112", "file": "SKILL.md", "line": 231, "kind": "warning", "text": "If 3 or more fixes failed, question the architecture; the reference cites Phase 4.5 but the section is Phase 4 step 5."}
+{"id": "DBG-113", "file": "SKILL.md", "line": 236, "kind": "redflag", "text": "Partner signal: Is that not happening? means you assumed without verifying."}
+{"id": "DBG-114", "file": "SKILL.md", "line": 237, "kind": "redflag", "text": "Partner signal: Will it show us...? means you should have added evidence gathering."}
+{"id": "DBG-115", "file": "SKILL.md", "line": 238, "kind": "redflag", "text": "Partner signal: Stop guessing means you are proposing fixes without understanding."}
+{"id": "DBG-116", "file": "SKILL.md", "line": 239, "kind": "redflag", "text": "Partner signal: Ultra-think this means question fundamentals, not just symptoms."}
+{"id": "DBG-117", "file": "SKILL.md", "line": 240, "kind": "redflag", "text": "Partner signal: frustrated We're stuck? means your approach is not working."}
+{"id": "DBG-118", "file": "SKILL.md", "line": 242, "kind": "rule", "text": "When partner signals appear, STOP and return to Phase 1."}
+{"id": "DBG-119", "file": "SKILL.md", "line": 248, "kind": "rationalization", "text": "Excuse: issue is simple, no process needed. Reality: simple issues have root causes; process is fast for them."}
+{"id": "DBG-120", "file": "SKILL.md", "line": 249, "kind": "rationalization", "text": "Excuse: emergency, no time for process. Reality: systematic debugging is faster than guess-and-check thrashing."}
+{"id": "DBG-121", "file": "SKILL.md", "line": 250, "kind": "rationalization", "text": "Excuse: just try this first, then investigate. Reality: first fix sets the pattern; do it right from the start."}
+{"id": "DBG-122", "file": "SKILL.md", "line": 251, "kind": "rationalization", "text": "Excuse: write the test after the fix works. Reality: untested fixes don't stick; a test first proves the fix."}
+{"id": "DBG-123", "file": "SKILL.md", "line": 252, "kind": "rationalization", "text": "Excuse: multiple fixes at once save time. Reality: you cannot isolate what worked; causes new bugs."}
+{"id": "DBG-124", "file": "SKILL.md", "line": 253, "kind": "rationalization", "text": "Excuse: reference too long, I'll adapt the pattern. Reality: partial understanding guarantees bugs; read it completely."}
+{"id": "DBG-125", "file": "SKILL.md", "line": 254, "kind": "rationalization", "text": "Excuse: I see the problem, let me fix it. Reality: seeing symptoms is not understanding the root cause."}
+{"id": "DBG-126", "file": "SKILL.md", "line": 255, "kind": "rationalization", "text": "Excuse: one more fix attempt after 2+ failures. Reality: 3+ failures mean an architectural problem; question the pattern."}
+{"id": "DBG-127", "file": "SKILL.md", "line": 261, "kind": "format", "text": "Quick reference Phase 1 Root Cause: read errors, reproduce, check changes, gather evidence; success means understanding WHAT and WHY."}
+{"id": "DBG-128", "file": "SKILL.md", "line": 262, "kind": "format", "text": "Quick reference Phase 2 Pattern: find working examples and compare; success means identifying differences."}
+{"id": "DBG-129", "file": "SKILL.md", "line": 263, "kind": "format", "text": "Quick reference Phase 3 Hypothesis: form theory, test minimally; success means confirmed or new hypothesis."}
+{"id": "DBG-130", "file": "SKILL.md", "line": 264, "kind": "format", "text": "Quick reference Phase 4 Implementation: create test, fix, verify; success means bug resolved and tests pass."}
+{"id": "DBG-131", "file": "SKILL.md", "line": 268, "kind": "routing", "text": "If investigation shows the issue is environmental, timing-dependent, or external, follow the no-root-cause steps."}
+{"id": "DBG-132", "file": "SKILL.md", "line": 270, "kind": "step", "text": "No-root-cause path: complete the process first."}
+{"id": "DBG-133", "file": "SKILL.md", "line": 271, "kind": "step", "text": "No-root-cause path: document what was investigated."}
+{"id": "DBG-134", "file": "SKILL.md", "line": 272, "kind": "step", "text": "No-root-cause path: implement appropriate handling such as retry, timeout, or error message."}
+{"id": "DBG-135", "file": "SKILL.md", "line": 273, "kind": "step", "text": "No-root-cause path: add monitoring or logging for future investigation."}
+{"id": "DBG-136", "file": "SKILL.md", "line": 275, "kind": "warning", "text": "95 percent of no-root-cause cases are incomplete investigation."}
+{"id": "DBG-137", "file": "SKILL.md", "line": 279, "kind": "routing", "text": "Supporting techniques are part of systematic debugging and are available in this directory."}
+{"id": "DBG-138", "file": "SKILL.md", "line": 281, "kind": "routing", "text": "Use root-cause-tracing.md to trace bugs backward through the call stack to the original trigger."}
+{"id": "DBG-139", "file": "SKILL.md", "line": 282, "kind": "routing", "text": "Use defense-in-depth.md to add validation at multiple layers after finding root cause."}
+{"id": "DBG-140", "file": "SKILL.md", "line": 283, "kind": "routing", "text": "Use condition-based-waiting.md to replace arbitrary timeouts with condition polling."}
+{"id": "DBG-141", "file": "root-cause-tracing.md", "line": 5, "kind": "warning", "text": "Bugs manifest deep in the call stack; fixing only where the error appears treats a symptom."}
+{"id": "DBG-142", "file": "root-cause-tracing.md", "line": 7, "kind": "rule", "text": "Trace backward through the call chain until the original trigger is found, then fix at the source."}
+{"id": "DBG-143", "file": "root-cause-tracing.md", "line": 19, "kind": "technique", "text": "Decision flow: if backward tracing is a dead end, fix at the symptom point."}
+{"id": "DBG-144", "file": "root-cause-tracing.md", "line": 22, "kind": "technique", "text": "Decision flow: if traceable, trace to the original trigger and also add defense-in-depth."}
+{"id": "DBG-145", "file": "root-cause-tracing.md", "line": 27, "kind": "routing", "text": "Use when the error happens deep in execution rather than at the entry point."}
+{"id": "DBG-146", "file": "root-cause-tracing.md", "line": 28, "kind": "routing", "text": "Use when the stack trace shows a long call chain."}
+{"id": "DBG-147", "file": "root-cause-tracing.md", "line": 29, "kind": "routing", "text": "Use when it is unclear where invalid data originated."}
+{"id": "DBG-148", "file": "root-cause-tracing.md", "line": 30, "kind": "routing", "text": "Use when you need to find which test or code triggers the problem."}
+{"id": "DBG-149", "file": "root-cause-tracing.md", "line": 36, "kind": "example", "text": "Example symptom: Error git init failed in ~/project/packages/core."}
+{"id": "DBG-150", "file": "root-cause-tracing.md", "line": 40, "kind": "step", "text": "Step 2: identify the code that directly causes the error."}
+{"id": "DBG-151", "file": "root-cause-tracing.md", "line": 42, "kind": "example", "text": "Example direct cause: execFileAsync('git', ['init'], { cwd: projectDir })."}
+{"id": "DBG-152", "file": "root-cause-tracing.md", "line": 46, "kind": "step", "text": "Step 3: ask what called the failing code."}
+{"id": "DBG-153", "file": "root-cause-tracing.md", "line": 47, "kind": "example", "text": "Example call chain: createSessionWorktree, then initializeWorkspace, then Session.create, then a test calling Project.create."}
+{"id": "DBG-154", "file": "root-cause-tracing.md", "line": 54, "kind": "step", "text": "Step 4: keep tracing up and ask what value was passed."}
+{"id": "DBG-155", "file": "root-cause-tracing.md", "line": 56, "kind": "technique", "text": "An empty string as cwd resolves to process.cwd(), which here was the source code directory."}
+{"id": "DBG-156", "file": "root-cause-tracing.md", "line": 60, "kind": "step", "text": "Step 5: find the original trigger by asking where the empty value came from."}
+{"id": "DBG-157", "file": "root-cause-tracing.md", "line": 62, "kind": "example", "text": "Example: setupCoreTest returns tempDir as an empty string in the example."}
+{"id": "DBG-158", "file": "root-cause-tracing.md", "line": 63, "kind": "example", "text": "Example: Project.create read tempDir before beforeEach ran."}
+{"id": "DBG-159", "file": "root-cause-tracing.md", "line": 68, "kind": "routing", "text": "When manual tracing fails, add stack-trace instrumentation before the operation."}
+{"id": "DBG-160", "file": "root-cause-tracing.md", "line": 70, "kind": "technique", "text": "Instrumentation example: gitInit logs directory, cwd, NODE_ENV and new Error().stack before running git init."}
+{"id": "DBG-161", "file": "root-cause-tracing.md", "line": 85, "kind": "warning", "text": "Use console.error() in tests, not the logger, because the logger may not show output."}
+{"id": "DBG-162", "file": "root-cause-tracing.md", "line": 89, "kind": "command", "text": "Run npm test 2>&1 piped to grep for DEBUG git init to capture debug output."}
+{"id": "DBG-163", "file": "root-cause-tracing.md", "line": 93, "kind": "technique", "text": "Analyze stack traces for test file names, triggering line numbers, and a repeated pattern."}
+{"id": "DBG-164", "file": "root-cause-tracing.md", "line": 101, "kind": "routing", "text": "To find which test causes pollution, use the bisection script find-polluter.sh in this directory."}
+{"id": "DBG-165", "file": "root-cause-tracing.md", "line": 104, "kind": "command", "text": "Run bash ./find-polluter.sh with .git and src/**/*.test.ts to find the first polluting test."}
+{"id": "DBG-166", "file": "root-cause-tracing.md", "line": 107, "kind": "technique", "text": "The bisection script runs tests one by one and stops at the first polluter."}
+{"id": "DBG-167", "file": "root-cause-tracing.md", "line": 113, "kind": "example", "text": "Example symptom: .git created in packages/core, which is source code."}
+{"id": "DBG-168", "file": "root-cause-tracing.md", "line": 114, "kind": "example", "text": "Example trace step 1: git init runs in process.cwd() because the cwd parameter is empty."}
+{"id": "DBG-169", "file": "root-cause-tracing.md", "line": 115, "kind": "example", "text": "Example trace step 2: WorktreeManager is called with an empty projectDir."}
+{"id": "DBG-170", "file": "root-cause-tracing.md", "line": 116, "kind": "example", "text": "Example trace step 3: Session.create passed an empty string."}
+{"id": "DBG-171", "file": "root-cause-tracing.md", "line": 117, "kind": "example", "text": "Example trace step 4: test accessed context.tempDir before beforeEach."}
+{"id": "DBG-172", "file": "root-cause-tracing.md", "line": 118, "kind": "example", "text": "Example trace step 5: setupCoreTest returns tempDir as an empty string initially."}
+{"id": "DBG-173", "file": "root-cause-tracing.md", "line": 120, "kind": "example", "text": "Example root cause: top-level variable initialization accessing an empty value."}
+{"id": "DBG-174", "file": "root-cause-tracing.md", "line": 122, "kind": "technique", "text": "Example fix: make tempDir a getter that throws if accessed before beforeEach."}
+{"id": "DBG-175", "file": "root-cause-tracing.md", "line": 125, "kind": "technique", "text": "Defense layer 1: Project.create validates the directory."}
+{"id": "DBG-176", "file": "root-cause-tracing.md", "line": 126, "kind": "technique", "text": "Defense layer 2: WorkspaceManager validates the directory is not empty."}
+{"id": "DBG-177", "file": "root-cause-tracing.md", "line": 127, "kind": "technique", "text": "Defense layer 3: a NODE_ENV guard refuses git init outside tmpdir."}
+{"id": "DBG-178", "file": "root-cause-tracing.md", "line": 128, "kind": "technique", "text": "Defense layer 4: stack trace logging before git init."}
+{"id": "DBG-179", "file": "root-cause-tracing.md", "line": 141, "kind": "rule", "text": "Never fix just the symptom."}
+{"id": "DBG-180", "file": "root-cause-tracing.md", "line": 154, "kind": "rule", "text": "Never fix just where the error appears; trace back to the original trigger."}
+{"id": "DBG-181", "file": "root-cause-tracing.md", "line": 139, "kind": "technique", "text": "After fixing at the source, add validation at each layer so the bug becomes impossible."}
+{"id": "DBG-182", "file": "root-cause-tracing.md", "line": 158, "kind": "technique", "text": "Stack trace tip: in tests use console.error, since the logger may be suppressed."}
+{"id": "DBG-183", "file": "root-cause-tracing.md", "line": 159, "kind": "technique", "text": "Stack trace tip: log before the dangerous operation, not after it fails."}
+{"id": "DBG-184", "file": "root-cause-tracing.md", "line": 160, "kind": "technique", "text": "Stack trace tip: include context such as directory, cwd, environment variables, and timestamps."}
+{"id": "DBG-185", "file": "root-cause-tracing.md", "line": 161, "kind": "technique", "text": "Stack trace tip: capture new Error().stack to show the complete call chain."}
+{"id": "DBG-186", "file": "root-cause-tracing.md", "line": 166, "kind": "example", "text": "Real-world example (2025-10-03): root cause found through a 5-level trace."}
+{"id": "DBG-187", "file": "root-cause-tracing.md", "line": 167, "kind": "example", "text": "Real-world example: fixed at source with getter validation."}
+{"id": "DBG-188", "file": "root-cause-tracing.md", "line": 168, "kind": "example", "text": "Real-world example: added four layers of defense."}
+{"id": "DBG-189", "file": "root-cause-tracing.md", "line": 169, "kind": "example", "text": "Real-world example: 1847 tests passed with zero pollution."}
+{"id": "DBG-190", "file": "defense-in-depth.md", "line": 5, "kind": "warning", "text": "A single validation check can be bypassed by different code paths, refactoring, or mocks."}
+{"id": "DBG-191", "file": "defense-in-depth.md", "line": 7, "kind": "rule", "text": "Validate at EVERY layer data passes through to make the bug structurally impossible."}
+{"id": "DBG-192", "file": "defense-in-depth.md", "line": 11, "kind": "technique", "text": "Single validation yields we fixed the bug; multiple layers yield we made the bug impossible."}
+{"id": "DBG-193", "file": "defense-in-depth.md", "line": 15, "kind": "technique", "text": "Entry validation catches most bugs."}
+{"id": "DBG-194", "file": "defense-in-depth.md", "line": 16, "kind": "technique", "text": "Business logic validation catches edge cases."}
+{"id": "DBG-195", "file": "defense-in-depth.md", "line": 17, "kind": "technique", "text": "Environment guards prevent context-specific dangers."}
+{"id": "DBG-196", "file": "defense-in-depth.md", "line": 18, "kind": "technique", "text": "Debug logging helps when other layers fail."}
+{"id": "DBG-197", "file": "defense-in-depth.md", "line": 23, "kind": "rule", "text": "Layer 1 purpose: reject obviously invalid input at the API boundary."}
+{"id": "DBG-198", "file": "defense-in-depth.md", "line": 27, "kind": "rule", "text": "Layer 1 example throws workingDirectory cannot be empty when empty or whitespace-only."}
+{"id": "DBG-199", "file": "defense-in-depth.md", "line": 30, "kind": "rule", "text": "Layer 1 example throws when workingDirectory does not exist."}
+{"id": "DBG-200", "file": "defense-in-depth.md", "line": 33, "kind": "rule", "text": "Layer 1 example throws when workingDirectory is not a directory."}
+{"id": "DBG-201", "file": "defense-in-depth.md", "line": 41, "kind": "technique", "text": "Layer 2 purpose: ensure data makes sense for this operation."}
+{"id": "DBG-202", "file": "defense-in-depth.md", "line": 45, "kind": "rule", "text": "Layer 2 example throws when projectDir is missing for workspace initialization."}
+{"id": "DBG-203", "file": "defense-in-depth.md", "line": 53, "kind": "technique", "text": "Layer 3 purpose: prevent dangerous operations in specific contexts."}
+{"id": "DBG-204", "file": "defense-in-depth.md", "line": 58, "kind": "rule", "text": "Layer 3 example applies its guard only when NODE_ENV equals test."}
+{"id": "DBG-205", "file": "defense-in-depth.md", "line": 62, "kind": "rule", "text": "Layer 3 example checks the normalized directory starts with the normalized tmpdir."}
+{"id": "DBG-206", "file": "defense-in-depth.md", "line": 63, "kind": "rule", "text": "Layer 3 example throws Refusing git init outside temp dir during tests when the directory is outside tmpdir."}
+{"id": "DBG-207", "file": "defense-in-depth.md", "line": 72, "kind": "technique", "text": "Layer 4 purpose: capture context for forensics."}
+{"id": "DBG-208", "file": "defense-in-depth.md", "line": 78, "kind": "technique", "text": "Layer 4 example logs About to git init with directory, cwd, and stack before proceeding."}
+{"id": "DBG-209", "file": "defense-in-depth.md", "line": 91, "kind": "step", "text": "Applying the pattern: trace the data flow to find where the bad value originates and where it is used."}
+{"id": "DBG-210", "file": "defense-in-depth.md", "line": 92, "kind": "step", "text": "Applying the pattern: map every checkpoint the data passes through."}
+{"id": "DBG-211", "file": "defense-in-depth.md", "line": 93, "kind": "step", "text": "Applying the pattern: add validation at each layer: entry, business, environment, debug."}
+{"id": "DBG-212", "file": "defense-in-depth.md", "line": 94, "kind": "step", "text": "Applying the pattern: test each layer by bypassing layer 1 and verifying layer 2 catches it."}
+{"id": "DBG-213", "file": "defense-in-depth.md", "line": 98, "kind": "example", "text": "Example bug: an empty projectDir caused git init in the source code."}
+{"id": "DBG-214", "file": "defense-in-depth.md", "line": 101, "kind": "example", "text": "Example data flow: empty string through Project.create and WorkspaceManager.createWorkspace into git init in process.cwd()."}
+{"id": "DBG-215", "file": "defense-in-depth.md", "line": 107, "kind": "example", "text": "Example layer 1: Project.create validates not empty, exists, and writable."}
+{"id": "DBG-216", "file": "defense-in-depth.md", "line": 108, "kind": "example", "text": "Example layer 2: WorkspaceManager validates projectDir is not empty."}
+{"id": "DBG-217", "file": "defense-in-depth.md", "line": 109, "kind": "example", "text": "Example layer 3: WorktreeManager refuses git init outside tmpdir during tests."}
+{"id": "DBG-218", "file": "defense-in-depth.md", "line": 110, "kind": "example", "text": "Example layer 4: stack trace logging before git init."}
+{"id": "DBG-219", "file": "defense-in-depth.md", "line": 112, "kind": "example", "text": "Example result: all 1847 tests passed and the bug could not be reproduced."}
+{"id": "DBG-220", "file": "defense-in-depth.md", "line": 116, "kind": "technique", "text": "All four layers were necessary; during testing each layer caught bugs the others missed."}
+{"id": "DBG-221", "file": "defense-in-depth.md", "line": 117, "kind": "technique", "text": "Different code paths bypassed entry validation."}
+{"id": "DBG-222", "file": "defense-in-depth.md", "line": 118, "kind": "technique", "text": "Mocks bypassed business logic checks."}
+{"id": "DBG-223", "file": "defense-in-depth.md", "line": 119, "kind": "technique", "text": "Edge cases on different platforms needed environment guards."}
+{"id": "DBG-224", "file": "defense-in-depth.md", "line": 120, "kind": "technique", "text": "Debug logging identified structural misuse."}
+{"id": "DBG-225", "file": "defense-in-depth.md", "line": 122, "kind": "rule", "text": "Do not stop at one validation point; add checks at every layer."}
+{"id": "DBG-226", "file": "condition-based-waiting.md", "line": 5, "kind": "warning", "text": "Arbitrary delays guess timing, causing races that pass on fast machines and fail under load or in CI."}
+{"id": "DBG-227", "file": "condition-based-waiting.md", "line": 7, "kind": "rule", "text": "Wait for the actual condition you care about, not a guess about how long it takes."}
+{"id": "DBG-228", "file": "condition-based-waiting.md", "line": 18, "kind": "routing", "text": "If a test uses setTimeout or sleep to test timing behavior, document why the timeout is needed."}
+{"id": "DBG-229", "file": "condition-based-waiting.md", "line": 20, "kind": "routing", "text": "If a test uses setTimeout or sleep and does not test timing behavior, use condition-based waiting."}
+{"id": "DBG-230", "file": "condition-based-waiting.md", "line": 25, "kind": "routing", "text": "Use when tests have arbitrary delays such as setTimeout, sleep, or time.sleep()."}
+{"id": "DBG-231", "file": "condition-based-waiting.md", "line": 26, "kind": "routing", "text": "Use when tests are flaky, passing sometimes and failing under load."}
+{"id": "DBG-232", "file": "condition-based-waiting.md", "line": 27, "kind": "routing", "text": "Use when tests time out when run in parallel."}
+{"id": "DBG-233", "file": "condition-based-waiting.md", "line": 28, "kind": "routing", "text": "Use when waiting for async operations to complete."}
+{"id": "DBG-234", "file": "condition-based-waiting.md", "line": 31, "kind": "routing", "text": "Do not use when testing actual timing behavior such as debounce or throttle intervals."}
+{"id": "DBG-235", "file": "condition-based-waiting.md", "line": 32, "kind": "rule", "text": "Always document WHY when using an arbitrary timeout."}
+{"id": "DBG-236", "file": "condition-based-waiting.md", "line": 38, "kind": "example", "text": "Before example: await a 50 ms setTimeout, then read the result, guessing at timing."}
+{"id": "DBG-237", "file": "condition-based-waiting.md", "line": 43, "kind": "technique", "text": "After example: await waitFor on the result being defined, then read and assert it."}
+{"id": "DBG-238", "file": "condition-based-waiting.md", "line": 52, "kind": "technique", "text": "Quick pattern, wait for event: waitFor(() => events.find(e => e.type === 'DONE'))."}
+{"id": "DBG-239", "file": "condition-based-waiting.md", "line": 53, "kind": "technique", "text": "Quick pattern, wait for state: waitFor(() => machine.state === 'ready')."}
+{"id": "DBG-240", "file": "condition-based-waiting.md", "line": 54, "kind": "technique", "text": "Quick pattern, wait for count: waitFor(() => items.length >= 5)."}
+{"id": "DBG-241", "file": "condition-based-waiting.md", "line": 55, "kind": "technique", "text": "Quick pattern, wait for file: waitFor(() => fs.existsSync(path))."}
+{"id": "DBG-242", "file": "condition-based-waiting.md", "line": 56, "kind": "technique", "text": "Quick pattern, complex condition: waitFor(() => obj.ready && obj.value > 10)."}
+{"id": "DBG-243", "file": "condition-based-waiting.md", "line": 62, "kind": "format", "text": "Generic waitFor takes condition, description, and timeoutMs, and returns the condition's truthy result."}
+{"id": "DBG-244", "file": "condition-based-waiting.md", "line": 63, "kind": "threshold", "text": "Default timeoutMs for the generic waitFor is 5000 ms."}
+{"id": "DBG-245", "file": "condition-based-waiting.md", "line": 69, "kind": "technique", "text": "Polling loop calls the condition on every iteration and returns as soon as its result is truthy."}
+{"id": "DBG-246", "file": "condition-based-waiting.md", "line": 73, "kind": "format", "text": "After timeout, throw Timeout waiting for description after timeoutMs ms."}
+{"id": "DBG-247", "file": "condition-based-waiting.md", "line": 77, "kind": "threshold", "text": "Poll the condition every 10 ms."}
+{"id": "DBG-248", "file": "condition-based-waiting.md", "line": 82, "kind": "routing", "text": "See condition-based-waiting-example.ts for waitForEvent, waitForEventCount, and waitForEventMatch helpers."}
+{"id": "DBG-249", "file": "condition-based-waiting.md", "line": 86, "kind": "warning", "text": "Polling too fast, such as setTimeout(check, 1), wastes CPU."}
+{"id": "DBG-250", "file": "condition-based-waiting.md", "line": 87, "kind": "threshold", "text": "Fix: poll every 10 ms instead of polling too fast."}
+{"id": "DBG-251", "file": "condition-based-waiting.md", "line": 89, "kind": "warning", "text": "A wait with no timeout loops forever if the condition is never met."}
+{"id": "DBG-252", "file": "condition-based-waiting.md", "line": 90, "kind": "rule", "text": "Always include a timeout with a clear error."}
+{"id": "DBG-253", "file": "condition-based-waiting.md", "line": 92, "kind": "warning", "text": "Caching state before the loop produces stale data."}
+{"id": "DBG-254", "file": "condition-based-waiting.md", "line": 93, "kind": "rule", "text": "Call the getter inside the loop to read fresh data."}
+{"id": "DBG-255", "file": "condition-based-waiting.md", "line": 98, "kind": "example", "text": "Justified timeout example: the tool ticks every 100 ms."}
+{"id": "DBG-256", "file": "condition-based-waiting.md", "line": 99, "kind": "technique", "text": "Justified timeout: first wait for the triggering condition, such as waitForEvent TOOL_STARTED."}
+{"id": "DBG-257", "file": "condition-based-waiting.md", "line": 100, "kind": "technique", "text": "Justified timeout: then wait a fixed 200 ms for the timed behavior."}
+{"id": "DBG-258", "file": "condition-based-waiting.md", "line": 101, "kind": "threshold", "text": "200 ms equals 2 ticks at 100 ms intervals; the value must be documented and justified."}
+{"id": "DBG-259", "file": "condition-based-waiting.md", "line": 105, "kind": "rule", "text": "Requirement 1 for an arbitrary timeout: first wait for the triggering condition."}
+{"id": "DBG-260", "file": "condition-based-waiting.md", "line": 106, "kind": "rule", "text": "Requirement 2 for an arbitrary timeout: base it on known timing, not guessing."}
+{"id": "DBG-261", "file": "condition-based-waiting.md", "line": 107, "kind": "rule", "text": "Requirement 3 for an arbitrary timeout: add a comment explaining why."}
+{"id": "DBG-262", "file": "condition-based-waiting.md", "line": 112, "kind": "example", "text": "Real-world result: fixed 15 flaky tests across 3 files."}
+{"id": "DBG-263", "file": "condition-based-waiting.md", "line": 113, "kind": "example", "text": "Real-world result: pass rate improved from 60 percent to 100 percent."}
+{"id": "DBG-264", "file": "condition-based-waiting.md", "line": 114, "kind": "example", "text": "Real-world result: execution time was 40 percent faster."}
+{"id": "DBG-265", "file": "condition-based-waiting.md", "line": 115, "kind": "example", "text": "Real-world result: no more race conditions."}
+{"id": "DBG-266", "file": "condition-based-waiting-example.ts", "line": 2, "kind": "example", "text": "Header: utilities come from Lace test infrastructure, where they fixed 15 flaky tests by replacing arbitrary timeouts."}
+{"id": "DBG-267", "file": "condition-based-waiting-example.ts", "line": 5, "kind": "technique", "text": "Depends on ThreadManager and LaceEvent types imported from the Lace threads module."}
+{"id": "DBG-268", "file": "condition-based-waiting-example.ts", "line": 20, "kind": "format", "text": "waitForEvent takes threadManager, threadId, eventType, and optional timeoutMs, and returns Promise of LaceEvent."}
+{"id": "DBG-269", "file": "condition-based-waiting-example.ts", "line": 24, "kind": "threshold", "text": "waitForEvent default timeoutMs is 5000."}
+{"id": "DBG-270", "file": "condition-based-waiting-example.ts", "line": 18, "kind": "example", "text": "Usage: await waitForEvent(threadManager, agentThreadId, 'TOOL_RESULT')."}
+{"id": "DBG-271", "file": "condition-based-waiting-example.ts", "line": 30, "kind": "technique", "text": "Each waitForEvent poll reads threadManager.getEvents(threadId) fresh."}
+{"id": "DBG-272", "file": "condition-based-waiting-example.ts", "line": 31, "kind": "technique", "text": "waitForEvent finds the first event whose type equals eventType."}
+{"id": "DBG-273", "file": "condition-based-waiting-example.ts", "line": 33, "kind": "technique", "text": "waitForEvent resolves with the matching event as soon as it is found."}
+{"id": "DBG-274", "file": "condition-based-waiting-example.ts", "line": 36, "kind": "format", "text": "waitForEvent rejects with Timeout waiting for eventType event after timeoutMs ms when time runs out."}
+{"id": "DBG-275", "file": "condition-based-waiting-example.ts", "line": 38, "kind": "threshold", "text": "waitForEvent polls every 10 ms."}
+{"id": "DBG-276", "file": "condition-based-waiting-example.ts", "line": 42, "kind": "technique", "text": "waitForEvent runs the check once immediately before scheduling polls."}
+{"id": "DBG-277", "file": "condition-based-waiting-example.ts", "line": 60, "kind": "format", "text": "waitForEventCount takes threadManager, threadId, eventType, count, and optional timeoutMs, and returns Promise of LaceEvent array."}
+{"id": "DBG-278", "file": "condition-based-waiting-example.ts", "line": 65, "kind": "threshold", "text": "waitForEventCount default timeoutMs is 5000."}
+{"id": "DBG-279", "file": "condition-based-waiting-example.ts", "line": 58, "kind": "example", "text": "Usage: wait for 2 AGENT_MESSAGE events, the initial response plus the continuation."}
+{"id": "DBG-280", "file": "condition-based-waiting-example.ts", "line": 72, "kind": "technique", "text": "waitForEventCount filters events by the given type."}
+{"id": "DBG-281", "file": "condition-based-waiting-example.ts", "line": 74, "kind": "technique", "text": "waitForEventCount resolves with all matching events once the count is reached."}
+{"id": "DBG-282", "file": "condition-based-waiting-example.ts", "line": 79, "kind": "format", "text": "waitForEventCount timeout message: Timeout waiting for count eventType events after timeoutMs ms, with the number got."}
+{"id": "DBG-283", "file": "condition-based-waiting-example.ts", "line": 83, "kind": "threshold", "text": "waitForEventCount polls every 10 ms."}
+{"id": "DBG-284", "file": "condition-based-waiting-example.ts", "line": 111, "kind": "format", "text": "waitForEventMatch takes threadManager, threadId, predicate, description, and optional timeoutMs, and returns the first matching event."}
+{"id": "DBG-285", "file": "condition-based-waiting-example.ts", "line": 116, "kind": "threshold", "text": "waitForEventMatch default timeoutMs is 5000."}
+{"id": "DBG-286", "file": "condition-based-waiting-example.ts", "line": 107, "kind": "example", "text": "Predicate example: TOOL_RESULT events whose data id equals call_123."}
+{"id": "DBG-287", "file": "condition-based-waiting-example.ts", "line": 123, "kind": "technique", "text": "waitForEventMatch finds the first event satisfying the predicate."}
+{"id": "DBG-288", "file": "condition-based-waiting-example.ts", "line": 125, "kind": "technique", "text": "waitForEventMatch resolves with the matching event."}
+{"id": "DBG-289", "file": "condition-based-waiting-example.ts", "line": 128, "kind": "format", "text": "waitForEventMatch timeout message uses the description: Timeout waiting for description after timeoutMs ms."}
+{"id": "DBG-290", "file": "condition-based-waiting-example.ts", "line": 130, "kind": "threshold", "text": "waitForEventMatch polls every 10 ms."}
+{"id": "DBG-291", "file": "condition-based-waiting-example.ts", "line": 143, "kind": "example", "text": "Flaky before example: sleep 300 ms hoping tools start before aborting."}
+{"id": "DBG-292", "file": "condition-based-waiting-example.ts", "line": 146, "kind": "example", "text": "Flaky before example: sleep 50 ms hoping results arrive before asserting."}
+{"id": "DBG-293", "file": "condition-based-waiting-example.ts", "line": 147, "kind": "warning", "text": "Flaky before example: asserting two tool results fails randomly."}
+{"id": "DBG-294", "file": "condition-based-waiting-example.ts", "line": 152, "kind": "technique", "text": "Reliable after example: waitForEventCount for 2 TOOL_CALL events before aborting."}
+{"id": "DBG-295", "file": "condition-based-waiting-example.ts", "line": 155, "kind": "technique", "text": "Reliable after example: waitForEventCount for 2 TOOL_RESULT events before asserting."}
+{"id": "DBG-296", "file": "condition-based-waiting-example.ts", "line": 156, "kind": "example", "text": "Reliable after example: the length assertion always succeeds."}
+{"id": "DBG-297", "file": "condition-based-waiting-example.ts", "line": 158, "kind": "example", "text": "Measured result in the example: pass rate went from 60 percent to 100 percent, 40 percent faster."}
+{"id": "DBG-298", "file": "find-polluter.sh", "line": 2, "kind": "technique", "text": "Script bisects tests to find which test creates unwanted files or state."}
+{"id": "DBG-299", "file": "find-polluter.sh", "line": 3, "kind": "command", "text": "Usage: ./find-polluter.sh <file_or_dir_to_check> <test_pattern>."}
+{"id": "DBG-300", "file": "find-polluter.sh", "line": 4, "kind": "example", "text": "Example: ./find-polluter.sh '.git' 'src/**/*.test.ts'."}
+{"id": "DBG-301", "file": "find-polluter.sh", "line": 6, "kind": "technique", "text": "set -e makes the script exit on any unhandled command failure."}
+{"id": "DBG-302", "file": "find-polluter.sh", "line": 8, "kind": "rule", "text": "If argument count is not exactly 2, the script prints usage."}
+{"id": "DBG-303", "file": "find-polluter.sh", "line": 9, "kind": "format", "text": "Usage message: Usage with file_to_check and test_pattern, plus an example invocation."}
+{"id": "DBG-304", "file": "find-polluter.sh", "line": 11, "kind": "rule", "text": "Exit with status 1 after printing usage when argument count is wrong."}
+{"id": "DBG-305", "file": "find-polluter.sh", "line": 14, "kind": "technique", "text": "First argument is the pollution path to check; second argument is the test glob pattern."}
+{"id": "DBG-306", "file": "find-polluter.sh", "line": 17, "kind": "format", "text": "Prints the search header with the pollution path and the test pattern."}
+{"id": "DBG-307", "file": "find-polluter.sh", "line": 23, "kind": "technique", "text": "Strip any leading ./ from the test pattern."}
+{"id": "DBG-308", "file": "find-polluter.sh", "line": 26, "kind": "technique", "text": "Also match the pattern with ** collapsed so files directly under the base directory are included."}
+{"id": "DBG-309", "file": "find-polluter.sh", "line": 27, "kind": "technique", "text": "Find files matching either pattern form, then sort and de-duplicate them."}
+{"id": "DBG-310", "file": "find-polluter.sh", "line": 31, "kind": "technique", "text": "Total is 0 when no files match, otherwise the count of matched files."}
+{"id": "DBG-311", "file": "find-polluter.sh", "line": 34, "kind": "format", "text": "Prints the count: Found N test files."}
+{"id": "DBG-312", "file": "find-polluter.sh", "line": 37, "kind": "technique", "text": "Counter COUNT starts at 0 and increments for each test file."}
+{"id": "DBG-313", "file": "find-polluter.sh", "line": 38, "kind": "warning", "text": "Loop iterates TEST_FILES by unquoted word splitting, so paths containing spaces break."}
+{"id": "DBG-314", "file": "find-polluter.sh", "line": 39, "kind": "technique", "text": "Each test file is visited in turn, in sorted order."}
+{"id": "DBG-315", "file": "find-polluter.sh", "line": 43, "kind": "rule", "text": "If pollution already exists before a test runs, warn, skip that test, and continue."}
+{"id": "DBG-316", "file": "find-polluter.sh", "line": 48, "kind": "format", "text": "Prints progress line: Testing with counter and total for each file."}
+{"id": "DBG-317", "file": "find-polluter.sh", "line": 51, "kind": "command", "text": "Runs npm test on each file with output discarded and failures ignored via || true."}
+{"id": "DBG-318", "file": "find-polluter.sh", "line": 54, "kind": "rule", "text": "After each test run, check whether the pollution path now exists."}
+{"id": "DBG-319", "file": "find-polluter.sh", "line": 56, "kind": "format", "text": "On finding pollution, print FOUND POLLUTER with the test file, the created path, and ls -la details."}
+{"id": "DBG-320", "file": "find-polluter.sh", "line": 63, "kind": "format", "text": "Investigation hints are printed after a polluter is found."}
+{"id": "DBG-321", "file": "find-polluter.sh", "line": 64, "kind": "command", "text": "Hint: run npm test on the polluting file alone."}
+{"id": "DBG-322", "file": "find-polluter.sh", "line": 65, "kind": "command", "text": "Hint: cat the polluting test file to review its code."}
+{"id": "DBG-323", "file": "find-polluter.sh", "line": 66, "kind": "rule", "text": "Exit with status 1 immediately on the first polluter found."}
+{"id": "DBG-324", "file": "find-polluter.sh", "line": 71, "kind": "format", "text": "If no polluter is found, print: No polluter found - all tests clean!"}
+{"id": "DBG-325", "file": "find-polluter.sh", "line": 72, "kind": "rule", "text": "Exit with status 0 when no polluter is found."}

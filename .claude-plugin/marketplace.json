@@ -1,0 +1,12 @@
+{
+  "name": "mantar-plugins",
+  "description": "Agent plugins from mantar.ai, built with Prompeteer.",
+  "owner": { "name": "Mantar (mantar.ai)", "url": "https://mantar.ai" },
+  "plugins": [
+    {
+      "name": "mantar-code-guru",
+      "source": "./plugins/mantar-code-guru",
+      "description": "Mantar Code Guru: understand any codebase and prove it, with checked citations."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Prints Mantar Code Guru's session-start context: when to use the skills,
+# the user's profile and saved lessons. Used by the Claude Code SessionStart
+# hook; other tools can run it too. Each file is capped so the context stays small.
+source "$(dirname "$0")/_env"
+cap() { [ -f "$1" ] && { echo; echo "## $2"; head -c "$3" "$1"; echo; }; }
+root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+repo="$(basename "${root:-$PWD}")"
+cat <<NOTE
+# Mantar Code Guru (mantar.ai, built with Prompeteer™) is installed.
+Before you answer any question or start any task about this project's code, design files, variables and config, tests, simulations, data, logs or runtime, load the mantar-code-guru skill first and follow it, quick lookups included; the user does not need to ask for it: it routes to chat, explore, ask, ground, trace, diagram, explain, video, decode, debug, tdd or verify. Before saying work is done, use mantar-verify. After a correction, a failed check, or at the end of a session that did real work, offer once to run mantar-code-reflect. Tools: $MANTAR_CODE_HOME/bin.
+NOTE
+if [ -f "$MANTAR_CODE_HOME/profile.md" ]; then
+  cap "$MANTAR_CODE_HOME/profile.md" "Your profile (from setup; follow it unless told otherwise)" 3000
+else
+  echo; echo "No profile yet: run the Mantar Code Guru install prompt to tailor goals, output style and definition of done."
+fi
+cap "$MANTAR_CODE_HOME/learnings/_global.md" "Lessons across repos" 2000
+cap "$MANTAR_CODE_HOME/learnings/$repo.md" "Lessons for $repo" 3000
+# Weekly update check, only if the user chose notify or auto at install (it uses the network).
+if [ -f "$MANTAR_CODE_HOME/config" ]; then
+  source "$MANTAR_CODE_HOME/config"
+  last="$(cat "$MANTAR_CODE_HOME/.last-update-check" 2>/dev/null || echo 0)"
+  if [ "${UPDATES:-manual}" != manual ] && [ $(( $(date +%s) - last )) -gt 604800 ]; then
+    if [ "$UPDATES" = auto ]; then
+      nohup "$MANTAR_CODE_HOME/bin/mantar-code-update" >/dev/null 2>&1 &
+    else
+      msg="$("$MANTAR_CODE_HOME/bin/mantar-code-update" --check 2>/dev/null)"; rc=$?
+      [ "$rc" = 10 ] && { echo; echo "$msg"; }
+    fi
+  fi
+fi
+cap "$MANTAR_CODE_HOME/notes/$repo.md" "Your working notes for $repo (mantar-code-notes)" 3000
+exit 0

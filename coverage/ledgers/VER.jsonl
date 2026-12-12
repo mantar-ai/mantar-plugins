@@ -1,0 +1,57 @@
+{"id":"VER-001","file":"verification-before-completion/SKILL.md","line":3,"kind":"routing","text":"Use when about to claim work is complete, fixed, or passing, before committing or creating PRs; run verification and confirm output first."}
+{"id":"VER-002","file":"verification-before-completion/SKILL.md","line":10,"kind":"rule","text":"Core principle: evidence before claims, always."}
+{"id":"VER-003","file":"verification-before-completion/SKILL.md","line":12,"kind":"warning","text":"Violating the letter of this rule is violating the spirit of this rule."}
+{"id":"VER-004","file":"verification-before-completion/SKILL.md","line":17,"kind":"rule","text":"Iron Law: NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE."}
+{"id":"VER-005","file":"verification-before-completion/SKILL.md","line":20,"kind":"rule","text":"If you have not run the verification command in this message, you cannot claim it passes."}
+{"id":"VER-006","file":"verification-before-completion/SKILL.md","line":25,"kind":"rule","text":"Gate function: before claiming any status or expressing satisfaction, run the steps below in order."}
+{"id":"VER-007","file":"verification-before-completion/SKILL.md","line":27,"kind":"step","text":"IDENTIFY: what command proves this claim?"}
+{"id":"VER-008","file":"verification-before-completion/SKILL.md","line":28,"kind":"step","text":"RUN: execute the FULL command, fresh and complete."}
+{"id":"VER-009","file":"verification-before-completion/SKILL.md","line":29,"kind":"step","text":"READ: the full output, check the exit code, count failures."}
+{"id":"VER-010","file":"verification-before-completion/SKILL.md","line":30,"kind":"step","text":"VERIFY: does the output confirm the claim?"}
+{"id":"VER-011","file":"verification-before-completion/SKILL.md","line":31,"kind":"rule","text":"If the output does not confirm the claim, state the actual status with evidence."}
+{"id":"VER-012","file":"verification-before-completion/SKILL.md","line":32,"kind":"rule","text":"If the output confirms the claim, state the claim WITH evidence."}
+{"id":"VER-013","file":"verification-before-completion/SKILL.md","line":33,"kind":"step","text":"ONLY THEN: make the claim."}
+{"id":"VER-014","file":"verification-before-completion/SKILL.md","line":35,"kind":"warning","text":"Skipping any step is lying, not verifying."}
+{"id":"VER-015","file":"verification-before-completion/SKILL.md","line":42,"kind":"rule","text":"Tests pass requires test command output with 0 failures; a previous run or should-pass is not sufficient."}
+{"id":"VER-016","file":"verification-before-completion/SKILL.md","line":43,"kind":"rule","text":"Linter clean requires linter output with 0 errors; a partial check or extrapolation is not sufficient."}
+{"id":"VER-017","file":"verification-before-completion/SKILL.md","line":44,"kind":"rule","text":"Build succeeds requires build command exit 0; a passing linter or good-looking logs are not sufficient."}
+{"id":"VER-018","file":"verification-before-completion/SKILL.md","line":45,"kind":"rule","text":"Bug fixed requires the original symptom to pass; changed code or an assumed fix is not sufficient."}
+{"id":"VER-019","file":"verification-before-completion/SKILL.md","line":46,"kind":"rule","text":"Regression test works requires the red-green cycle verified; a test passing once is not sufficient."}
+{"id":"VER-020","file":"verification-before-completion/SKILL.md","line":47,"kind":"rule","text":"Agent completed requires a VCS diff showing changes; the agent reporting success is not sufficient."}
+{"id":"VER-021","file":"verification-before-completion/SKILL.md","line":48,"kind":"rule","text":"Requirements met requires a line-by-line checklist; passing tests are not sufficient."}
+{"id":"VER-022","file":"verification-before-completion/SKILL.md","line":52,"kind":"redflag","text":"Red flag: using should, probably, or seems to."}
+{"id":"VER-023","file":"verification-before-completion/SKILL.md","line":53,"kind":"redflag","text":"Red flag: expressing satisfaction before verification, such as Great, Perfect, or Done."}
+{"id":"VER-024","file":"verification-before-completion/SKILL.md","line":54,"kind":"redflag","text":"Red flag: about to commit, push, or open a PR without verification."}
+{"id":"VER-025","file":"verification-before-completion/SKILL.md","line":55,"kind":"redflag","text":"Red flag: trusting agent success reports."}
+{"id":"VER-026","file":"verification-before-completion/SKILL.md","line":56,"kind":"redflag","text":"Red flag: relying on partial verification."}
+{"id":"VER-027","file":"verification-before-completion/SKILL.md","line":57,"kind":"redflag","text":"Red flag: thinking just this once."}
+{"id":"VER-028","file":"verification-before-completion/SKILL.md","line":58,"kind":"redflag","text":"Red flag: tired and wanting the work over."}
+{"id":"VER-029","file":"verification-before-completion/SKILL.md","line":59,"kind":"redflag","text":"Red flag: any wording implying success without having run verification."}
+{"id":"VER-030","file":"verification-before-completion/SKILL.md","line":65,"kind":"rationalization","text":"Should work now: RUN the verification."}
+{"id":"VER-031","file":"verification-before-completion/SKILL.md","line":66,"kind":"rationalization","text":"I'm confident: confidence is not evidence."}
+{"id":"VER-032","file":"verification-before-completion/SKILL.md","line":67,"kind":"rationalization","text":"Just this once: no exceptions."}
+{"id":"VER-033","file":"verification-before-completion/SKILL.md","line":68,"kind":"rationalization","text":"Linter passed: a linter is not a compiler."}
+{"id":"VER-034","file":"verification-before-completion/SKILL.md","line":69,"kind":"rationalization","text":"Agent said success: verify independently."}
+{"id":"VER-035","file":"verification-before-completion/SKILL.md","line":70,"kind":"rationalization","text":"I'm tired: exhaustion is not an excuse."}
+{"id":"VER-036","file":"verification-before-completion/SKILL.md","line":71,"kind":"rationalization","text":"Partial check is enough: a partial check proves nothing."}
+{"id":"VER-037","file":"verification-before-completion/SKILL.md","line":72,"kind":"rationalization","text":"Different words so the rule does not apply: spirit over letter."}
+{"id":"VER-038","file":"verification-before-completion/SKILL.md","line":78,"kind":"example","text":"Tests example: run the test command, see 34/34 pass, then state All tests pass."}
+{"id":"VER-039","file":"verification-before-completion/SKILL.md","line":79,"kind":"warning","text":"Not acceptable for tests: should pass now, or looks correct."}
+{"id":"VER-040","file":"verification-before-completion/SKILL.md","line":84,"kind":"technique","text":"Regression TDD: write, run (pass), revert fix, run (MUST FAIL), restore, run (pass)."}
+{"id":"VER-041","file":"verification-before-completion/SKILL.md","line":85,"kind":"warning","text":"Not acceptable: I have written a regression test, without red-green verification."}
+{"id":"VER-042","file":"verification-before-completion/SKILL.md","line":90,"kind":"example","text":"Build example: run build, see exit 0, then state Build passes."}
+{"id":"VER-043","file":"verification-before-completion/SKILL.md","line":91,"kind":"warning","text":"Linter passed is not build evidence: a linter does not check compilation."}
+{"id":"VER-044","file":"verification-before-completion/SKILL.md","line":96,"kind":"technique","text":"Requirements: re-read the plan, create a checklist, verify each item, report gaps or completion."}
+{"id":"VER-045","file":"verification-before-completion/SKILL.md","line":97,"kind":"warning","text":"Not acceptable: tests pass, phase complete."}
+{"id":"VER-046","file":"verification-before-completion/SKILL.md","line":102,"kind":"technique","text":"Agent delegation: agent reports success, check VCS diff, verify changes, report actual state."}
+{"id":"VER-047","file":"verification-before-completion/SKILL.md","line":103,"kind":"warning","text":"Not acceptable: trust the agent report."}
+{"id":"VER-048","file":"verification-before-completion/SKILL.md","line":109,"kind":"rule","text":"Always verify before any variation of success or completion claims."}
+{"id":"VER-049","file":"verification-before-completion/SKILL.md","line":110,"kind":"rule","text":"Always verify before any expression of satisfaction."}
+{"id":"VER-050","file":"verification-before-completion/SKILL.md","line":111,"kind":"rule","text":"Always verify before any positive statement about work state."}
+{"id":"VER-051","file":"verification-before-completion/SKILL.md","line":112,"kind":"rule","text":"Always verify before committing, PR creation, or task completion."}
+{"id":"VER-052","file":"verification-before-completion/SKILL.md","line":113,"kind":"rule","text":"Always verify before moving to the next task."}
+{"id":"VER-053","file":"verification-before-completion/SKILL.md","line":114,"kind":"rule","text":"Always verify before delegating to agents."}
+{"id":"VER-054","file":"verification-before-completion/SKILL.md","line":117,"kind":"rule","text":"The rule applies to exact phrases."}
+{"id":"VER-055","file":"verification-before-completion/SKILL.md","line":118,"kind":"rule","text":"The rule applies to paraphrases and synonyms."}
+{"id":"VER-056","file":"verification-before-completion/SKILL.md","line":119,"kind":"rule","text":"The rule applies to implications of success."}
+{"id":"VER-057","file":"verification-before-completion/SKILL.md","line":120,"kind":"rule","text":"The rule applies to any communication suggesting completion or correctness."}

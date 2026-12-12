@@ -1,0 +1,20 @@
+{
+  "DEC-180": "skills/mantar-code-video/SKILL.md#a brief animated tour of a diagram you already verified",
+  "DEC-181": "skills/mantar-code-video/SKILL.md#camera travels across a finalized Archify diagram",
+  "DEC-182": "skills/mantar-code-video/SKILL.md#narration, music, a launch film or a public showcase",
+  "DEC-183": "skills/mantar-code-video/SKILL.md#hand over the silent overview and tell the user that narration",
+  "DEC-184": "skills/mantar-code-video/SKILL.md#Finish the diagram first with `mantar-code-diagram`.",
+  "DEC-185": "skills/mantar-code-video/SKILL.md#Never animate a diagram that has not been verified.",
+  "DEC-186": "skills/mantar-code-video/SKILL.md#List the anchors: `~/.mantar-code/bin/archify story scan d.html --json`.",
+  "DEC-187": "skills/mantar-code-video/SKILL.md#writes it with every text field empty",
+  "DEC-188": "skills/mantar-code-video/SKILL.md#Each element gets a single plain sentence about what its code does",
+  "DEC-189": "skills/mantar-code-video/SKILL.md#Arrange the points into scenes that follow the flow.",
+  "DEC-190": "skills/mantar-code-video/SKILL.md#`~/.mantar-code/bin/archify story video d.html brief.json out.mp4 --fps 30 --repo-root <repo> --json`",
+  "DEC-191": "skills/mantar-code-video/SKILL.md#refuses to render a wrong path or line",
+  "DEC-192": "skills/mantar-code-video/SKILL.md#`story svg` (an animated SVG plus a still",
+  "DEC-193": "skills/mantar-code-video/SKILL.md#Use `ffprobe` to confirm the duration and a 1920×1080 frame size",
+  "DEC-194": "skills/mantar-code-video/SKILL.md#`ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png`",
+  "DEC-195": "skills/mantar-code-video/SKILL.md#All text must be readable and nothing may be clipped.",
+  "DEC-196": "skills/mantar-code-video/SKILL.md#Report the file path, the duration and what each scene covers.",
+  "DEC-197": "skills/mantar-code-video/SKILL.md#a sequence diagram with 4 participants took 24 s"
+}

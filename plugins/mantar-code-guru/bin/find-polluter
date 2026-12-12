@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# find-polluter: run test files one at a time to find the first one that
+# leaves an unwanted file, folder or other state behind.
+#
+# Usage: find-polluter <file_or_dir_to_check> <test_pattern>
+# Example: find-polluter '.git' 'src/**/*.test.ts'
+#
+# Runs each test with `npm test -- <file>`. Set MANTAR_TEST_CMD to use a
+# different command; the test file is appended as the last argument.
+#
+# Exit codes: 1 on wrong arguments, 1 when a polluter is found, 0 when clean.
+# Part of mantar-code-guru (skill: mantar-debug).
+
+# Stop on any command failure we don't handle, on unset variables and on
+# failures inside pipes.
+set -euo pipefail
+
+if [ "$#" -ne 2 ]; then
+  echo "Usage: $0 <file_to_check> <test_pattern>"
+  echo "Example: $0 '.git' 'src/**/*.test.ts'"
+  exit 1
+fi
+
+pollution_path="$1"   # the file or folder that should not appear
+test_pattern="$2"     # glob for the test files to try
+
+# Split the test command into words on purpose so "npm test --" works.
+read -r -a test_cmd <<< "${MANTAR_TEST_CMD:-npm test --}"
+
+echo "Searching for the test that creates: $pollution_path"
+echo "Test pattern: $test_pattern"
+echo ""
+
+# `find .` prints paths starting with ./, so the pattern may be given
+# with a leading ./ or without one.
+test_pattern="${test_pattern#./}"
+# find -path never lets '**/' stand for zero folders, so src/**/*.test.ts
+# would miss src/top.test.ts. Also match with '**/' collapsed.
+collapsed_pattern="${test_pattern//\*\*\//}"
+
+# Read one path per line into an array (bash 3.2 safe, no mapfile) so the
+# loop below handles paths with spaces; the list is sorted and de-duplicated.
+test_files=()
+while IFS= read -r test_file; do
+  test_files+=("$test_file")
+done < <(find . \( -path "./$test_pattern" -o -path "./$collapsed_pattern" \) | sort -u)
+
+total=${#test_files[@]}   # 0 when nothing matched
+echo "Found $total test files"
+echo ""
+
+count=0
+# Unquoted iteration over the file list would split paths with spaces into pieces.
+# Quoted array expansion: each path stays one word, spaces and all.
+for test_file in ${test_files[@]+"${test_files[@]}"}; do
+  count=$((count + 1))
+
+  # If the pollution is already there, this test can't be blamed for it.
+  if [ -e "$pollution_path" ]; then
+    echo "Warning: pollution already exists before test $count/$total"
+    echo "   Skipping: $test_file"
+    continue
+  fi
+
+  echo "[$count/$total] Testing: $test_file"
+
+  # Output is discarded and a failing test is fine; only the side effect matters.
+  "${test_cmd[@]}" "$test_file" > /dev/null 2>&1 || true
+
+  if [ -e "$pollution_path" ]; then
+    echo ""
+    echo "FOUND POLLUTER!"
+    echo "   Test: $test_file"
+    echo "   Created: $pollution_path"
+    echo ""
+    echo "Pollution details:"
+    ls -la "$pollution_path"
+    echo ""
+    echo "To investigate:"
+    echo "  ${test_cmd[*]} \"$test_file\"    # Run just this test"
+    echo "  cat \"$test_file\"         # Review test code"
+    exit 1
+  fi
+done
+
+echo ""
+echo "No polluter found - all tests clean!"
+exit 0

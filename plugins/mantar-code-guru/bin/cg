@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# CodeGraph CLI, pinned and private. Run inside the repo: cg callers <symbol>
+source "$(dirname "$0")/_env"
+[ -x "$CODEGRAPH_PKG/node" ] || { echo "cg: engine missing at $CODEGRAPH_PKG; run mantar-code-setup. Fall back to rg + Read." >&2; exit 69; }
+exec "$CODEGRAPH_PKG/node" "$CODEGRAPH_PKG/lib/dist/bin/codegraph.js" "$@"

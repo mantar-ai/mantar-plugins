@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Archify CLI, pinned, update check off. Example: archify finalize sequence d.json d.html --repo-root . --json
+source "$(dirname "$0")/_env"
+[ -f "$ARCHIFY_DIR/bin/archify.mjs" ] || { echo "archify: engine missing at $ARCHIFY_DIR; run mantar-code-setup" >&2; exit 69; }
+exec node "$ARCHIFY_DIR/bin/archify.mjs" "$@"

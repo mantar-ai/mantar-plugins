@@ -1,0 +1,246 @@
+{"id": "VEX-001", "file": "SKILL.md", "line": 3, "kind": "routing", "text": "Use when someone wants an animated explainer video from any topic, article, codebase, or URL."}
+{"id": "VEX-002", "file": "SKILL.md", "line": 3, "kind": "threshold", "text": "Explainer length target is 60 to 75 seconds, with a 2-minute maximum."}
+{"id": "VEX-003", "file": "SKILL.md", "line": 3, "kind": "technique", "text": "Three visual styles (Motion, Illustrated, 3D) with web media, optional voiceover, synchronized captions, and a frame-pinned browser review page."}
+{"id": "VEX-004", "file": "SKILL.md", "line": 8, "kind": "format", "text": "Output is a single renders/<slug>-vN.mp4 at 1920x1080 (16:9) and 30 fps."}
+{"id": "VEX-005", "file": "SKILL.md", "line": 8, "kind": "format", "text": "Use 9:16 or 1:1 output only when the user requests it."}
+{"id": "VEX-006", "file": "SKILL.md", "line": 8, "kind": "format", "text": "Deliver script.md, media/ and graphics/ files alongside the mp4 that they produced."}
+{"id": "VEX-007", "file": "SKILL.md", "line": 8, "kind": "command", "text": "Pass --share to render.py only when a smaller 720p copy in renders/share/ is requested."}
+{"id": "VEX-008", "file": "SKILL.md", "line": 10, "kind": "routing", "text": "Agent writes script, narration and scene code; scripts fetch media, synthesize voice, align words, render, run QA and serve review."}
+{"id": "VEX-009", "file": "SKILL.md", "line": 10, "kind": "routing", "text": "Commands, script.md syntax, engine APIs and style.json keys live in reference.md."}
+{"id": "VEX-010", "file": "SKILL.md", "line": 12, "kind": "command", "text": "On first use run setup.sh; run setup.sh --voice when spoken narration is used."}
+{"id": "VEX-011", "file": "SKILL.md", "line": 12, "kind": "rule", "text": "If tools are missing, list them and ask before installing anything."}
+{"id": "VEX-012", "file": "SKILL.md", "line": 12, "kind": "warning", "text": "Put optional GEMINI_API_KEY in ~/.config/video-explainer/.env rather than in chat."}
+{"id": "VEX-013", "file": "SKILL.md", "line": 16, "kind": "rule", "text": "Three visual modes are set by Mode: in script.md, with motion as the default."}
+{"id": "VEX-014", "file": "SKILL.md", "line": 18, "kind": "technique", "text": "Motion mode: full-frame 2D kinetic graphics, live SVG routes and charts, CSS 3D cards, and press clippings on ExplainerStage."}
+{"id": "VEX-015", "file": "SKILL.md", "line": 18, "kind": "technique", "text": "Motion is the fastest and cheapest mode."}
+{"id": "VEX-016", "file": "SKILL.md", "line": 19, "kind": "technique", "text": "Illustrated mode: hand-drawn picture-book animation with gouache, pastel, paper grain, 10 fps line boil and word-synced characters."}
+{"id": "VEX-017", "file": "SKILL.md", "line": 19, "kind": "threshold", "text": "Illustrated mode uses about 6x the tokens of Motion."}
+{"id": "VEX-018", "file": "SKILL.md", "line": 20, "kind": "technique", "text": "3D mode: single-take Three.js camera flythroughs with studio lighting, bloom, camera-facing labels and optional Blender meshes."}
+{"id": "VEX-019", "file": "SKILL.md", "line": 20, "kind": "threshold", "text": "3D mode uses about 7x the tokens of Motion."}
+{"id": "VEX-020", "file": "SKILL.md", "line": 22, "kind": "routing", "text": "If the user named a mode or asked for defaults, proceed immediately with Mode: motion and captions on."}
+{"id": "VEX-021", "file": "SKILL.md", "line": 22, "kind": "rule", "text": "Otherwise show the numbered mode list with token costs and ask whether they want burned-in captions, on by default."}
+{"id": "VEX-022", "file": "SKILL.md", "line": 22, "kind": "rule", "text": "Wait for the user's reply before building."}
+{"id": "VEX-023", "file": "SKILL.md", "line": 26, "kind": "rule", "text": "Create one project folder named with a short slug, holding graphics/, media/ and captures/ subfolders."}
+{"id": "VEX-024", "file": "SKILL.md", "line": 26, "kind": "routing", "text": "Project location: where the user asks, else projects_dir from style.json, else the current folder."}
+{"id": "VEX-025", "file": "SKILL.md", "line": 28, "kind": "rule", "text": "Verify every claim, number, quote and step against the user's files or primary sources."}
+{"id": "VEX-026", "file": "SKILL.md", "line": 28, "kind": "routing", "text": "Pull real photos, clips or page captures with media.py image, media.py clip or capture.py when they ground the story."}
+{"id": "VEX-027", "file": "SKILL.md", "line": 28, "kind": "rule", "text": "Inspect each downloaded image so broken or irrelevant assets stay out of the render."}
+{"id": "VEX-028", "file": "SKILL.md", "line": 28, "kind": "step", "text": "Write script.md after research and sourcing."}
+{"id": "VEX-029", "file": "SKILL.md", "line": 30, "kind": "threshold", "text": "Keep runtime at 60 to 75 seconds, with a 2-minute cap."}
+{"id": "VEX-030", "file": "SKILL.md", "line": 30, "kind": "threshold", "text": "Voiced script targets 135 to 185 spoken words across 5 to 8 scenes."}
+{"id": "VEX-031", "file": "SKILL.md", "line": 30, "kind": "threshold", "text": "Unvoiced script (Voice: none) targets 8 to 12 beats."}
+{"id": "VEX-032", "file": "SKILL.md", "line": 30, "kind": "threshold", "text": "Audience eli5 targets 45 to 60 seconds and 100 to 150 words."}
+{"id": "VEX-033", "file": "SKILL.md", "line": 30, "kind": "threshold", "text": "Stay at or under 120s (about 260 words)."}
+{"id": "VEX-034", "file": "SKILL.md", "line": 30, "kind": "rule", "text": "For another requested length, write about 2.5 spoken words per second and set Max duration: seconds."}
+{"id": "VEX-035", "file": "SKILL.md", "line": 30, "kind": "rule", "text": "Cut tangents rather than rushing speech."}
+{"id": "VEX-036", "file": "SKILL.md", "line": 31, "kind": "rule", "text": "Default to Audience: general, meaning a smart non-engineer."}
+{"id": "VEX-037", "file": "SKILL.md", "line": 31, "kind": "rule", "text": "Speech and visuals avoid raw file paths, internal names, error codes, CLI flags and unexplained acronyms."}
+{"id": "VEX-038", "file": "SKILL.md", "line": 31, "kind": "routing", "text": "Switch to eli5 or technical audience only when requested."}
+{"id": "VEX-039", "file": "SKILL.md", "line": 32, "kind": "rule", "text": "Land the hook in 3 seconds with a concrete question, tension or number that reads with sound off."}
+{"id": "VEX-040", "file": "SKILL.md", "line": 32, "kind": "rule", "text": "Follow one specific request, dollar, star or user end-to-end through every step."}
+{"id": "VEX-041", "file": "SKILL.md", "line": 32, "kind": "rule", "text": "Close by answering the opening question."}
+{"id": "VEX-042", "file": "SKILL.md", "line": 33, "kind": "rule", "text": "Write clean spoken copy: skip throat-clearing openers, binary contrasts, colon reveals and hype adjectives."}
+{"id": "VEX-043", "file": "SKILL.md", "line": 33, "kind": "rule", "text": "Use short sentences and active verbs."}
+{"id": "VEX-044", "file": "SKILL.md", "line": 34, "kind": "format", "text": "Set headers: Mode, Audience, Voice, Music, Sound effects, Captions and Style."}
+{"id": "VEX-045", "file": "SKILL.md", "line": 34, "kind": "format", "text": "Voice options: kokoro:af_heart, gemini:Kore, an audio file, or none."}
+{"id": "VEX-046", "file": "SKILL.md", "line": 34, "kind": "format", "text": "Sound effects: on with word-anchored ## Sound cues such as - @s05:iron: rumble 0.8."}
+{"id": "VEX-047", "file": "SKILL.md", "line": 34, "kind": "format", "text": "Captions: auto (off when Voice: none), on, or off when the user turned them off."}
+{"id": "VEX-048", "file": "SKILL.md", "line": 34, "kind": "format", "text": "Style is default, paper or blueprint."}
+{"id": "VEX-049", "file": "SKILL.md", "line": 36, "kind": "routing", "text": "Go straight from script.md into narration, graphics, QA and review, unless the user asked to approve the script first."}
+{"id": "VEX-050", "file": "SKILL.md", "line": 36, "kind": "warning", "text": "Pause when a paid Gemini API call is requested without a configured key."}
+{"id": "VEX-051", "file": "SKILL.md", "line": 40, "kind": "command", "text": "narrate.py synthesizes cached per-scene audio, trims dead air, aligns words with Parakeet and syncs times into script.md."}
+{"id": "VEX-052", "file": "SKILL.md", "line": 40, "kind": "step", "text": "Read work/transcript.md before coding graphics."}
+{"id": "VEX-053", "file": "SKILL.md", "line": 40, "kind": "technique", "text": "Hit exact spoken words with stage.cue(\"s03\", \"keyword\", 1.2) so animations and sound cues align."}
+{"id": "VEX-054", "file": "SKILL.md", "line": 44, "kind": "technique", "text": "Point consecutive Scenes rows at graphics/world.html so build.py mounts one continuous composition."}
+{"id": "VEX-055", "file": "SKILL.md", "line": 44, "kind": "technique", "text": "build.py auto-injects stage.css, stage.js and explainer-data.js, plus illustrated.js or three.min.js and studio3d.js per mode."}
+{"id": "VEX-056", "file": "SKILL.md", "line": 46, "kind": "rule", "text": "Build graphics in one agent; the engines are designed for it."}
+{"id": "VEX-057", "file": "SKILL.md", "line": 48, "kind": "rule", "text": "Build on the engines (ExplainerStage, StoryBrush, IllustratedStage, Studio3D, blender_export.py) instead of writing your own noise, shaders or mesh packers."}
+{"id": "VEX-058", "file": "SKILL.md", "line": 49, "kind": "rule", "text": "Make it a moving film, never slides."}
+{"id": "VEX-059", "file": "SKILL.md", "line": 49, "kind": "threshold", "text": "One hero visual fills 60 to 85% of the frame and visibly transforms every 2 to 3 seconds."}
+{"id": "VEX-060", "file": "SKILL.md", "line": 49, "kind": "redflag", "text": "Cards or text on a flat background with no moving hero visual read as a slide deck."}
+{"id": "VEX-061", "file": "SKILL.md", "line": 49, "kind": "rule", "text": "Save built-in single-beat visuals (card:, flow:, number:, and the rest) for one-off moments."}
+{"id": "VEX-062", "file": "SKILL.md", "line": 50, "kind": "threshold", "text": "Callouts are 1 to 4 words, 28px+ labels, 88px to 160px hero numbers, with WCAG AA contrast."}
+{"id": "VEX-063", "file": "SKILL.md", "line": 50, "kind": "threshold", "text": "Keep labels above the caption band: y < 860 on 16:9, y < 1400 on 9:16."}
+{"id": "VEX-064", "file": "SKILL.md", "line": 51, "kind": "technique", "text": "In Illustrated and 3D, pick one setting and move the camera through it instead of building a new world per scene."}
+{"id": "VEX-065", "file": "SKILL.md", "line": 51, "kind": "technique", "text": "In Illustrated, bake each prop and character once and reuse it across scenes."}
+{"id": "VEX-066", "file": "SKILL.md", "line": 51, "kind": "rule", "text": "In 3D, use procedural meshes and turn to Blender only when sculpted or fractured geometry clearly adds value."}
+{"id": "VEX-067", "file": "SKILL.md", "line": 52, "kind": "rule", "text": "Keep every frame deterministic on seek: bind updates to stage.onTick or stage.onDraw and end with .finalize()."}
+{"id": "VEX-068", "file": "SKILL.md", "line": 52, "kind": "rule", "text": "Load 3D assets synchronously."}
+{"id": "VEX-069", "file": "SKILL.md", "line": 52, "kind": "redflag", "text": "Do not use Math.random() or CSS transform rules on GSAP-animated elements."}
+{"id": "VEX-070", "file": "SKILL.md", "line": 52, "kind": "rule", "text": "Put data-layout-allow-overflow on full-bleed canvas or offscreen art."}
+{"id": "VEX-071", "file": "SKILL.md", "line": 56, "kind": "step", "text": "Run render.py with --preview (about 3s) and inspect work/preview/contact.jpg first."}
+{"id": "VEX-072", "file": "SKILL.md", "line": 56, "kind": "rule", "text": "Open individual work/preview/frame-*.png files only when diagnosing a specific beat."}
+{"id": "VEX-073", "file": "SKILL.md", "line": 57, "kind": "step", "text": "Run render.py with --draft and then qa.py."}
+{"id": "VEX-074", "file": "SKILL.md", "line": 57, "kind": "threshold", "text": "Fix any failed check; 10/10 checks are required."}
+{"id": "VEX-075", "file": "SKILL.md", "line": 57, "kind": "step", "text": "Inspect work/qa/contact.jpg and work/qa/opening.jpg; open work/qa/cuts/*.jpg only around suspect transitions."}
+{"id": "VEX-076", "file": "SKILL.md", "line": 58, "kind": "step", "text": "Give contact.jpg and opening.jpg to a fresh subagent with only the mode and the hook line."}
+{"id": "VEX-077", "file": "SKILL.md", "line": 58, "kind": "rule", "text": "If the agent has no subagents, judge the contact sheet and opening yourself."}
+{"id": "VEX-078", "file": "SKILL.md", "line": 58, "kind": "rule", "text": "Ask whether any frame reads as a slide: text or cards on a flat background with no moving hero visual."}
+{"id": "VEX-079", "file": "SKILL.md", "line": 58, "kind": "rule", "text": "Ask whether the first 15 seconds open on a striking visual that changes every 2 to 3 seconds."}
+{"id": "VEX-080", "file": "SKILL.md", "line": 58, "kind": "rule", "text": "Ask whether any art looks like generic clip art."}
+{"id": "VEX-081", "file": "SKILL.md", "line": 58, "kind": "rule", "text": "Fix every yes, re-render the draft and check again."}
+{"id": "VEX-082", "file": "SKILL.md", "line": 59, "kind": "step", "text": "Start review.py in a background shell and share its URL."}
+{"id": "VEX-083", "file": "SKILL.md", "line": 59, "kind": "command", "text": "Run review.py --poll on the work folder in the foreground while the user reviews."}
+{"id": "VEX-084", "file": "SKILL.md", "line": 59, "kind": "step", "text": "Apply feedback; re-run narrate.py only if spoken words changed."}
+{"id": "VEX-085", "file": "SKILL.md", "line": 59, "kind": "step", "text": "Render --draft, then refresh the page with review.py --no-open."}
+{"id": "VEX-086", "file": "SKILL.md", "line": 59, "kind": "command", "text": "Acknowledge each batch with review.py --ack, then poll again until approved."}
+{"id": "VEX-087", "file": "SKILL.md", "line": 60, "kind": "step", "text": "Final delivery: run render.py and qa.py on the project."}
+{"id": "VEX-088", "file": "SKILL.md", "line": 60, "kind": "rule", "text": "Verify every check in eval.md before delivery."}
+{"id": "VEX-089", "file": "SKILL.md", "line": 60, "kind": "rule", "text": "Ask the user to check voice pacing and mix balance."}
+{"id": "VEX-090", "file": "SKILL.md", "line": 60, "kind": "format", "text": "Report the final .mp4 path, duration and loudness."}
+{"id": "VEX-091", "file": "SKILL.md", "line": 60, "kind": "routing", "text": "Offer to save custom theme or caption tweaks to ~/.config/video-explainer/style.json."}
+{"id": "VEX-092", "file": "reference.md", "line": 3, "kind": "technique", "text": "Run Python scripts through $S/py, which manages an isolated venv at ~/.cache/video-explainer/venv."}
+{"id": "VEX-093", "file": "reference.md", "line": 3, "kind": "command", "text": "HyperFrames runs via npx, pinned to version 0.9.79."}
+{"id": "VEX-094", "file": "reference.md", "line": 5, "kind": "command", "text": "Set S to the skill's scripts folder and P to the project folder before running commands."}
+{"id": "VEX-095", "file": "reference.md", "line": 8, "kind": "command", "text": "mkdir -p creates the project's graphics, media and captures folders."}
+{"id": "VEX-096", "file": "reference.md", "line": 14, "kind": "command", "text": "setup.sh checks tools, installs headless Chrome (~390 MB) and caches Three.js for 3D mode."}
+{"id": "VEX-097", "file": "reference.md", "line": 17, "kind": "command", "text": "setup.sh --voice adds local Kokoro TTS and Parakeet word alignment (~980 MB additional)."}
+{"id": "VEX-098", "file": "reference.md", "line": 21, "kind": "command", "text": "media.py image with wikimedia:<query> fetches a Wikimedia Commons image with artist and license credit."}
+{"id": "VEX-099", "file": "reference.md", "line": 22, "kind": "command", "text": "media.py image accepts a direct URL and a --credit flag."}
+{"id": "VEX-100", "file": "reference.md", "line": 23, "kind": "command", "text": "media.py clip trims a source with --start and --duration and a --credit flag."}
+{"id": "VEX-101", "file": "reference.md", "line": 24, "kind": "command", "text": "capture.py takes a URL and writes a page capture to the given PNG path."}
+{"id": "VEX-102", "file": "reference.md", "line": 27, "kind": "command", "text": "generate.py music creates a Lyria music bed from --prompt and --seconds."}
+{"id": "VEX-103", "file": "reference.md", "line": 27, "kind": "warning", "text": "Lyria music needs GEMINI_API_KEY in the environment or ~/.config/video-explainer/.env."}
+{"id": "VEX-104", "file": "reference.md", "line": 30, "kind": "command", "text": "narrate.py writes narration.wav, words.json and transcript.md, and syncs script.md."}
+{"id": "VEX-105", "file": "reference.md", "line": 33, "kind": "command", "text": "render.py --preview writes work/preview/contact.jpg and frame-*.png files."}
+{"id": "VEX-106", "file": "reference.md", "line": 34, "kind": "command", "text": "render.py --draft renders the draft."}
+{"id": "VEX-107", "file": "reference.md", "line": 35, "kind": "command", "text": "qa.py runs the checks and writes work/qa/report.md."}
+{"id": "VEX-108", "file": "reference.md", "line": 36, "kind": "command", "text": "review.py runs in background; later drafts use review.py --no-open."}
+{"id": "VEX-109", "file": "reference.md", "line": 37, "kind": "command", "text": "review.py --poll on the work folder runs in the foreground while the user reviews."}
+{"id": "VEX-110", "file": "reference.md", "line": 38, "kind": "command", "text": "review.py --ack BATCH_ID acknowledges a review batch."}
+{"id": "VEX-111", "file": "reference.md", "line": 41, "kind": "command", "text": "render.py without flags makes the final 1080p delivery render."}
+{"id": "VEX-112", "file": "reference.md", "line": 42, "kind": "command", "text": "qa.py runs on the final render."}
+{"id": "VEX-113", "file": "reference.md", "line": 40, "kind": "command", "text": "Pass --share only when a 720p copy in renders/share/ is wanted."}
+{"id": "VEX-114", "file": "reference.md", "line": 45, "kind": "technique", "text": "media.py image normalizes direct URLs, wikimedia Commons files and local images to .jpg or alpha .png, max 1920px."}
+{"id": "VEX-115", "file": "reference.md", "line": 45, "kind": "technique", "text": "media.py clip outputs seek-safe 30 fps H.264 MP4 with -crf 19 -g 15 yuv420p."}
+{"id": "VEX-116", "file": "reference.md", "line": 45, "kind": "technique", "text": "media.py clip is silent (-an) unless --keep-audio is passed."}
+{"id": "VEX-117", "file": "reference.md", "line": 45, "kind": "technique", "text": "media.py clip accepts local files, URLs, wikimedia clips or yt-dlp sources."}
+{"id": "VEX-118", "file": "reference.md", "line": 45, "kind": "technique", "text": "build.py stages media and captures into hf/assets/media/, where both assets/media and ../assets/media paths resolve."}
+{"id": "VEX-119", "file": "reference.md", "line": 47, "kind": "threshold", "text": "qa.py runs 10/10 checks, reported in work/qa/report.md."}
+{"id": "VEX-120", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check: dimensions."}
+{"id": "VEX-121", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check: 30 fps."}
+{"id": "VEX-122", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check: audio stream present."}
+{"id": "VEX-123", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check: A/V sync."}
+{"id": "VEX-124", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check duration_cap: duration must be at most Max duration plus 2.0s."}
+{"id": "VEX-125", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check loudness: between -15 and -13 LUFS."}
+{"id": "VEX-126", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check peak: at most -1.0 dBFS."}
+{"id": "VEX-127", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check: black frames."}
+{"id": "VEX-128", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check motion_liveliness: maximum frozen stretch under 4.0s on the upper canvas."}
+{"id": "VEX-129", "file": "reference.md", "line": 47, "kind": "threshold", "text": "QA check motion_liveliness: at least 65% active intervals on clips of 8s or more."}
+{"id": "VEX-130", "file": "reference.md", "line": 47, "kind": "technique", "text": "QA check hyperframes check includes lint."}
+{"id": "VEX-131", "file": "reference.md", "line": 47, "kind": "technique", "text": "QA check hyperframes check includes runtime."}
+{"id": "VEX-132", "file": "reference.md", "line": 47, "kind": "technique", "text": "QA check hyperframes check includes layout."}
+{"id": "VEX-133", "file": "reference.md", "line": 47, "kind": "technique", "text": "QA check hyperframes check includes caption-zone."}
+{"id": "VEX-134", "file": "reference.md", "line": 47, "kind": "technique", "text": "QA check hyperframes check includes WCAG contrast."}
+{"id": "VEX-135", "file": "reference.md", "line": 52, "kind": "format", "text": "script.md begins with a title header '# script.md: <slug>' followed by settings lines."}
+{"id": "VEX-136", "file": "reference.md", "line": 65, "kind": "format", "text": "The ## Narration section lists one line per scene as '- sNN: spoken text'."}
+{"id": "VEX-137", "file": "reference.md", "line": 69, "kind": "format", "text": "The ## Scenes table has columns id, start, end, visual and note."}
+{"id": "VEX-138", "file": "reference.md", "line": 71, "kind": "format", "text": "Scene start and end cells may be set to auto."}
+{"id": "VEX-139", "file": "reference.md", "line": 75, "kind": "format", "text": "The ## Sound section lists cues such as '- @s01+0.20: zoom 0.7'."}
+{"id": "VEX-140", "file": "reference.md", "line": 79, "kind": "format", "text": "The ## Caption fixes section maps wrong spellings to fixes, e.g. 'Wi Fi -> Wi-Fi'."}
+{"id": "VEX-141", "file": "reference.md", "line": 82, "kind": "format", "text": "The ## Emphasis section lists phrases to emphasize in captions."}
+{"id": "VEX-142", "file": "reference.md", "line": 88, "kind": "format", "text": "Mode values: motion (aliases 2d, kinetic), illustrated (storybook, hand-drawn), 3d (3d motion, 3d studio)."}
+{"id": "VEX-143", "file": "reference.md", "line": 89, "kind": "format", "text": "Aspect values: 16:9 (1920x1080, default), 9:16 (1080x1920), 1:1 (1080x1080)."}
+{"id": "VEX-144", "file": "reference.md", "line": 90, "kind": "format", "text": "Audience values: general (default; alias smart adult), eli5, technical (alias engineer)."}
+{"id": "VEX-145", "file": "reference.md", "line": 91, "kind": "threshold", "text": "Max duration is in seconds and defaults to 120."}
+{"id": "VEX-146", "file": "reference.md", "line": 92, "kind": "format", "text": "Style values: default, paper, blueprint, or a path to a .json file."}
+{"id": "VEX-147", "file": "reference.md", "line": 93, "kind": "format", "text": "Voice: kokoro[:voice_id], e.g. af_heart, af_nova, am_adam, bf_emma, bm_george."}
+{"id": "VEX-148", "file": "reference.md", "line": 93, "kind": "format", "text": "Voice: gemini[:VoiceName] (Kore, Puck, Charon), with optional Voice style and Voice model headers."}
+{"id": "VEX-149", "file": "reference.md", "line": 93, "kind": "format", "text": "Voice also accepts an audio file path or none."}
+{"id": "VEX-150", "file": "reference.md", "line": 94, "kind": "format", "text": "Captions values: auto (on when voiced, off when Voice: none), on, or off."}
+{"id": "VEX-151", "file": "reference.md", "line": 95, "kind": "format", "text": "Music values: synth[:cosmic|warm|minimal], an audio path, or none."}
+{"id": "VEX-152", "file": "reference.md", "line": 95, "kind": "threshold", "text": "Music level defaults to -19 when voiced and -14 LUFS when unvoiced."}
+{"id": "VEX-153", "file": "reference.md", "line": 95, "kind": "format", "text": "Music lift takes start-end ranges such as +9 dB."}
+{"id": "VEX-154", "file": "reference.md", "line": 96, "kind": "format", "text": "Sound effects values: on, subtle, studio, or off."}
+{"id": "VEX-155", "file": "reference.md", "line": 96, "kind": "format", "text": "Sound cue syntax: - <anchor>: <kind> [intensity] [duration_s] [pan=-1..1]."}
+{"id": "VEX-156", "file": "reference.md", "line": 96, "kind": "format", "text": "Sound anchors: 12.40, @s02+0.40, or @s05:iron[-0.50]."}
+{"id": "VEX-157", "file": "reference.md", "line": 96, "kind": "format", "text": "Sound kinds: whoosh, zoom, impact, boom, sub_drop, riser, rumble, chime, shimmer, pop, tick, pulse, tap, air."}
+{"id": "VEX-158", "file": "reference.md", "line": 97, "kind": "format", "text": "Transition values: motion (default; consecutive rows on one graphic merge into one span) or cut."}
+{"id": "VEX-159", "file": "reference.md", "line": 101, "kind": "format", "text": "Separate visual fields with ; and use ' / ' instead of | inside table cells."}
+{"id": "VEX-160", "file": "reference.md", "line": 103, "kind": "format", "text": "title: Headline ; Subtitle [; Kicker]."}
+{"id": "VEX-161", "file": "reference.md", "line": 104, "kind": "format", "text": "card: Title ; row 1 ; row 2; repeating the title with prior rows reveals only new rows."}
+{"id": "VEX-162", "file": "reference.md", "line": 105, "kind": "format", "text": "flow: Step 1 -> *Active Step 2* -> Step 3 [; Heading]."}
+{"id": "VEX-163", "file": "reference.md", "line": 106, "kind": "format", "text": "compare: Left :: items ; Right :: items [; Heading]."}
+{"id": "VEX-164", "file": "reference.md", "line": 107, "kind": "format", "text": "number: value ; Label [; Subtext]."}
+{"id": "VEX-165", "file": "reference.md", "line": 108, "kind": "format", "text": "code: file ; lines; pad the ' ; ' separators with spaces."}
+{"id": "VEX-166", "file": "reference.md", "line": 109, "kind": "format", "text": "image: media/photo.jpg [; Caption ; Source credit]."}
+{"id": "VEX-167", "file": "reference.md", "line": 110, "kind": "format", "text": "clip: media/demo.mp4 [; Caption ; Source credit]."}
+{"id": "VEX-168", "file": "reference.md", "line": 111, "kind": "format", "text": "quote: Quote text ; Author [; Role or Source ; media/avatar.jpg]."}
+{"id": "VEX-169", "file": "reference.md", "line": 112, "kind": "format", "text": "page: captures/docs.png [TOP>TOP]."}
+{"id": "VEX-170", "file": "reference.md", "line": 113, "kind": "format", "text": "receipt: captures/post.png [mark X,Y,W,H], repeatable."}
+{"id": "VEX-171", "file": "reference.md", "line": 114, "kind": "format", "text": "graphic: graphics/world.html."}
+{"id": "VEX-172", "file": "reference.md", "line": 118, "kind": "technique", "text": "Motion mode auto-injects stage.css, gsap@3.14.2, explainer-data.js and stage.js into graphics HTML."}
+{"id": "VEX-173", "file": "reference.md", "line": 120, "kind": "technique", "text": "Motion CSS kit: .st-stage takes paper or blueprint variants."}
+{"id": "VEX-174", "file": "reference.md", "line": 120, "kind": "technique", "text": "Motion CSS kit classes include .st-backdrop, .st-parallax, .st-cam-shake, .st-cam-pivot and .st-cam."}
+{"id": "VEX-175", "file": "reference.md", "line": 120, "kind": "format", "text": ".st-badge colors: gold, cyan, crimson, violet, green, paper, ink."}
+{"id": "VEX-176", "file": "reference.md", "line": 120, "kind": "format", "text": ".st-kinetic sizes: sm, lg, xl."}
+{"id": "VEX-177", "file": "reference.md", "line": 120, "kind": "technique", "text": "Motion CSS kit also provides clipping, highlight, stamp, media-card, quote-card, 3d-rig, 3d-layer and phone-shell classes."}
+{"id": "VEX-178", "file": "reference.md", "line": 122, "kind": "technique", "text": "ExplainerStage.create(compId, { duration, drift }) and stage.setDrift(cfg) set up the stage."}
+{"id": "VEX-179", "file": "reference.md", "line": 122, "kind": "technique", "text": "mountBackdrop presets are cosmos, paper and blueprint; onDraw paints extra layers after the preset."}
+{"id": "VEX-180", "file": "reference.md", "line": 123, "kind": "technique", "text": "World coordinates: (0, 0) sits at the frame's horizontal center and 46% down."}
+{"id": "VEX-181", "file": "reference.md", "line": 124, "kind": "technique", "text": "Camera API: camInit, camTo, whipTo, zoomThrough and shake."}
+{"id": "VEX-182", "file": "reference.md", "line": 125, "kind": "technique", "text": "Choreography API: drawStroke, highlightSweep, stampSlam, kineticPunch, kenBurns, popIn, fadeOut, implode and counter."}
+{"id": "VEX-183", "file": "reference.md", "line": 126, "kind": "technique", "text": "Timing API: scene(id), cue(id, phrase, offset), onTick and finalize; SVG helpers scallopPath and coronaFlares."}
+{"id": "VEX-184", "file": "reference.md", "line": 128, "kind": "example", "text": "Motion starter places art with negative and positive left/top values around the world origin."}
+{"id": "VEX-185", "file": "reference.md", "line": 149, "kind": "example", "text": "Motion starter drives drawStroke, popIn, kenBurns and highlightSweep timing from cue values, then calls finalize."}
+{"id": "VEX-186", "file": "reference.md", "line": 151, "kind": "example", "text": "Motion starter stampSlam uses a cue time of 2.1 with rot -7."}
+{"id": "VEX-187", "file": "reference.md", "line": 152, "kind": "example", "text": "Motion starter whips the camera to the start of scene s02 with x 860 and scale 1.12."}
+{"id": "VEX-188", "file": "reference.md", "line": 162, "kind": "technique", "text": "Illustrated mode auto-injects when Mode is illustrated or IllustratedStage or StoryBrush appears in graphics HTML."}
+{"id": "VEX-189", "file": "reference.md", "line": 162, "kind": "technique", "text": "Bake textured sprites once at startup with bake or bakeBoil, then composite them in onDraw."}
+{"id": "VEX-190", "file": "reference.md", "line": 165, "kind": "technique", "text": "StoryBrush bakeBoil(key, 3, w, h, ...) pairs with pickBoil(frames, t, 10, phaseSeed) for line boil."}
+{"id": "VEX-191", "file": "reference.md", "line": 166, "kind": "technique", "text": "paperGrain takes a base hex: #FCFBF7 warm cotton rag or #0D162B night indigo."}
+{"id": "VEX-192", "file": "reference.md", "line": 167, "kind": "technique", "text": "gouacheFill takes wobble, tooth, poolColor and seed options."}
+{"id": "VEX-193", "file": "reference.md", "line": 168, "kind": "technique", "text": "fillPastel and fillStriped create pastel and striped fills with angle, density and stripe options."}
+{"id": "VEX-194", "file": "reference.md", "line": 169, "kind": "technique", "text": "crayonStroke, drawBlush, drawDryRibbon and drawHairLock provide crayon, blush, ribbon and hair strokes."}
+{"id": "VEX-195", "file": "reference.md", "line": 170, "kind": "technique", "text": "Deterministic math: mulberry32(seed) with gauss() and range(), plus noise2, fbm2 and noise01."}
+{"id": "VEX-196", "file": "reference.md", "line": 172, "kind": "technique", "text": "IllustratedStage.mount(compId, canvas, opts) with stage.onDraw and stage.finalize."}
+{"id": "VEX-197", "file": "reference.md", "line": 172, "kind": "technique", "text": "onDraw receives ctx, W, H, t, scene, speech, palette, brush and safeBottomY."}
+{"id": "VEX-198", "file": "reference.md", "line": 173, "kind": "technique", "text": "speech fields come from words.json: speaking, word, viseme, openness, mouthWidth and progress."}
+{"id": "VEX-199", "file": "reference.md", "line": 173, "kind": "technique", "text": "stage.blinkAt(t, seed) returns a periodic blink value from 0 to 1."}
+{"id": "VEX-200", "file": "reference.md", "line": 174, "kind": "technique", "text": "stage.withCamera(ctx, camera, drawFn) applies camera x, y, scale, rot, drift, shake and t."}
+{"id": "VEX-201", "file": "reference.md", "line": 174, "kind": "technique", "text": "stage.pageWipe(ctx, progress, bgHex, seed) transitions the page."}
+{"id": "VEX-202", "file": "reference.md", "line": 174, "kind": "technique", "text": "stage.drawLabel clamps labels above SAFE_BOTTOM_Y."}
+{"id": "VEX-203", "file": "reference.md", "line": 181, "kind": "example", "text": "Illustrated starter bakes the sun once with bakeBoil and seed 42, then reuses it through pickBoil."}
+{"id": "VEX-204", "file": "reference.md", "line": 196, "kind": "example", "text": "Illustrated starter draws the label '20x MASSIVE STAR' near the top of the frame."}
+{"id": "VEX-205", "file": "reference.md", "line": 205, "kind": "technique", "text": "3D mode auto-injects when Mode is 3d or Studio3D or THREE. appears in graphics HTML."}
+{"id": "VEX-206", "file": "reference.md", "line": 205, "kind": "technique", "text": "Cached three.min.js (r149) and studio3d.js are injected for 3D mode."}
+{"id": "VEX-207", "file": "reference.md", "line": 207, "kind": "technique", "text": "Studio3D.create(compId, '#webgl', opts) configures WebGLRenderer with preserveDrawingBuffer and antialias."}
+{"id": "VEX-208", "file": "reference.md", "line": 208, "kind": "technique", "text": "Studio3D sets PMREM softbox reflections, lights, HalfFloat bloom and an ACES Filmic composer."}
+{"id": "VEX-209", "file": "reference.md", "line": 208, "kind": "threshold", "text": "Bloom params: threshold 1.05, bloomStrength 0.42, exposure 1.0."}
+{"id": "VEX-210", "file": "reference.md", "line": 209, "kind": "technique", "text": "Studio materials: titaniumBrushed, titaniumDark, chromeMirror, mattePlaque, sapphireGlass, vaultGold, emeraldCore, emissiveGlow(hex, intensity)."}
+{"id": "VEX-211", "file": "reference.md", "line": 210, "kind": "technique", "text": "studio.setCameraPath takes keyframes with t, pos, target, fov and roll."}
+{"id": "VEX-212", "file": "reference.md", "line": 210, "kind": "technique", "text": "studio.onTick((t, studio) => ...) and studio.finalize() drive and close the 3D scene."}
+{"id": "VEX-213", "file": "reference.md", "line": 211, "kind": "technique", "text": "Studio3D.registerAct(name, [t0, t1], fn) blends camera poses across acts."}
+{"id": "VEX-214", "file": "reference.md", "line": 211, "kind": "threshold", "text": "handoffWindow default for act blending is 1.1s."}
+{"id": "VEX-215", "file": "reference.md", "line": 212, "kind": "technique", "text": "makePlaque with faceCamera and clampAboveCaptions keeps HUD plaques facing the lens and above captions."}
+{"id": "VEX-216", "file": "reference.md", "line": 213, "kind": "technique", "text": "loadAsset or Studio3D.buildGeo decodes base64 typed-array specs from window.STUDIO_ASSETS synchronously."}
+{"id": "VEX-217", "file": "reference.md", "line": 213, "kind": "command", "text": "Load ../assets/media/studio_assets.js with a script tag for mesh assets."}
+{"id": "VEX-218", "file": "reference.md", "line": 215, "kind": "technique", "text": "Use blender_export.py only when blender is installed and beveled hardware or Voronoi shards help."}
+{"id": "VEX-219", "file": "reference.md", "line": 215, "kind": "technique", "text": "Generator imports clear_scene, new_mesh_obj, add_rounded_rect_prism, apply_bevel, fracture_solid, pack_object and write_studio_assets."}
+{"id": "VEX-220", "file": "reference.md", "line": 215, "kind": "command", "text": "blender -b -P gen_meshes.py writes $P/media/studio_assets.js."}
+{"id": "VEX-221", "file": "reference.md", "line": 215, "kind": "rule", "text": "Fall back to procedural THREE geometries when blender is absent."}
+{"id": "VEX-222", "file": "reference.md", "line": 222, "kind": "example", "text": "3D starter builds a TorusKnotGeometry with titaniumBrushed and a plaque placed at y 2.25."}
+{"id": "VEX-223", "file": "reference.md", "line": 227, "kind": "example", "text": "3D starter camera path moves from pos [0, 0.9, 6.8] to [2.4, 1.4, 5.4] over 12 seconds."}
+{"id": "VEX-224", "file": "reference.md", "line": 241, "kind": "technique", "text": "Built-in style presets are default, paper and blueprint."}
+{"id": "VEX-225", "file": "reference.md", "line": 243, "kind": "routing", "text": "Style lookup order: --style, project style.json, Style: in script.md, ~/.config/video-explainer/style.json, then styles/default.json."}
+{"id": "VEX-226", "file": "reference.md", "line": 246, "kind": "format", "text": "style.json top-level keys: projects_dir, caption_y, caption, theme and sound_effects."}
+{"id": "VEX-227", "file": "reference.md", "line": 248, "kind": "threshold", "text": "caption_y is 965 for 16:9, 1480 for 9:16 and 960 for 1:1."}
+{"id": "VEX-228", "file": "reference.md", "line": 251, "kind": "threshold", "text": "Caption max_words is 6 and max_chars is 38 in the example style."}
+{"id": "VEX-229", "file": "reference.md", "line": 252, "kind": "format", "text": "theme keys: background, surface, surface_2, border, text, muted, accent, accent_2, good, warn and danger."}
+{"id": "VEX-230", "file": "reference.md", "line": 255, "kind": "format", "text": "sound_effects value in the example style is subtle."}
+{"id": "VEX-231", "file": "reference.md", "line": 251, "kind": "format", "text": "caption object keys include font, weight, size, color, box, border, radius, pad, uppercase, max_words, max_chars and emphasis."}
+{"id": "VEX-232", "file": "eval.md", "line": 3, "kind": "rule", "text": "Answer each check yes or no before delivering the final video; fix any no first."}
+{"id": "VEX-233", "file": "eval.md", "line": 7, "kind": "rule", "text": "Check: does the opening 3 seconds pose a concrete question, tension or number readable with sound off?"}
+{"id": "VEX-234", "file": "eval.md", "line": 8, "kind": "rule", "text": "Check: does the final scene directly answer the question the hook opened?"}
+{"id": "VEX-235", "file": "eval.md", "line": 9, "kind": "rule", "text": "Check: is every claim, number, quote and step verified against the user's files or primary sources?"}
+{"id": "VEX-236", "file": "eval.md", "line": 10, "kind": "threshold", "text": "Check: is the video at or under the Max duration cap (120s default, aiming for 60 to 75s)?"}
+{"id": "VEX-237", "file": "eval.md", "line": 11, "kind": "rule", "text": "Check: narration and labels match Audience level; general means zero file paths, variable names, error codes or unexplained acronyms."}
+{"id": "VEX-238", "file": "eval.md", "line": 12, "kind": "rule", "text": "Check: is one concrete example traced end-to-end without AI-slop phrasing?"}
+{"id": "VEX-239", "file": "eval.md", "line": 16, "kind": "threshold", "text": "Check: render matches Mode with full-frame visuals at 60 to 85% of viewport that transform every 2 to 3 seconds."}
+{"id": "VEX-240", "file": "eval.md", "line": 17, "kind": "rule", "text": "Check: fresh-eyes review finds no slide-like frames, no clip-art look and a striking first 15 seconds."}
+{"id": "VEX-241", "file": "eval.md", "line": 18, "kind": "threshold", "text": "Check: labels are 1 to 4 words, high-contrast, camera-facing in 3d and above the bottom caption band."}
+{"id": "VEX-242", "file": "eval.md", "line": 19, "kind": "rule", "text": "Check: downloaded or captured images and clips are inspected for sharpness, attribution and clean framing."}
+{"id": "VEX-243", "file": "eval.md", "line": 23, "kind": "threshold", "text": "Check: qa.py passes all 10/10 checks, including hyperframes check with errors=0."}
+{"id": "VEX-244", "file": "eval.md", "line": 24, "kind": "rule", "text": "Check: contact.jpg and opening.jpg show no whiteouts, clipped text, broken media or frozen stretches."}
+{"id": "VEX-245", "file": "eval.md", "line": 25, "kind": "rule", "text": "Check: all browser review notes are applied and acknowledged before the final render."}
+{"id": "VEX-246", "file": "eval.md", "line": 25, "kind": "rule", "text": "Ask the user to listen for voice pacing and music balance before delivery."}

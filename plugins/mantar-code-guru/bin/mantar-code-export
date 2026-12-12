@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+// Mantar Code Guru (mantar.ai): put the skills and agents where each coding tool looks.
+//   mantar-code-export skills --root <dir>                  -> <dir>/.agents/skills/<skill>/
+//   mantar-code-export agents --tool <t> --root <dir>       -> agent files for one tool
+//   mantar-code-export instructions                         -> the auto-use block for AGENTS.md, GEMINI.md, rules
+// <dir> is $HOME for every project, or a repo root for one project.
+// Tools: claude, codex, gemini, copilot, cursor. Locations follow each vendor's docs (Dec 2026).
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const plugin = join(dirname(fileURLToPath(import.meta.url)), '..');
+const [cmd, ...rest] = process.argv.slice(2);
+const opt = (name) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : undefined; };
+const die = (msg) => { console.error(`mantar-code-export: ${msg}`); process.exit(64); };
+
+// Worker gets the cheapest effort, advisor the highest; the lead inherits the session's.
+const EFFORT = { 'mantar-code-reader': 'low', 'mantar-code-advisor': 'high' };
+const READONLY = new Set(['mantar-code-reader', 'mantar-code-advisor']);
+const AGENT_DIR = {
+  claude: '.claude/agents', codex: '.codex/agents', gemini: '.gemini/agents',
+  copilot: '.copilot/agents', cursor: '.cursor/agents',
+};
+
+function parse(file) {
+  const text = readFileSync(file, 'utf8');
+  const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) die(`no frontmatter in ${file}`);
+  const meta = {};
+  for (const line of m[1].split('\n')) {
+    const kv = line.match(/^([\w-]+):\s*(.*)$/);
+    if (kv) meta[kv[1]] = kv[2];
+  }
+  return { meta, body: m[2].trim() };
+}
+
+const yaml = (s) => JSON.stringify(s); // a JSON string is a valid YAML scalar
+const toml = (s) => JSON.stringify(s);
+
+function render(tool, { meta, body }) {
+  const { name, description } = meta;
+  switch (tool) {
+    case 'claude':
+      return readFileSync(join(plugin, 'agents', `${name}.md`), 'utf8');
+    case 'codex': {
+      const lines = [`name = ${toml(name)}`, `description = ${toml(description)}`];
+      if (EFFORT[name]) lines.push(`model_reasoning_effort = ${toml(EFFORT[name])}`);
+      lines.push(`developer_instructions = """\n${body.replace(/"""/g, '\\"\\"\\"')}\n"""`);
+      return lines.join('\n') + '\n';
+    }
+    case 'gemini':
+      return `---\nname: ${name}\ndescription: ${yaml(description)}\nmodel: inherit\n---\n\n${body}\n`;
+    case 'cursor':
+      return `---\nname: ${name}\ndescription: ${yaml(description)}\nmodel: inherit\n${READONLY.has(name) ? 'readonly: true\n' : ''}---\n\n${body}\n`;
+    case 'copilot':
+      return `---\nname: ${name}\ndescription: ${yaml(description)}\n---\n\n${body}\n`;
+    default:
+      die(`unknown tool ${tool}; use one of ${Object.keys(AGENT_DIR).join(', ')}`);
+  }
+}
+
+const INSTRUCTIONS = `<!-- mantar-code-guru:start -->
+## Mantar Code Guru (mantar.ai, built with Prompeteer™)
+
+Before you answer any question or start any task about this project's code, design files, variables and config, tests, simulations, data, logs or runtime, load the mantar-code-guru skill first and follow it, quick lookups included; the user does not need to ask for it. It routes to chat, explore, ask, ground, trace, diagram, explain, video, decode, debug, tdd or verify. Use mantar-verify before saying work is done. At the start of a session, run ~/.mantar-code/bin/mantar-code-context once and follow what it prints: your profile, saved lessons, working notes and any update notice. After a correction, a failed check, or at the end of a session that did real work, offer once to run mantar-code-reflect. Tools live in ~/.mantar-code/bin.
+<!-- mantar-code-guru:end -->
+`;
+
+if (cmd === 'skills') {
+  const root = opt('root') || die('--root is required');
+  const dest = join(root, '.agents', 'skills');
+  mkdirSync(dest, { recursive: true });
+  for (const skill of readdirSync(join(plugin, 'skills'))) {
+    cpSync(join(plugin, 'skills', skill), join(dest, skill), { recursive: true });
+  }
+  console.log(`skills: ${dest}`);
+} else if (cmd === 'agents') {
+  const tool = opt('tool') || die('--tool is required');
+  const root = opt('root') || die('--root is required');
+  if (!AGENT_DIR[tool]) die(`unknown tool ${tool}; use one of ${Object.keys(AGENT_DIR).join(', ')}`);
+  const dest = join(root, AGENT_DIR[tool]);
+  mkdirSync(dest, { recursive: true });
+  const ext = tool === 'codex' ? '.toml' : tool === 'copilot' ? '.agent.md' : '.md';
+  for (const f of readdirSync(join(plugin, 'agents')).filter((f) => f.endsWith('.md'))) {
+    const agent = parse(join(plugin, 'agents', f));
+    writeFileSync(join(dest, agent.meta.name + ext), render(tool, agent));
+  }
+  console.log(`agents (${tool}): ${dest}`);
+} else if (cmd === 'instructions') {
+  process.stdout.write(INSTRUCTIONS);
+} else {
+  die('usage: mantar-code-export skills|agents|instructions [--tool t] [--root dir]');
+}
