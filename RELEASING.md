@@ -4,10 +4,10 @@
 2. Run every check; all must pass:
    `node --test coverage/coverage.test.mjs plugins/mantar-code-guru/scripts/*.test.mjs`
    and `claude plugin validate .`
-3. Bump the version in three places, to the same value:
-   `plugins/mantar-code-guru/.claude-plugin/plugin.json` (`version`),
-   `plugins/mantar-code-guru/bin/_env` (`MANTAR_CODE_VERSION`), and the
-   `VERSION` assertion in `scripts/setup.test.mjs`.
+3. Bump the version in two places, to the same value:
+   `plugins/mantar-code-guru/.claude-plugin/plugin.json` (`version`) and
+   `plugins/mantar-code-guru/bin/_env` (`MANTAR_CODE_VERSION`). A test fails
+   if they differ; the other tests read the version from `_env`.
 4. Add a section to `CHANGELOG.md`.
 5. Commit, tag and push, then move `stable` to the release (Claude Code
    users follow `stable`):

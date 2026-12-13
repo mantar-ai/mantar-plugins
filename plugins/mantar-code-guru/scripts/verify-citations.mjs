@@ -12,6 +12,7 @@
 // Archify's own check confirms a line exists; it does not confirm the line
 // holds the claimed code. The symbol form closes that gap.
 
+import { recordCiteRoot } from './cite-roots.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -125,6 +126,8 @@ function main(argv) {
   }
   const text = readFileSync(file === '-' ? 0 : file, 'utf8');
   const result = verifyCitations(text, { root, rev });
+  // The Stop hook rechecks the final answer here when it is not about the session's own folder.
+  if (result.total) recordCiteRoot(root);
   process.stdout.write(JSON.stringify(result, null, 2) + '\n');
   process.exit(result.total === 0 ? 2 : result.failures.length ? 1 : 0);
 }

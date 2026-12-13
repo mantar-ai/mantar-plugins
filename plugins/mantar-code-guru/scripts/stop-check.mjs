@@ -1,9 +1,12 @@
 // Mantar Code Guru (mantar.ai) Stop hook: an outside check on the final answer.
-// Runs the citation checker on Claude's last message in the session's git repo.
+// Runs the citation checker on Claude's last message in the session's git repo,
+// and in the repos `cite` checked in the last two hours (cite-roots.mjs), so an
+// answer about a worktree or another repo passes where it was written.
 // If any path:line citation fails, it sends the answer back once with the fixes;
 // a second stop is always allowed, so it can never loop.
 import { execFileSync } from 'node:child_process';
 import { verifyCitations } from './verify-citations.mjs';
+import { recentCiteRoots } from './cite-roots.mjs';
 
 let input = '';
 process.stdin.on('data', (d) => (input += d));
@@ -15,8 +18,11 @@ process.stdin.on('end', () => {
   try {
     root = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: hook.cwd, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
   } catch { return; } // not a git repo: nothing to check against
-  const result = verifyCitations(hook.last_assistant_message, { root });
-  if (!result.total || !result.failures.length) return;
+  const roots = [root, ...recentCiteRoots().filter((r) => r !== root)];
+  const results = roots.map((r) => verifyCitations(hook.last_assistant_message, { root: r }));
+  if (results.some((r) => !r.total || !r.failures.length)) return;
+  // Report against the session's own repo: the one the fix suggestions refer to.
+  const result = results[0];
   const lines = result.failures.map((f) => {
     const where = `${f.path}:${f.start}${f.end !== f.start ? `-${f.end}` : ''}`;
     const fix = f.suggest?.length ? ` (use ${f.suggest.join(' or ')})` : '';

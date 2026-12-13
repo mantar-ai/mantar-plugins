@@ -39,7 +39,7 @@ if [ "$installed" != "$MANTAR_CODE_VERSION" ]; then
   mkdir -p "$MANTAR_CODE_HOME/bin" "$MANTAR_CODE_HOME/scripts" "$MANTAR_CODE_HOME/out"
   if [ "$here" != "$MANTAR_CODE_HOME/bin" ]; then
     cp "$here"/_env "$here"/cg "$here"/cg-index "$here"/archify "$here"/cite "$here"/find-polluter "$here"/mantar-code-setup "$here"/mantar-code-context "$here"/mantar-code-export "$here"/mantar-code-notes "$here"/mantar-code-update "$MANTAR_CODE_HOME/bin/"
-    cp "$here"/../scripts/verify-citations.mjs "$MANTAR_CODE_HOME/scripts/"
+    cp "$here"/../scripts/verify-citations.mjs "$here"/../scripts/cite-roots.mjs "$MANTAR_CODE_HOME/scripts/"
     # Skills and agents travel with the tools so mantar-code-export can place them for any tool.
     for d in skills agents; do rm -rf "$MANTAR_CODE_HOME/$d"; cp -R "$here/../$d" "$MANTAR_CODE_HOME/$d"; done
   fi

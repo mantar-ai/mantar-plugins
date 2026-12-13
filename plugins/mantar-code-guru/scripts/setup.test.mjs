@@ -22,7 +22,8 @@ test('--tools-only copies every tool and the checker, and they run', () => {
     assert.ok(existsSync(join(h, 'bin', tool)), `missing bin/${tool}`);
   }
   assert.ok(existsSync(join(h, 'scripts', 'verify-citations.mjs')));
-  assert.equal(readFileSync(join(h, 'VERSION'), 'utf8').trim(), '1.0.0');
+  assert.ok(existsSync(join(h, 'scripts', 'cite-roots.mjs')));
+  assert.equal(readFileSync(join(h, 'VERSION'), 'utf8').trim(), readFileSync(join(plugin, 'bin', '_env'), 'utf8').match(/MANTAR_CODE_VERSION=(\S+)/)[1]);
   const repo = mkdtempSync(join(tmpdir(), 'mantar-code-repo-'));
   mkdirSync(join(repo, 'src'));
   writeFileSync(join(repo, 'src/a.ts'), 'export function foo() {}\n');
@@ -72,4 +73,10 @@ test('mantar-code-context works with no profile and outside git', () => {
   const out = execFileSync(join(h, 'bin', 'mantar-code-context'), [], { cwd: dir, env: { ...process.env, MANTAR_CODE_HOME: h } }).toString();
   assert.match(out, /load the mantar-code-guru skill/);
   assert.match(out, /mantar-code-setup interview|no profile yet/i);
+});
+
+test('plugin.json and bin/_env carry the same version', () => {
+  const manifest = JSON.parse(readFileSync(join(plugin, '.claude-plugin', 'plugin.json'), 'utf8'));
+  const env = readFileSync(join(plugin, 'bin', '_env'), 'utf8').match(/MANTAR_CODE_VERSION=(\S+)/)[1];
+  assert.equal(manifest.version, env);
 });
