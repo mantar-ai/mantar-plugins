@@ -1,7 +1,7 @@
 {
   "name": "mantar-code-guru",
   "displayName": "Mantar Code Guru",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Mantar Code Guru from mantar.ai, built with Prompeteer: understand any codebase and prove it. Chat, explore, ask, ground, trace, diagram, explain, video, decode, debug, TDD and verify, with checked path:line citations, cheap worker models for reading and a frontier advisor for review.",
   "author": { "name": "Mantar (mantar.ai), Los Angeles, CA", "url": "https://mantar.ai" },
   "homepage": "https://mantar.ai",
