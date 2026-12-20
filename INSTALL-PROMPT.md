@@ -20,7 +20,21 @@ You are installing Mantar Code Guru, an agent and skill set from mantar.ai (Los 
 Find out, by running read-only commands: which tool you are running in; the OS and CPU; Node, git, npm, python3, ffmpeg versions; which of these CLIs exist on PATH: claude, codex, gemini, copilot, cursor-agent; which of these folders exist: ~/.claude, ~/.codex, ~/.gemini, ~/.copilot, ~/.cursor, ~/.agents/skills; whether ~/.mantar-code already exists and its VERSION; whether `git ls-remote https://github.com/mantar-ai/mantar-plugins` succeeds (if it doesn't, say GitHub is unreachable and stop). Summarize what you found in five lines or fewer. If Node 18+ or git is missing, or the OS is unsupported, say exactly what to install and stop.
 
 ## Step 2. Interview (one question per message, short, lettered options plus "something else")
-Ask these, one at a time, and wait for each answer. Skip any the person already answered. Keep the whole interview under three minutes.
+Open the interview with one welcome message, then ask question 1 in that same message:
+- Show this mantar.ai logo exactly as it is, inside a plain code block (don't redraw or resize it), with `Mantar Code Guru` on the first line after the block, outside it:
+
+```
+⠀⣠⣾⡿⠇⠸⢿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⡶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿
+⣼⣿⠋⢀⣠⣤⡀⠙⣿⣧⠀⠀⠀⢰⣿⡷⠿⣷⣾⠿⣿⣆⠰⡾⠿⢿⣶⡀⣿⣷⠿⣿⣦⠻⣿⡿⠿⢰⡾⠿⢿⣦⠀⣿⣷⠿⠗⠀⠀⠠⠾⠛⠻⣦⠀⣿
+⣿⡇⠀⢺⣿⣿⡷⠀⢸⣿⠀⠀⠀⢸⣿⡇⠀⣿⡇⠀⣿⣿⣰⣾⠿⢿⣿⡇⣿⡇⠀⢸⣿⠀⣿⣿⠀⣴⣾⠿⢿⣿⠀⣿⡇⠀⠀⠀⠀⢠⡶⠒⠒⣿⠀⣿
+⠙⢁⣄⠀⠉⠉⠀⣠⣌⠋⠀⠀⠀⠸⠿⠇⠀⠿⠇⠀⠿⠿⠘⠿⣶⠿⠿⠇⠿⠇⠀⠸⠿⠀⠻⢿⡶⠹⢿⡶⠿⠿⠀⠿⠇⠀⠀⠸⠇⠘⠷⠤⠞⠿⠀⠿
+⠀⠙⠿⣿⣷⣾⣿⠿⠋
+```
+
+- Greet the person by first name. Take it from what you already know about them (your user profile or memory), else the local `git config user.name` if it reads like a person's name (not an org, a bot or "root"). If neither, say "Welcome". Never ask for the name just to greet.
+- In two sentences: Mantar Code Guru reads a codebase the way a senior engineer does and proves every answer with checked path:line citations; a few quick questions, one at a time, will tailor it to their work, and where an option is recommended they can take it or pick another.
+
+Then ask these, one at a time, and wait for each answer. Skip any the person already answered. Keep the whole interview under three minutes.
 1. Goals: what do you most want help with? (a) understanding unfamiliar code (b) making changes safely (c) debugging and tests (d) explaining code to others, with diagrams or video (e) checking what shipped packages or apps really do.
 2. Context: what do you mainly work on? Languages, frameworks, repo size, solo or team, and any codebase you want it to know first (a path).
 3. Output style: (a) answer first, short, then evidence (b) detailed walkthroughs (c) bullet summaries (d) tables and diagrams where possible. Also: any words or formats to avoid?
